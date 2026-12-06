@@ -13,7 +13,7 @@
   /* ---------- mesure d'audience : AP.track(nom, props) vers Umami, GoatCounter ou Plausible s'ils sont chargés, sinon rien ---------- */
   /* compteur anonyme (Abacus) : uniquement des compteurs par jour, aucun cookie, aucune donnée personnelle ; tableau de bord = artefact « Visites Atelier Penh » */
   var APK = { wa_click: 'wa', tg_click: 'tg', email_click: 'mail', module_name_typed: 'name', module_trade: 'trade', gallery_open: 'gal', video_open: 'vid', cta_click: 'cta', lang_switch: 'lang', mode_switch: 'mode', sound_on: 'snd' };
-  var WAS = /^(fab|contact|module|nav|hero|pricing|faq|client|gallery)$/;
+  var WAS = /^(fab|contact|module|nav|hero|pricing|faq|client|gallery|offer|hanmei)$/;
   function apcHit(k) {
     if (!window.APC || !window.fetch) return;
     try { if (/^(localhost|127\.|192\.168\.)/.test(location.hostname) || location.protocol === 'file:' || window.__R) return; } catch (_) { }
@@ -285,6 +285,7 @@
       function (n) { if (tryName && innerWidth > 900) typeName(AP.lang === 'fr' ? 'Café Lotus' : 'Lotus Café', function () { tryName.value = ''; tryName.dispatchEvent(new Event('input')); setTimeout(n, 900); }); else setTimeout(n, 1500); },
       function (n) { tweenTo(stEnd, 58000, function () { setTimeout(n, 2500); }); },
       function (n) { tweenTo(gEnd, 24000, function () { setTimeout(n, 1500); }); },
+      function (n) { tweenTo(top('#offer') - 10, 3500, function () { setTimeout(n, 4000); }); },
       function (n) { tweenTo(top('#client') - 10, 3500, function () { setTimeout(n, 3000); }); },
       function (n) { tweenTo(top('#method') - 10, 3500, function () { setTimeout(n, 2500); }); },
       function (n) { tweenTo(top('#pricing') - 10, 3500, function () { setTimeout(n, 3500); }); },
@@ -441,7 +442,7 @@
   });
 
   /* ---------- client : écran qui défile ---------- */
-  var devices = $('#devices'), moana = $('#moanaLong'), caseSec = $('#client');
+  var devices = $('#devices'), moana = $('#moanaLong'), caseSec = $('#moana');
   function caseUpd() {
     if (!moana || !moana.naturalHeight) return;
     var r = caseSec.getBoundingClientRect(), k = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
@@ -691,4 +692,42 @@
     })();
   }
   setTimeout(run, 9000);
+})();
+
+/* offre 360° : anneau des 5 leviers (tour automatique, pause au survol / clic) + vidéo Han Mei */
+(function () {
+  var d = document, ring = d.getElementById('oRing'); if (!ring) return;
+  var nodes = [].slice.call(ring.querySelectorAll('.o-node')), cards = [].slice.call(d.querySelectorAll('.o-card')), arc = d.getElementById('oArc'), dot = d.getElementById('oDot'), pause = d.getElementById('oPause');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, N = nodes.length, cur = 0, timer = null, playing = !reduce, inView = false, C = 2 * Math.PI * 200, shown = 0, anim = null;
+  arc.style.strokeDasharray = C; arc.style.strokeDashoffset = C;
+  function drawTo(k) { // k = fraction du tour (0..1)
+    arc.style.strokeDashoffset = C * (1 - k);
+    var a = -Math.PI / 2 + k * 2 * Math.PI; dot.setAttribute('cx', 260 + 200 * Math.cos(a)); dot.setAttribute('cy', 260 + 200 * Math.sin(a));
+  }
+  function animTo(target) {
+    if (anim) cancelAnimationFrame(anim);
+    if (reduce) { shown = target; drawTo(target); return; }
+    var from = shown, t0 = performance.now(), D = 700;
+    (function f(t) { var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); shown = from + (target - from) * e; drawTo(shown); if (k < 1) anim = requestAnimationFrame(f); })(t0);
+  }
+  function set(i, user) {
+    cur = (i + N) % N;
+    nodes.forEach(function (n, j) { n.classList.toggle('on', j === cur); n.classList.toggle('past', j < cur); n.setAttribute('aria-pressed', j === cur ? 'true' : 'false'); });
+    cards.forEach(function (c, j) { c.classList.toggle('on', j === cur); });
+    animTo(cur === 0 ? .002 : cur / N);
+    if (user) stop();
+  }
+  function tick() { set(cur + 1); }
+  function start() { if (reduce || timer || !playing || !inView) return; timer = setInterval(tick, 3600); }
+  function stop() { clearInterval(timer); timer = null; playing = false; upd(); }
+  function upd() { pause.classList.toggle('paused', !playing); pause.setAttribute('aria-label', pause.getAttribute(playing ? 'data-a' : 'data-b')); }
+  nodes.forEach(function (n, j) { n.addEventListener('click', function () { set(j, true); }); });
+  cards.forEach(function (c, j) { c.addEventListener('click', function () { set(j, true); }); if (matchMedia('(hover:hover)').matches) c.addEventListener('mouseenter', function () { if (timer) { set(j, true); } }); });
+  pause.addEventListener('click', function () { if (playing) stop(); else { playing = true; upd(); tick(); start(); } });
+  if (reduce) { pause.hidden = true; }
+  new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) { if (!shown) set(0); start(); } else { clearInterval(timer); timer = null; } }, { threshold: .35 }).observe(ring);
+  upd();
+  // vidéo Han Mei : lecture seulement à l'écran
+  var v = d.querySelector('.hm-tiles video');
+  if (v) new IntersectionObserver(function (es) { if (es[0].isIntersecting && !reduce) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { }); } else v.pause(); }, { threshold: .4 }).observe(v);
 })();

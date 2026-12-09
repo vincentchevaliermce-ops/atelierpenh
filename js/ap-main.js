@@ -323,7 +323,7 @@
       else k = sstep(a, a + .05, p) * (1 - sstep(z - .05, z, p));
       if (z > 1) k = sstep(a, a + .05, p);
       b.style.opacity = k; b.style.transform = 'translateY(' + ((1 - k) * (p < a + .05 ? 30 : -30)) + 'px)';
-      b.classList.toggle('on', k > .5);
+      b.classList.toggle('on', k > .5); b.style.visibility = k > .01 ? 'visible' : 'hidden';
     });
     street.classList.toggle('past1', p > .1);
     if (streetApi) streetApi.setProgress(p);

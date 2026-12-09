@@ -136,7 +136,9 @@ linear-gradient(90deg,rgba(5,12,12,.6) 0%,rgba(5,12,12,.25) 38%,transparent 60%)
 .beat h1,.beat h2{font-size:clamp(40px,min(7.4vw,10.5vh),118px);max-width:13ch;text-shadow:0 4px 40px rgba(0,0,0,.55)}
 .beat h2{font-size:clamp(36px,min(6.4vw,9.5vh),100px)}
 .beat p{max-width:44ch;font-size:clamp(17px,1.25vw,21px);color:#dfe8e3;text-shadow:0 2px 18px rgba(0,0,0,.8)}
-.beat .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;pointer-events:auto}
+.beat .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;pointer-events:none}
+.beat.b1 .ctas,.beat.on .ctas{pointer-events:auto}
+.beat:not(.b1){visibility:hidden}
 .beat.b1{opacity:1;transform:none}
 .beat.on{pointer-events:auto}
 .beat .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(11,26,25,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--nline)}

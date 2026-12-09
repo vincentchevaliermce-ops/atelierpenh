@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy · Atelier Penh</title>
@@ -878,8 +878,11 @@ html.lite .beat,html.touch .beat{will-change:auto}
 .hm{overflow-x:clip}.hm .wrap>*,.hm-soc,.hm-tiles{min-width:0}
 @media(max-width:700px){.hm-vis{padding-bottom:44%}.hm-phones{bottom:2%}.hm-tiles{display:flex;gap:14px;grid-template-columns:none;scroll-padding-inline:var(--gut)}.hm-tiles figure{flex:0 0 68%}.hm-tiles::after{content:"";flex:0 0 1px}}
 @media(max-width:700px){.hm-body{margin-top:28px}}
+/* audit jury r2 : contrastes AA comme sur l'accueil */
+:root{--saffron-ink:#A4500E}
+.btn{--fg:var(--night)}
+.legal .eye{color:var(--saffron-ink)}
 </style>
-<script>window.APC={ns:"atelierpenh-com"}</script>
 </head>
 <body class="legal-page">
 <a class="skip" href="#legal">Skip to content</a>
@@ -888,7 +891,7 @@ html.lite .beat,html.touch .beat{will-change:auto}
     <a class="logo" href="/" aria-label="Atelier Penh">Atelier<i>Penh</i></a>
     <nav aria-label="Main">
       <span class="lang"><span aria-current="true">EN</span><a href="/confidentialite" hreflang="fr" lang="fr">FR</a></span>
-      <a class="btn" href="/#contact">Free preview</a>
+      <a class="btn" href="/#contact">Free check</a>
     </nav>
   </div>
 </header>
@@ -899,17 +902,18 @@ html.lite .beat,html.touch .beat{will-change:auto}
       <p class="eye">Privacy</p>
       <h1>Your data, <em>in plain words.</em></h1>
       <p class="l-lead">This is a small website run by one person. Here is everything it does with your data, and everything it does not do.</p>
-      <p class="l-upd">Last updated: 15 October 2026</p>
+      <p class="l-upd">Last updated: 9 December 2026</p>
     </div>
     <div class="l-body">
       <section><h2>Who runs this site</h2><p>Atelier Penh is me, Vincent, a French web designer based in Phnom Penh. For any question about this page or your data, write to me at <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a>.</p></section>
       <section><h2>No account, no ad cookies</h2><p>You do not need an account to use this site. There are no advertising cookies, no ad trackers and no social media pixels.</p></section>
       <section><h2>Settings saved on your device</h2><p>Your browser remembers a few choices on your own device: sound on or off, light or 3D mode, whether you have already seen the opening screen. They never leave your device and are never sent to me.</p></section>
-      <section><h2>Visitor statistics</h2><p>To know what is useful, the page adds one to a few anonymous daily counters on Abacus, an open-source counting service: visits, whether you came from Google, and clicks on buttons (for example, how many people open WhatsApp from the site). No cookie, no name, no message content: only numbers. It is the only outside service the page contacts.</p></section>
-      <section><h2>The shop name tool and the contact form</h2><p>Nothing you type on this site is sent to a server. The “And your shop?” tool and the contact form only prepare a message. When you tap WhatsApp, Telegram or Email, that app opens with the message ready, and you decide whether to send it. On Telegram, the message is copied so you can paste it. From then on, your message goes through that app and follows its own privacy rules.</p></section>
-      <section><h2>When you write to me</h2><p>I use your message to answer you and to prepare your preview. If you want me to delete what you sent me, just ask.</p></section>
-      <section><h2>Fonts, images and videos</h2><p>Fonts, images, videos and scripts are served by this site itself, so your browser does not contact other companies to show the page. The only outside links are the ones you tap: WhatsApp, Telegram, email and the Moana Beauty Spa website.</p></section>
-      <section><h2>Credits</h2><p>Sound effects: CC0 (public domain) recordings from freesound.org. The previews show design concepts I made for local shops from their own photos; those photos belong to the shops. The 3D street was built for this site.</p></section>
+      <section><h2>Hosting</h2><p>This site is hosted by GitHub Pages (GitHub, Inc., United States). Like any web host, it receives your IP address to deliver the pages and keeps technical logs for security.</p></section>
+      <section><h2>Visitor statistics</h2><p>To know what is useful, the homepage adds one to a few anonymous daily counters on Abacus, an open-source counting service: visits, the language and type of device (phone or computer), whether you came from Google, a social network or elsewhere, and clicks on buttons (for example, how many people open WhatsApp from the site). No cookie, no name, no message content. Like any server, Abacus sees your IP address when a counter is sent; it stores only the counts. Apart from the host, it is the only outside service the site contacts.</p></section>
+      <section><h2>The shop name tool and the contact form</h2><p>Nothing you type on this site is sent to a server. The “And your shop?” tool and the contact form only prepare a message. When you tap WhatsApp, Telegram or Email, that app opens with the message ready, and you decide whether to send it. On Telegram, the message is also copied, in case you need to paste it. From then on, your message goes through that app and follows its own privacy rules.</p></section>
+      <section><h2>When you write to me</h2><p>I use your message to answer you and to prepare your free check, and your preview if you ask for one. If you want me to delete what you sent me, just ask.</p></section>
+      <section><h2>Fonts, images and videos</h2><p>Fonts, images, videos and scripts are served by this site itself, so your browser contacts no other company to show the page, apart from the host and the counters above. Outside links open only when you tap them: WhatsApp, Telegram, email, the Moana Beauty Spa website and the sources quoted in the guides.</p></section>
+      <section><h2>Credits</h2><p>Sound effects: CC0 (public domain) recordings from freesound.org. The previews show design concepts I made for local shops from their own photos, before any agreement; those photos belong to the shops. The 3D street was built for this site.</p></section>
       
       <p class="l-back"><a class="btn" href="/">← Back to the homepage</a></p>
     </div>
@@ -918,11 +922,11 @@ html.lite .beat,html.touch .beat{will-change:auto}
 </main>
 <footer data-src="footer">
   <div class="wrap">
-    <div class="fcta"><h2 class="split">Your shop, found and booked. <em>Starting this month.</em></h2><a class="btn" href="/#contact">Get my free preview<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
+    <div class="fcta"><h2 class="split">Your shop, found and booked. <em>Starting this month.</em></h2><a class="btn" href="/#contact">Get my free check<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
     <div class="flinks">
       <div><h3>Websites for</h3><ul><li><a href="/restaurant-website-phnom-penh">Restaurants &amp; cafés</a></li><li><a href="/spa-salon-website-phnom-penh">Spas &amp; salons</a></li><li><a href="/boutique-website-phnom-penh">Boutiques</a></li><li><a href="/hotel-website-phnom-penh">Hotels &amp; resorts</a></li></ul></div>
       <div><h3>Guides</h3><ul><li><a href="/website-cost-phnom-penh">How much does a website cost?</a></li><li><a href="/website-vs-facebook-page">Website or Facebook page?</a></li><li><a href="/whatsapp-booking-website">Bookings on WhatsApp</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li><a href="https://wa.me/33687723145?text=Hello%20Vincent%2C%20I%27d%20like%20a%20free%20preview%20of%20my%20website." target="_blank" rel="noopener">WhatsApp · +33 6 87 72 31 45</a></li><li><a href="https://t.me/+33687723145" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/confidentialite" hreflang="fr">Version française</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="https://wa.me/33687723145?text=Hello%20Vincent%2C%20I%27d%20like%20a%20free%20check%20of%20my%20business%20on%20Google%2C%20Maps%20and%20ChatGPT." target="_blank" rel="noopener">WhatsApp · +33 6 87 72 31 45</a></li><li><a href="https://t.me/+33687723145?text=Hello%20Vincent%2C%20I%27d%20like%20a%20free%20check%20of%20my%20business%20on%20Google%2C%20Maps%20and%20ChatGPT." target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/confidentialite" hreflang="fr" lang="fr">Version française</a></li></ul></div>
     </div>
     <div class="big" id="bigWord" aria-hidden="true">Atelier<i>Penh</i></div>
     <div class="fbot"><span>© 2026 Atelier Penh · French web studio · Phnom Penh</span><span><a href="/privacy">Privacy</a> · vincent@atelierpenh.com</span></div>

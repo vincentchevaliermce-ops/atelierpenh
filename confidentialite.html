@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Confidentialité · Atelier Penh</title>
-<meta name="description" content="Ce qu&#39;atelierpenh.com fait de vos données, en mots simples : pas de compte, pas de cookies publicitaires, les messages passent par l&#39;appli que vous choisissez.">
+<meta name="description" content="Ce qu’atelierpenh.com fait de vos données, en mots simples : pas de compte, pas de cookies publicitaires, les messages passent par l’appli que vous choisissez.">
 <link rel="canonical" href="https://atelierpenh.com/confidentialite">
 <link rel="alternate" hreflang="en" href="https://atelierpenh.com/privacy">
 <link rel="alternate" hreflang="fr" href="https://atelierpenh.com/confidentialite">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atelier Penh">
 <meta property="og:title" content="Confidentialité · Atelier Penh">
-<meta property="og:description" content="Ce qu&#39;atelierpenh.com fait de vos données, en mots simples : pas de compte, pas de cookies publicitaires, les messages passent par l&#39;appli que vous choisissez.">
+<meta property="og:description" content="Ce qu’atelierpenh.com fait de vos données, en mots simples : pas de compte, pas de cookies publicitaires, les messages passent par l’appli que vous choisissez.">
 <meta property="og:url" content="https://atelierpenh.com/confidentialite">
 <meta property="og:image" content="https://atelierpenh.com/og-fr.jpg?v=20261206">
 <meta property="og:locale" content="fr_FR">
@@ -878,8 +878,11 @@ html.lite .beat,html.touch .beat{will-change:auto}
 .hm{overflow-x:clip}.hm .wrap>*,.hm-soc,.hm-tiles{min-width:0}
 @media(max-width:700px){.hm-vis{padding-bottom:44%}.hm-phones{bottom:2%}.hm-tiles{display:flex;gap:14px;grid-template-columns:none;scroll-padding-inline:var(--gut)}.hm-tiles figure{flex:0 0 68%}.hm-tiles::after{content:"";flex:0 0 1px}}
 @media(max-width:700px){.hm-body{margin-top:28px}}
+/* audit jury r2 : contrastes AA comme sur l'accueil */
+:root{--saffron-ink:#A4500E}
+.btn{--fg:var(--night)}
+.legal .eye{color:var(--saffron-ink)}
 </style>
-<script>window.APC={ns:"atelierpenh-com"}</script>
 </head>
 <body class="legal-page">
 <a class="skip" href="#legal">Aller au contenu</a>
@@ -888,7 +891,7 @@ html.lite .beat,html.touch .beat{will-change:auto}
     <a class="logo" href="/fr" aria-label="Atelier Penh">Atelier<i>Penh</i></a>
     <nav aria-label="Menu principal">
       <span class="lang"><span aria-current="true">FR</span><a href="/privacy" hreflang="en" lang="en">EN</a></span>
-      <a class="btn" href="/fr#contact">Maquette offerte</a>
+      <a class="btn" href="/fr#contact">Bilan gratuit</a>
     </nav>
   </div>
 </header>
@@ -898,31 +901,32 @@ html.lite .beat,html.touch .beat{will-change:auto}
     <div class="l-head">
       <p class="eye">Confidentialité</p>
       <h1>Vos données, <em>en mots simples.</em></h1>
-      <p class="l-lead">C&#39;est un petit site tenu par une seule personne. Voici tout ce qu&#39;il fait de vos données, et tout ce qu&#39;il ne fait pas.</p>
-      <p class="l-upd">Dernière mise à jour : 15 octobre 2026</p>
+      <p class="l-lead">C’est un petit site tenu par une seule personne. Voici tout ce qu’il fait de vos données, et tout ce qu’il ne fait pas.</p>
+      <p class="l-upd">Dernière mise à jour : 9 décembre 2026</p>
     </div>
     <div class="l-body">
-      <section><h2>Qui tient ce site</h2><p>Atelier Penh, c&#39;est moi, Vincent, web designer français installé à Phnom Penh. Pour toute question sur cette page ou sur vos données, écrivez-moi à <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a>.</p></section>
-      <section><h2>Pas de compte, pas de cookies publicitaires</h2><p>Vous n&#39;avez pas besoin de compte pour utiliser ce site. Il n&#39;y a ni cookies publicitaires, ni traceurs publicitaires, ni pixels de réseaux sociaux.</p></section>
-      <section><h2>Réglages gardés sur votre appareil</h2><p>Votre navigateur retient quelques choix sur votre propre appareil : son activé ou coupé, mode léger ou 3D, écran d&#39;ouverture déjà vu. Ils ne quittent jamais votre appareil et ne me sont jamais envoyés.</p></section>
-      <section><h2>Statistiques de visite</h2><p>Pour savoir ce qui est utile, la page ajoute 1 à quelques compteurs anonymes du jour chez Abacus, un service de comptage open source : les visites, si vous venez de Google, et les clics sur les boutons (par exemple, combien de personnes ouvrent WhatsApp depuis le site). Aucun cookie, aucun nom, aucun contenu de message : seulement des nombres. C&#39;est le seul service extérieur que la page contacte.</p></section>
-      <section><h2>L&#39;outil « Et votre commerce ? » et le formulaire de contact</h2><p>Rien de ce que vous tapez sur ce site n&#39;est envoyé à un serveur. L&#39;outil « Et votre commerce ? » et le formulaire de contact ne font que préparer un message. Quand vous touchez WhatsApp, Telegram ou E-mail, l&#39;appli s&#39;ouvre avec le message prêt, et c&#39;est vous qui décidez de l&#39;envoyer. Sur Telegram, le message est copié pour que vous puissiez le coller. Ensuite, votre message passe par cette appli et suit ses propres règles de confidentialité.</p></section>
-      <section><h2>Quand vous m&#39;écrivez</h2><p>J&#39;utilise votre message pour vous répondre et préparer votre maquette. Si vous voulez que je supprime ce que vous m&#39;avez envoyé, il suffit de me le demander.</p></section>
-      <section><h2>Polices, images et vidéos</h2><p>Les polices, images, vidéos et scripts sont servis par ce site lui-même : votre navigateur ne contacte pas d&#39;autres entreprises pour afficher la page. Les seuls liens vers l&#39;extérieur sont ceux que vous touchez : WhatsApp, Telegram, l&#39;e-mail et le site de Moana Beauty Spa.</p></section>
-      <section><h2>Crédits</h2><p>Bruitages : enregistrements CC0 (domaine public) de freesound.org. Les maquettes montrent des concepts que j&#39;ai dessinés pour des commerces locaux à partir de leurs propres photos ; ces photos appartiennent aux commerces. La rue en 3D a été construite pour ce site.</p></section>
+      <section><h2>Qui tient ce site</h2><p>Atelier Penh, c’est moi, Vincent, web designer français installé à Phnom Penh. Pour toute question sur cette page ou sur vos données, écrivez-moi à <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a>.</p></section>
+      <section><h2>Pas de compte, pas de cookies publicitaires</h2><p>Vous n’avez pas besoin de compte pour utiliser ce site. Il n’y a ni cookies publicitaires, ni traceurs publicitaires, ni pixels de réseaux sociaux.</p></section>
+      <section><h2>Réglages gardés sur votre appareil</h2><p>Votre navigateur retient quelques choix sur votre propre appareil : son activé ou coupé, mode léger ou 3D, écran d’ouverture déjà vu. Ils ne quittent jamais votre appareil et ne me sont jamais envoyés.</p></section>
+      <section><h2>Hébergement</h2><p>Ce site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Comme tout hébergeur, il reçoit votre adresse IP pour afficher les pages et garde des journaux techniques pour la sécurité.</p></section>
+      <section><h2>Statistiques de visite</h2><p>Pour savoir ce qui est utile, la page d’accueil ajoute 1 à quelques compteurs anonymes du jour chez Abacus, un service de comptage open source : les visites, la langue et le type d’appareil (téléphone ou ordinateur), si vous venez de Google, d’un réseau social ou d’ailleurs, et les clics sur les boutons (par exemple, combien de personnes ouvrent WhatsApp depuis le site). Aucun cookie, aucun nom, aucun contenu de message. Comme tout serveur, Abacus voit votre adresse IP quand un compteur est envoyé ; il ne garde que les totaux. En dehors de l’hébergeur, c’est le seul service extérieur que le site contacte.</p></section>
+      <section><h2>L’outil « Et votre commerce ? » et le formulaire de contact</h2><p>Rien de ce que vous tapez sur ce site n’est envoyé à un serveur. L’outil « Et votre commerce ? » et le formulaire de contact ne font que préparer un message. Quand vous touchez WhatsApp, Telegram ou E-mail, l’appli s’ouvre avec le message prêt, et c’est vous qui décidez de l’envoyer. Sur Telegram, le message est aussi copié, au cas où il faudrait le coller. Ensuite, votre message passe par cette appli et suit ses propres règles de confidentialité.</p></section>
+      <section><h2>Quand vous m’écrivez</h2><p>J’utilise votre message pour vous répondre et préparer votre bilan gratuit, et votre maquette si vous la demandez. Si vous voulez que je supprime ce que vous m’avez envoyé, il suffit de me le demander.</p></section>
+      <section><h2>Polices, images et vidéos</h2><p>Les polices, images, vidéos et scripts sont servis par ce site lui-même : votre navigateur ne contacte aucune autre entreprise pour afficher la page, en dehors de l’hébergeur et des compteurs ci-dessus. Les liens vers l’extérieur ne s’ouvrent que si vous les touchez : WhatsApp, Telegram, l’e-mail, le site de Moana Beauty Spa et les sources citées dans les guides.</p></section>
+      <section><h2>Crédits</h2><p>Bruitages : enregistrements CC0 (domaine public) de freesound.org. Les maquettes montrent des concepts que j’ai dessinés pour des commerces locaux à partir de leurs propres photos, avant tout accord ; ces photos appartiennent aux commerces. La rue en 3D a été construite pour ce site.</p></section>
       
-      <p class="l-back"><a class="btn" href="/fr">← Retour à l&#39;accueil</a></p>
+      <p class="l-back"><a class="btn" href="/fr">← Retour à l’accueil</a></p>
     </div>
   </div>
 </section>
 </main>
 <footer data-src="footer">
   <div class="wrap">
-    <div class="fcta"><h2 class="split">Votre commerce, trouvé et réservé. <em>Dès ce mois-ci.</em></h2><a class="btn" href="/fr#contact">Recevoir ma maquette offerte<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
+    <div class="fcta"><h2 class="split">Votre commerce, trouvé et réservé. <em>Dès ce mois-ci.</em></h2><a class="btn" href="/fr#contact">Recevoir mon bilan gratuit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
     <div class="flinks">
       <div><h3>Sites pour</h3><ul><li><a href="/site-restaurant-phnom-penh">Restaurants et cafés</a></li><li><a href="/site-spa-salon-phnom-penh">Spas et salons</a></li><li><a href="/site-boutique-phnom-penh">Boutiques</a></li><li><a href="/site-hotel-phnom-penh">Hôtels et resorts</a></li></ul></div>
       <div><h3>Guides</h3><ul><li><a href="/prix-site-internet-phnom-penh">Combien coûte un site ?</a></li><li><a href="/site-internet-ou-page-facebook">Site ou page Facebook ?</a></li><li><a href="/reservations-whatsapp-site">Réservations sur WhatsApp</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li><a href="https://wa.me/33687723145?text=Bonjour%20Vincent%2C%20j%27aimerais%20une%20maquette%20offerte%20de%20mon%20site." target="_blank" rel="noopener">WhatsApp · +33 6 87 72 31 45</a></li><li><a href="https://t.me/+33687723145" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/privacy" hreflang="en">English version</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="https://wa.me/33687723145?text=Bonjour%20Vincent%2C%20j%E2%80%99aimerais%20le%20bilan%20gratuit%20de%20mon%20commerce%20sur%20Google%2C%20Maps%20et%20ChatGPT." target="_blank" rel="noopener">WhatsApp · +33 6 87 72 31 45</a></li><li><a href="https://t.me/+33687723145?text=Bonjour%20Vincent%2C%20j%E2%80%99aimerais%20le%20bilan%20gratuit%20de%20mon%20commerce%20sur%20Google%2C%20Maps%20et%20ChatGPT." target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/privacy" hreflang="en" lang="en">English version</a></li></ul></div>
     </div>
     <div class="big" id="bigWord" aria-hidden="true">Atelier<i>Penh</i></div>
     <div class="fbot"><span>© 2026 Atelier Penh · studio web français · Phnom Penh</span><span><a href="/confidentialite">Confidentialité</a> · vincent@atelierpenh.com</span></div>

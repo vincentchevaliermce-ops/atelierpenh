@@ -1,17 +1,19 @@
 # Atelier Penh
 
-> Web studio in Phnom Penh, Cambodia, run by Vincent Chevalier (French). Websites, Google listings, booking tools, reviews and social media for local businesses: restaurants, cafés, spas and salons, boutiques, hotels and guesthouses. A free preview of the site comes first; you pay only if you say yes. Prices in US dollars.
+> Web studio in Phnom Penh, Cambodia, run by Vincent Chevalier (French). Websites, Google listings, booking tools, reviews and social media for local businesses: restaurants, cafés, spas and salons, boutiques, hotels and guesthouses. It starts with a free check: screenshots of how the business shows up on Google, Maps and ChatGPT. If the owner likes what they see, a preview of the site follows; you pay only if you say yes. Prices in US dollars.
 
 ## Prices (USD)
 
 - Google listing in order: $149 one-time ($199 for two locations)
-- Showcase website: $399, first year all-in, then $99 a year
-- Bookings website (English + French): $699, first year all-in, then $149 a year
-- Premium website: $1,490, first year all-in, then $199 a year
+- Showcase website (1 page, English): $399, first year all-in, then $99 a year
+- Bookings website (English + French, a page per service or room type): $699, first year all-in, then $149 a year
+- Premium website (English + French, a page per service or room type, plus a signature scene): $1,490, first year all-in, then $199 a year
 - Hotels and resorts: from $1,990, then $299 a year
-- Booking app: $499 set-up, then $199 a year
+- Booking app (bookings, deposits by KHQR, reminders): $499 set-up, then $199 a year
 - Growth (social media, reviews, monthly report): $250 a month, 6 months, for clients with a site by Atelier Penh
-- Payment: 50% when you say yes, 50% when the site is live, by ABA or KHQR. No monthly fee on websites.
+- Every website plan: 3 changes in the first year, then $35 each. No monthly fee on websites.
+- Languages: English on every plan, French from the Bookings plan; Chinese and Khmer on quote, proofread by a native speaker on the client's side.
+- Payment: 50% when you say yes, 50% when the site is live, by ABA or KHQR.
 
 ## Pages
 
@@ -30,6 +32,6 @@
 
 ## Contact
 
-- WhatsApp or Telegram: +33 6 87 72 31 45 (https://wa.me/33687723145)
+- WhatsApp or Telegram: +33 6 87 72 31 45 (https://wa.me/33687723145, https://t.me/+33687723145)
 - Email: vincent@atelierpenh.com
 - [Privacy](https://atelierpenh.com/privacy) · [Confidentialité](https://atelierpenh.com/confidentialite)

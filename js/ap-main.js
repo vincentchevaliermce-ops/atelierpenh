@@ -90,9 +90,9 @@
 
   /* ---------- écran de chargement : vraie progression (polices, page, paquet 3D, rue prête), 4 s maximum ---------- */
   var intro = $('#intro'), introDone = false, iBar = $('#iBar'), iPc = $('#iPc'), iSt = $('#iSt');
-  var introOn = !!intro && !html.classList.contains('seen') && !reduce;
+  var introOn = !!intro && !html.classList.contains('seen') && !reduce, introWait = null;
   var LW = lite ? { f: .4, l: .6 } : { f: .1, l: .2, b: .5, i: .2 }, LP = { f: 0, l: 0, b: 0, i: 0 }, lpShown = 0, lpRaf = 0;
-  function lpDraw(v) { if (iBar) iBar.style.transform = 'scaleX(' + v.toFixed(4) + ')'; if (iPc) iPc.textContent = Math.round(v * 100) + '%'; }
+  function lpDraw(v) { }  /* la barre et le pourcentage sont animés en CSS (0,6 s) */
   function lpTarget() { var t = 0; for (var k in LW) t += LW[k] * LP[k]; return t; }
   function lpTick() {
     lpRaf = 0; if (introDone) return;
@@ -109,23 +109,22 @@
   function lpAll() { for (var k in LW) LP[k] = 1; if (!lpRaf && introOn && !introDone) lpRaf = requestAnimationFrame(lpTick); }
   function endIntro() {
     if (introDone) return; introDone = true; html.classList.add('revealed');
+    if (introWait) { var w = introWait; introWait = null; setTimeout(w, 650); }
     if (!intro) return;
-    lpDraw(1); intro.classList.add('out'); try { sessionStorage.setItem('ap-intro', '1'); } catch (_) { }
-    setTimeout(function () { intro.style.display = 'none'; }, 1300);
-    setTimeout(function () { if (typeof fabUpd === 'function') fabUpd(); }, 900);
+    if (iSt && iSt.dataset.s2) iSt.textContent = iSt.dataset.s2;
+    intro.classList.add('out'); try { sessionStorage.setItem('ap-intro', '1'); } catch (_) { }
+    setTimeout(function () { intro.style.display = 'none'; }, 700);
+    setTimeout(function () { if (typeof fabUpd === 'function') fabUpd(); }, 700);
   }
-  if (introOn) {
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { lp('f', 1); }, function () { lp('f', 1); }); else lp('f', 1);
-    if (d.readyState === 'complete') lp('l', 1); else addEventListener('load', function () { lp('l', 1); });
-    /* jamais plus de ~4 s (2 s en mode léger) : les posters prennent le relais */
-    setTimeout(endIntro, Math.max(600, (lite ? 2200 : 4000) - performance.now()));
-  } else endIntro();
+  /* l'intro se lève depuis le script de tête (0,7 s, ou au premier tap / défilement / touche) : rien ne l'attend ici */
+  if (introOn) { window.__apRv = endIntro; if (html.classList.contains('revealed')) endIntro(); }
+  else endIntro();
 
   /* ---------- son ---------- */
   var SND = window.APSound, sndBtn = $('#sndBtn'), sndWant = false;
   try { sndWant = localStorage.getItem('ap-sound') === 'on'; } catch (_) { }
   function sndSet(onv) {
-    if (!SND) return; sndBtn.setAttribute('aria-pressed', String(onv)); sndBtn.setAttribute('aria-label', onv ? AP.sndOff : AP.sndOn);
+    if (!SND) return; sndBtn.setAttribute('aria-pressed', String(onv));
     if (onv) SND.enable(); else SND.disable();
     try { localStorage.setItem('ap-sound', onv ? 'on' : 'off'); } catch (_) { }
   }
@@ -144,7 +143,7 @@
     var rw = r[3] - r[1], rh = r[4] - r[2], ww = rw / rh > a ? rh * a : rw, wh = ww / a, wx = (r[1] + r[3]) / 2 - ww / 2, wy = (r[2] + r[4]) / 2 - wh / 2;
     return 'width:' + (960 / ww * 100).toFixed(2) + '%;left:' + (-wx / ww * 100).toFixed(2) + '%;top:' + (-wy / wh * 100).toFixed(2) + '%';
   }
-  var shop = { name: '', trade: 'restaurant', touched: false };
+  var shop = { name: '', trade: 'restaurant', touched: false, picked: false, tried: false };
   var tryName = $('#tryName'), tryOk = $('#tryOk'), neon2d = $('#neon2d'), tryT = 0, pingT = 0;
   var yName = $('#yName'), yStage = $('#yStage'), ySL = $('#ySiteL'), ySM = $('#ySiteM'), yNotif = $('#yNotif'), yWa = $('#yWa'), yWaT = $('#yWaT'), yTg = $('#yTg'), yUrl = $('#yUrl'), yNh = $('#yNh'), yNb = $('#yNb'), yStreet = $('#yStreet'), yCta = $('#yCta');
   var waSvg = ($('.waic') || {}).outerHTML || '';
@@ -158,15 +157,19 @@
     var items = (c.items || []).map(function (it) { return '<li><span>' + esc(it[0]) + '</span><i></i><b>' + esc(it[1]) + '</b></li>'; }).join('');
     return '<div class="ys-nav"><b class="ys-logo ys-n">' + n + '</b><span class="ys-links">' + (c.links || []).map(function (l) { return '<i>' + esc(l) + '</i>'; }).join('') + '</span><span class="ys-pill">' + esc(c.b1) + '</span><span class="ys-burger"><i></i><i></i></span></div>' +
       '<div class="ys-hero"><div class="ys-txt"><small>' + esc(c.kicker) + '</small><h4 class="ys-n">' + n + '</h4><p class="ys-tag">' + esc(c.h1) + ' <em>' + esc(c.h2) + '</em></p><p class="ys-sub">' + esc(c.sub) + '</p><div class="ys-btns"><span class="b1">' + esc(c.b1) + '</span><span class="b2">' + esc(c.b2) + '</span></div></div>' +
-      '<div class="ys-img"><img alt="" decoding="async" src="' + R('/img/work-' + pad(im[0]) + '.jpg') + '" style="' + crop(im, m ? 1 / .82 : 4 / 4.3) + '"></div></div>' +
+      '<div class="ys-img"><img alt="" decoding="async" src="' + R('/img/work-' + pad(im[0]) + '.webp') + '" style="' + crop(im, m ? 1 / .82 : 4 / 4.3) + '"></div></div>' +
       '<div class="ys-sec"><h5>' + esc(c.sec) + '</h5><ul>' + items + '</ul></div>' + (m ? '<span class="ys-fab">' + waSvg + '</span>' : '');
   }
+  /* message pré-écrit : le métier n'y figure que s'il a été choisi, l'esquisse seulement si elle a été essayée */
   function waMsg() {
-    var c = tc();
-    if (shop.name) return Y.msg.replace('{n}', shop.name).replace('{t}', String(c.label || '').toLowerCase());
-    return shop.touched ? Y.msg0.replace('{t}', c.word || '') : Y.fab_msg;
+    var c = tc(), t = shop.picked ? String(c.label || '').toLowerCase() : '';
+    if (shop.name && shop.tried) return (t ? Y.msg : (Y.msg_n || Y.msg)).replace(/\{n\}/g, shop.name).replace('{t}', t);
+    if (shop.name) return L.for_.replace('{b}', shop.name) + '. ' + L.ask;
+    return shop.picked ? Y.msg0.replace('{t}', c.word || '') : Y.fab_msg;
   }
   function waHref() { return 'https://wa.me/' + AP.wa + '?text=' + encodeURIComponent(waMsg()); }
+  /* Telegram : t.me/+numéro?text= pré-remplit le message (le message est aussi copié, pour les applis anciennes) */
+  function tgHref(m) { return (AP.tg || 'https://t.me/+' + AP.wa) + '?text=' + encodeURIComponent(m); }
   function nameUpd() {
     var n = shopName();
     if (yStage) {
@@ -174,7 +177,7 @@
       yStage.classList.toggle('typed', !!shop.name); yStage.dataset.len = n.length > 15 ? 'l' : n.length > 10 ? 'm' : 's'; yStage.setAttribute('aria-label', (Y.aria || '').replace('{n}', n));
       yUrl.textContent = slug(n);
       yWaT.textContent = shop.name ? Y.cta.replace('{n}', shop.name) : Y.cta0;
-      yWa.href = waHref();
+      yWa.href = waHref(); if (yTg) yTg.href = tgHref(waMsg());
     }
     var fab = $('#fab'); if (fab) fab.href = waHref();
     contactUpd();
@@ -198,7 +201,7 @@
   }
   var nameTracked = false;
   function setName(v, src) {
-    shop.name = String(v || '').trim().slice(0, 22); if (shop.name) shop.touched = true;
+    shop.name = String(v || '').trim().slice(0, 22); if (shop.name) shop.touched = true; if (shop.name && src && (src === tryName || src === yName)) shop.tried = true;
     if (tryName && src !== tryName && tryName.value !== v) tryName.value = v;
     if (yName && src !== yName && yName.value !== v) yName.value = v;
     var kb = $('#f-biz'); if (kb && src !== kb && kb.value !== v) kb.value = v;
@@ -208,7 +211,7 @@
   }
   function setTrade(tr, src) {
     if (!TR[tr] || tr === shop.trade && src) { return; }
-    shop.trade = tr; shop.touched = true;
+    shop.trade = tr; shop.touched = true; if (src) shop.picked = true;
     if (src) AP.track('module_trade', { trade: tr, where: src.closest && src.closest('.tryname') ? 'street' : 'module' });
     $$('.tchips button').forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.tr === tr)); });
     $$('input[name=ytrade]').forEach(function (x) { x.checked = x.value === tr; });
@@ -233,7 +236,7 @@
     var yio = new IntersectionObserver(function (es) { es.forEach(function (e) { yInView = e.isIntersecting; if (yInView && !yPinged) { yPinged = true; ping(900); } }); }, { threshold: .35 });
     yio.observe(yStage);
     /* précharge les 5 photos quand on approche */
-    var ypre = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; ypre.disconnect(); Object.keys(TIMG).forEach(function (k) { var i = new Image(); i.src = R('/img/work-' + pad(TIMG[k][0]) + '.jpg'); }); }, { rootMargin: '900px 0px' });
+    var ypre = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; ypre.disconnect(); Object.keys(TIMG).forEach(function (k) { var i = new Image(); i.src = R('/img/work-' + pad(TIMG[k][0]) + '.webp'); }); }, { rootMargin: '900px 0px' });
     ypre.observe(yStage);
   }
 
@@ -307,6 +310,15 @@
     if (onPaper !== navP) { navP = onPaper; nav.classList.toggle('paper', onPaper); }
   }
 
+  /* ---------- première interaction (défilement réel, tap, molette, touche) : déclenche les chargements différés ---------- */
+  var moved = false, onMove = [];
+  function whenMoved(fn) { if (moved) fn(); else onMove.push(fn); }
+  (function () {
+    var go = function () { if (moved) return; moved = true; var l = onMove; onMove = []; l.forEach(function (f) { try { f(); } catch (_) { } }); };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, go, { passive: true, capture: true, once: true }); });
+    addEventListener('scroll', function sc() { if (scrollY > 4) { removeEventListener('scroll', sc); go(); } }, { passive: true });
+  })();
+
   /* ---------- rue ---------- */
   var street = $('#street'), beats = $$('.beat'), bar = $('#bar'), hint = $('#hint'), posters = $$('.poster', street);
   var streetApi = null, streetVisible = true;
@@ -319,9 +331,9 @@
     hint.style.opacity = p > .02 ? 0 : 1;
     beats.forEach(function (b, i) {
       var a = +b.dataset.a, z = +b.dataset.b, k;
-      if (i === 0) k = 1 - sstep(z - .05, z, p);
-      else k = sstep(a, a + .05, p) * (1 - sstep(z - .05, z, p));
-      if (z > 1) k = sstep(a, a + .05, p);
+      if (i === 0) k = 1 - sstep(z - .025, z, p);
+      else k = sstep(a, a + .025, p) * (1 - sstep(z - .025, z, p));
+      if (z > 1) k = sstep(a, a + .025, p);
       b.style.opacity = k; b.style.transform = 'translateY(' + ((1 - k) * (p < a + .05 ? 30 : -30)) + 'px)';
       b.classList.toggle('on', k > .5); b.style.visibility = k > .01 ? 'visible' : 'hidden';
     });
@@ -339,7 +351,8 @@
   var seq = null;
   function startSeq() {
     if (seq || !lite || reduce) return;
-    try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) { }
+    /* économie de données, 2G ou 3G : affiches seulement */
+    try { var cn = navigator.connection; if (cn && (cn.saveData || /2g|3g/.test(cn.effectiveType || ''))) return; } catch (e) { }
     if (window.__IMG && !window.__IMG['/img/seq/m/f0000.webp']) return; // démo hors ligne : posters seulement
     var stage = $('.stage', street); if (!stage) return;
     var N = 120, dir = "/img/seq/" + (innerWidth > innerHeight * 1.1 ? "d" : "m");
@@ -369,7 +382,7 @@
         delete pend[i];
         if (i && Math.abs(i - Math.round(shown)) > 8) { try { b.close(); } catch (e) { } return; }
         dec[i] = b; if (!IW) { IW = b.width; IH = b.height; }
-        if (i === 0 && !seq.ready) { seq.ready = true; street.classList.add('seqon'); size(); lastSP = -1; onScroll(); }
+        if (i === 0 && !seq.ready) { seq.ok0 = true; seq.on(); }
         if (Math.abs(i - shown) < 4) { cur = -1; draw(); }
       }, function () { delete pend[i]; });
     }
@@ -377,7 +390,7 @@
     function add(i, blob) {
       if (BM) { src[i] = blob; got(i); return; }
       var im = new Image(); im.decoding = 'async'; src[i] = im;
-      im.onload = function () { im.ok = true; if (!IW) { IW = im.naturalWidth; IH = im.naturalHeight; } if (i === 0) { seq.ready = true; street.classList.add('seqon'); size(); lastSP = -1; onScroll(); } if (Math.abs(i - want) < 3) { cur = -1; draw(); } };
+      im.onload = function () { im.ok = true; if (!IW) { IW = im.naturalWidth; IH = im.naturalHeight; } if (i === 0 && !seq.ready) { seq.ok0 = true; seq.on(); } if (Math.abs(i - want) < 3) { cur = -1; draw(); } };
       im.src = URL.createObjectURL(blob);
     }
     // un paquet = plusieurs images : 'APSQ', n, n x (image, taille), puis les webp à la suite
@@ -393,11 +406,21 @@
     var NEED = [0, .005, .08, .25], asked = 0, busy = false, lastP = 0;
     function more(p) {
       if (busy || asked > (slow ? 2 : 3) || p < NEED[asked]) return;
+      if (seq && !seq.ready && street.getBoundingClientRect().bottom < innerHeight) return; /* rue quittée : on ne charge plus */
       var k = asked++; busy = true;
       fetch(dir + '-' + k + '.bin?v=' + (AP.ver || 1)).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { unpack(b); busy = false; more(lastP); }, function () { busy = false; });
     }
+    seq = { ready: false, ok0: false, more: function (p) { lastP = p; if (!this.ready && street.getBoundingClientRect().bottom < innerHeight) return; more(p); if (this.ok0 && !this.ready) this.on(); }, set: function (p) { lastP = p; more(p); want = Math.max(0, Math.min(N - 1, p * (N - 1))); if (!raf) raf = requestAnimationFrame(loop); },
+      /* passe des affiches à la séquence (la rue s'allonge) tant que la rue occupe l'écran, au même point du parcours :
+         le défilement est recalé, rien ne bouge à l'écran ; rue déjà quittée : on garde les affiches */
+      on: function () {
+        if (this.ready || !this.ok0) return; var r = street.getBoundingClientRect(); if (r.bottom < innerHeight) return;
+        var p = secProg(street), top = scrollY + r.top;
+        this.ready = true; street.classList.add('seqon'); size();
+        if (p > 0) { var y = top + p * (street.offsetHeight - innerHeight); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); }
+        lastSP = -1; onScroll();
+      } };
     more(0);
-    seq = { ready: false, more: function (p) { lastP = p; more(p); }, set: function (p) { lastP = p; more(p); want = Math.max(0, Math.min(N - 1, p * (N - 1))); if (!raf) raf = requestAnimationFrame(loop); } };
     addEventListener('resize', function () { if (seq.ready) size(); }, { passive: true });
   }
 
@@ -492,7 +515,7 @@
   function contactMsg() {
     var n = kv(kName), b = kv(kBiz), m = kv(kMsg);
     if (!kTouched || (!n && !b && !m)) return waMsg();
-    var tl = shop.touched ? String(tc().label || '').toLowerCase() : '';
+    var tl = shop.picked ? String(tc().label || '').toLowerCase() : '';
     var s = n ? L.hi.replace('{n}', n) + (b ? L.frm.replace('{b}', b) : '') : b ? L.for_.replace('{b}', b) : L.hello;
     if (b && tl && b.toLowerCase().indexOf(tl) < 0) s += ' (' + tl + ')';
     return s + '. ' + L.ask + (m ? '\n\n' + m : '');
@@ -500,6 +523,7 @@
   function contactUpd() {
     if (!kWa) return; var m = contactMsg();
     kWa.href = 'https://wa.me/' + AP.wa + '?text=' + encodeURIComponent(m);
+    if (kTg) kTg.href = tgHref(m);
     if (kMail) kMail.href = 'mailto:vincent@atelierpenh.com?subject=' + encodeURIComponent(L.subj + (shop.name ? ' · ' + shop.name : '')) + '&body=' + encodeURIComponent(m);
     if (waPrev) waPrev.textContent = m;
   }
@@ -521,7 +545,9 @@
     else if (/^mailto:/.test(h)) AP.track('email_click', { source: src });
     else if (a.hasAttribute('hreflang')) {
       AP.track('lang_switch', { to: a.getAttribute('hreflang'), source: src });
-      if (AP.an && !e.metaKey && !e.ctrlKey && !e.shiftKey && a.target !== '_blank') { e.preventDefault(); leaveAfter(function () { location.href = a.href; }); }
+      var to = a.href.split('#')[0] + (/^#[\w-]+$/.test(location.hash) && !/^#(lite|full|demo|bench)$/.test(location.hash) ? location.hash : '');
+      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && a.target !== '_blank') { e.preventDefault(); leaveAfter(function () { location.href = to; }); }
+      else a.href = to;
     }
     else if (/^#(contact|yours|work|pricing)$/.test(h)) AP.track('cta_click', { source: src, to: h.slice(1) });
   }, true);
@@ -576,28 +602,13 @@
   function showModeBtn(ms) { if (street.getBoundingClientRect().bottom < innerHeight * .5) return; modeBtn.classList.add('on'); clearTimeout(modeBtn._h); modeBtn._h = setTimeout(function () { modeBtn.classList.remove('on'); }, ms || 8000); }
 
   /* ---------- mode léger : rail 2D, posters ---------- */
-  addEventListener('load', function () { if (lite) { loadPosters(); startSeq(); } });
+  addEventListener('load', function () { if (lite) whenMoved(function () { loadPosters(); startSeq(); }); });
   if (lite) { setTimeout(function () { showModeBtn(6000); }, 2500); return; }
   if (!webglOK()) { goLite('gl'); return; }
 
   /* ---------- 3D : téléchargée avec progression (écran de chargement), exécutée après la page ---------- */
-  function load3D() {
-    var url = '/js/ap-3d.js?v=' + (AP.ver || 1);
-    if (!window.fetch || !window.ReadableStream || !window.Blob || location.protocol === 'file:') return loadTag();
-    fetch(url, { priority: 'low' }).then(function (r) {
-      if (!r.ok || !r.body || !r.body.getReader) throw new Error('net');
-      var tot = +r.headers.get('content-length') || 0, enc = r.headers.get('content-encoding'), rd = r.body.getReader(), parts = [], got = 0;
-      if (enc && enc !== 'identity') tot = 0;
-      var est = tot || 1e6;
-      return (function pump() { return rd.read().then(function (x) { if (x.done) return parts; parts.push(x.value); got += x.value.length; lp('b', Math.min(got / est, .97)); return pump(); }); })();
-    }).then(function (parts) {
-      lp('b', 1);
-      var exec = function () { var s = d.createElement('script'), u = URL.createObjectURL(new Blob(parts, { type: 'text/javascript' })); s.src = u; s.onload = function () { URL.revokeObjectURL(u); lp('i', .4); setTimeout(start3D, 40); }; s.onerror = function () { URL.revokeObjectURL(u); loadTag(); }; d.head.appendChild(s); };
-      /* l'exécution bloque le fil principal : on laisse d'abord la barre rattraper la vraie progression (900 ms max) */
-      var t1 = performance.now(), run = function () { if (introOn && !introDone && lpShown < lpTarget() - .02 && performance.now() - t1 < 900) return setTimeout(run, 60); if (introOn && !introDone && performance.now() > 2600) { endIntro(); setTimeout(exec, 1300); } else setTimeout(exec, 30); };
-      if (d.readyState === 'complete') run(); else addEventListener('load', run);
-    }).catch(function () { loadTag(); });
-  }
+  /* la 3D arrive après la levée de l'intro : une balise <script> suffit (pas de Blob, la CSP n'a pas besoin de blob:) */
+  function load3D() { loadTag(); }
   function loadTag() {
     var s = d.createElement('script'); s.src = '/js/ap-3d.js?v=' + (AP.ver || 1); s.async = true;
     s.onload = start3D; s.onerror = function () { html.classList.add('lite'); };
@@ -608,7 +619,7 @@
   function goLite(why) { try { console.info('ap-lite:', why); } catch (_) { }
     lite = true; html.classList.add('lite'); lpAll();
     if (streetApi) { streetApi.stop(); streetApi = null; } if (galApi) { galApi.stop(); galApi = null; }
-    street.classList.remove('live'); loadPosters(); startSeq(); onScroll(); showModeBtn(9000);
+    street.classList.remove('live'); whenMoved(function () { loadPosters(); startSeq(); onScroll(); }); onScroll(); showModeBtn(9000);
   }
   function start3D() {
     if (!window.THREE || !window.APStreet) return goLite('nolib');
@@ -684,10 +695,10 @@
     }, { rootMargin: '400px 0px' });
     gio.observe(gal);
   }
-  /* écran de chargement visible : on télécharge tout de suite ; sinon on attend la page, comme avant */
-  if (introOn && !introDone) load3D();
-  else if (d.readyState === 'complete') setTimeout(load3D, 200);
-  else addEventListener('load', function () { if (window.requestIdleCallback) requestIdleCallback(load3D, { timeout: 1500 }); else setTimeout(load3D, 300); });
+  /* la 3D ne se télécharge qu'après la levée de l'intro et le chargement de la page, quand le fil principal est libre ;
+     l'affiche reste à l'écran et la rue 3D apparaît en fondu (.street.live), sans changer la mise en page */
+  function sched3D() { var go = function () { if (window.requestIdleCallback) requestIdleCallback(load3D, { timeout: 2500 }); else setTimeout(load3D, 400); }; if (d.readyState === 'complete') go(); else addEventListener('load', go); }
+  if (introDone) sched3D(); else introWait = sched3D;
 })();
 
 /* banc d'essai : ajouter #bench à l'adresse. Défile la rue tout seul et affiche les images/seconde par tronçon. */

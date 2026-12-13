@@ -24,8 +24,6 @@
 <link rel="preload" href="/fonts/BricolageGrotesque-normal-11603f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-normal-f0c28d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-italic-78bd98.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-d77319.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-8d0aea.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -868,6 +866,60 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 .svl a:hover{padding-left:18px;background:linear-gradient(90deg,rgba(238,138,51,.1),transparent)}
 @media (prefers-reduced-motion:reduce){.show::after{animation:none}.scrollbar,.cdot{display:none}}
 @media (hover:none){.cdot{display:none}}
+
+/* ===== Passe de finition (brief 13/12) ===== */
+:root{--f-mono:"Bricolage Grotesque",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--hair:rgba(19,42,40,.12);--hair-n:rgba(233,239,234,.12)}
+.label,.eyebrow,footer .foot-h,footer .legal,.cs-stats span,.ofr-n,.roi-g small,.uniq small,.chain li small,.hx-proof,.wlist em,.ofr-lim,.feat small,.cc small{font-family:var(--f-display);font-weight:600;letter-spacing:.11em;font-variation-settings:normal}
+.label{font-size:.72rem}
+.hx-bar span,.ofr-lim,.hx-proof{letter-spacing:.06em}
+b,strong,.price,.k,.hx-chip b,.roi-g b,.ofr-p b,.bigstats b,.cs-stats b,.ofr-math b.big,.proof b,.chain .proof b{font-variant-numeric:tabular-nums lining-nums}
+section{padding-block:clamp(72px,9vw,140px)}
+.fx .sp .w>span{transition-duration:.6s;transition-timing-function:var(--ease-out);transition-delay:calc(var(--i,0) * 28ms)}
+.fx .ir{transition:opacity .5s var(--ease-out) var(--d,0ms),transform .6s var(--ease-out) var(--d,0ms),clip-path .6s var(--ease-out) var(--d,0ms)}
+.rv8{transition:opacity .5s var(--ease-out),transform .55s var(--ease-out)}
+/* filets fins plutôt qu'ombres lourdes */
+.cc a{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.cc a:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.feat{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.feat:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.roi-g div{border:1px solid rgba(11,26,25,.4)}
+.ofr{border:1px solid var(--hair-n)}
+.ofr-math>div,.uniq,.uniq div{border-color:var(--hair)}
+.ba-in{box-shadow:none;border:1px solid var(--hair)}
+/* rayons imbriqués : extérieur = intérieur + marge */
+.wtog{border-radius:999px;padding:4px}.wtog button{border-radius:999px}
+.ofr{border-radius:28px}.ofr-c .btn{border-radius:999px}
+.roi-g div{border-radius:20px}
+.cc a{border-radius:20px}.cc a img{border-radius:0}
+/* boutons : courbes, focus et appui */
+.btn{transition:transform .35s var(--ease-out),background-color .25s var(--ease-io),color .25s var(--ease-io),box-shadow .35s var(--ease-out),border-color .25s}
+.btn:active{transform:scale(.97)!important;transition-duration:.08s}
+a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #EE8A33;outline-offset:3px;border-radius:8px}
+.svl a,.wlist a{transition:padding .4s var(--ease-out),background .3s}
+.wlist a:active,.svl a:active,.cc a:active,.feat:active{transform:scale(.99)}
+/* grille 12 colonnes, ruptures asymétriques (accueil) */
+@media(min-width:1000px){
+ .chain .wrap,.apps .wrap,.roi .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+ .chain .wrap>*,.apps .wrap>*,.roi .wrap>*{grid-column:1/-1}
+ .chain .label,.apps .label,.roi .label{grid-column:1/6}
+ .chain h2,.apps h2,.roi h2{grid-column:1/8;grid-row:2}
+ .chain .lede,.apps .lede{grid-column:9/13;grid-row:2;margin:0 0 8px;font-size:1.02rem}
+ .roi .btn{grid-column:1/4;justify-self:start}
+ .chain .proof{grid-column:1/7;justify-self:start}
+}
+/* mobile : une expérience à part */
+@media(max-width:760px){
+ body{font-size:17px;line-height:1.6}
+ section{padding-block:64px}
+ header nav a,.lang a,.lang span{min-height:44px;display:inline-flex;align-items:center}
+ footer li a{display:inline-flex;min-height:44px;align-items:center}
+ footer li{margin:0}
+ .btn{min-height:52px}
+ .show.hx h1{font-size:clamp(40px,11.5vw,56px);line-height:.98}
+ .roi h2,.chain h2{font-size:clamp(34px,9.5vw,44px)}
+ .hx-chip{backdrop-filter:none}
+ .cdot{display:none}
+}
 </style>
 
 </head>
@@ -878,6 +930,6 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 <section class="hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> <span>/</span> <span>Privacy</span></p><p class="label" style="margin-top:18px">Privacy</p><h1>Your data. <em>In plain words.</em></h1><p class="lede">Everything this site does with your data, and everything it does not do. Last updated: 13 December 2026.</p></div></section><section><div class="wrap"><h2 style="margin-top:0">Who runs this site</h2><p>Atelier Penh is run by me, Vincent Chevalier, based in Phnom Penh. For any question about this page or your data, write to <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a>.</p></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">No account, no ad cookies</h2><p>You do not need an account. There are no advertising cookies, no ad trackers and no social media pixels.</p></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">Hosting</h2><p>The site is hosted by GitHub Pages (GitHub, Inc., United States). Like any host, it receives your IP address to deliver the pages and keeps technical logs for security.</p></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">Visitor statistics</h2><p>The homepage and the contact page add one to a few anonymous daily counters on Abacus, an open-source counting service: visits, language, type of device, where you came from (Google, a social network or elsewhere) and clicks on the WhatsApp, Telegram and email buttons. No cookie, no name, no message content. Abacus sees your IP address when a counter is sent and keeps only the totals. To avoid counting you twice, your browser keeps a small note for the current session on your own device.</p></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">The brief form</h2><p>Nothing you type is sent to a server. The form only prepares a message. When you tap WhatsApp, Telegram or Email, that app opens with the message ready, and you decide whether to send it. On Telegram, the message is also copied so you can paste it. From then on, the app’s own privacy rules apply.</p></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">When you write to me</h2><p>I use your message to answer you and to prepare your free check and your quote. If you want me to delete what you sent, just ask.</p></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">Fonts, images and videos</h2><p>Fonts, images, videos and scripts are served by this site itself. Outside links open only when you tap them: WhatsApp, Telegram, email, client websites and the sources quoted in the guides.</p></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">Credits</h2><p>The concepts show website designs I drew for businesses in Cambodia from their own photos, before any agreement; those photos belong to those businesses, and their names are hidden. Client work is shown with each client’s agreement.</p></div></section>
 </main>
 <footer><div class="wrap"><div class="cols"><div><h2 class="foot-h">Services</h2><ul><li><a href="/fully-booked">Fully Booked · $1,000</a></li><li><a href="/branding-agency-phnom-penh">Branding and identity</a></li><li><a href="/social-media-agency-phnom-penh">Social media</a></li><li><a href="/meta-google-ads-phnom-penh">Meta and Google ads</a></li><li><a href="/website-app-design-phnom-penh">Websites and apps</a></li></ul></div><div><h2 class="foot-h">Case studies</h2><ul><li><a href="/case-study-han-mei">Han Mei Centre</a></li><li><a href="/case-study-moana">Moana Beauty Spa</a></li><li><a href="/case-study-medical-centre">A medical centre (in progress)</a></li><li><a href="/case-study-pharmacy">A pharmacy group (in progress)</a></li><li><a href="/work">All work and concepts</a></li></ul></div><div><h2 class="foot-h">By trade and guides</h2><ul><li><a href="/guides">All guides</a></li><li><a href="/restaurant-website-phnom-penh">Restaurants</a></li><li><a href="/spa-salon-website-phnom-penh">Spas and salons</a></li><li><a href="/hotel-website-phnom-penh">Hotels</a></li><li><a href="/boutique-website-phnom-penh">Boutiques</a></li><li><a href="/website-cost-phnom-penh">Website cost in Phnom Penh</a></li><li><a href="/website-vs-facebook-page">Website or Facebook page?</a></li><li><a href="/whatsapp-booking-website">WhatsApp bookings</a></li></ul></div><div><h2 class="foot-h">Contact</h2><ul><li><a href="https://wa.me/33687723145?text=Hello%20Vincent%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/+33687723145" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/about">About Vincent</a></li><li>Phnom Penh, Cambodia</li><li><a href="/confidentialite" hreflang="fr" lang="fr">Version française</a></li></ul></div></div><p class="legal">© 2026 Atelier Penh · French-run 360° agency in Phnom Penh · <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></p></div><div class="wrap"><div class="fwm" aria-hidden="true">Atelier <em>Penh</em></div></div></footer>
-<script src="/js/cs.js?v=20261213f" defer></script>
+<script src="/js/cs.js?v=20261213g" defer></script>
 </body>
 </html>

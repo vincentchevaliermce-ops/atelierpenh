@@ -24,8 +24,6 @@
 <link rel="preload" href="/fonts/BricolageGrotesque-normal-11603f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-normal-f0c28d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-italic-78bd98.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-d77319.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-8d0aea.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -514,6 +512,60 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 @media (prefers-reduced-motion:reduce){.show::after{animation:none}.scrollbar,.cdot{display:none}}
 @media (hover:none){.cdot{display:none}}
 
+/* ===== Passe de finition (brief 13/12) ===== */
+:root{--f-mono:"Bricolage Grotesque",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--hair:rgba(19,42,40,.12);--hair-n:rgba(233,239,234,.12)}
+.label,.eyebrow,footer .foot-h,footer .legal,.cs-stats span,.ofr-n,.roi-g small,.uniq small,.chain li small,.hx-proof,.wlist em,.ofr-lim,.feat small,.cc small{font-family:var(--f-display);font-weight:600;letter-spacing:.11em;font-variation-settings:normal}
+.label{font-size:.72rem}
+.hx-bar span,.ofr-lim,.hx-proof{letter-spacing:.06em}
+b,strong,.price,.k,.hx-chip b,.roi-g b,.ofr-p b,.bigstats b,.cs-stats b,.ofr-math b.big,.proof b,.chain .proof b{font-variant-numeric:tabular-nums lining-nums}
+section{padding-block:clamp(72px,9vw,140px)}
+.fx .sp .w>span{transition-duration:.6s;transition-timing-function:var(--ease-out);transition-delay:calc(var(--i,0) * 28ms)}
+.fx .ir{transition:opacity .5s var(--ease-out) var(--d,0ms),transform .6s var(--ease-out) var(--d,0ms),clip-path .6s var(--ease-out) var(--d,0ms)}
+.rv8{transition:opacity .5s var(--ease-out),transform .55s var(--ease-out)}
+/* filets fins plutôt qu'ombres lourdes */
+.cc a{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.cc a:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.feat{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.feat:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.roi-g div{border:1px solid rgba(11,26,25,.4)}
+.ofr{border:1px solid var(--hair-n)}
+.ofr-math>div,.uniq,.uniq div{border-color:var(--hair)}
+.ba-in{box-shadow:none;border:1px solid var(--hair)}
+/* rayons imbriqués : extérieur = intérieur + marge */
+.wtog{border-radius:999px;padding:4px}.wtog button{border-radius:999px}
+.ofr{border-radius:28px}.ofr-c .btn{border-radius:999px}
+.roi-g div{border-radius:20px}
+.cc a{border-radius:20px}.cc a img{border-radius:0}
+/* boutons : courbes, focus et appui */
+.btn{transition:transform .35s var(--ease-out),background-color .25s var(--ease-io),color .25s var(--ease-io),box-shadow .35s var(--ease-out),border-color .25s}
+.btn:active{transform:scale(.97)!important;transition-duration:.08s}
+a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #EE8A33;outline-offset:3px;border-radius:8px}
+.svl a,.wlist a{transition:padding .4s var(--ease-out),background .3s}
+.wlist a:active,.svl a:active,.cc a:active,.feat:active{transform:scale(.99)}
+/* grille 12 colonnes, ruptures asymétriques (accueil) */
+@media(min-width:1000px){
+ .chain .wrap,.apps .wrap,.roi .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+ .chain .wrap>*,.apps .wrap>*,.roi .wrap>*{grid-column:1/-1}
+ .chain .label,.apps .label,.roi .label{grid-column:1/6}
+ .chain h2,.apps h2,.roi h2{grid-column:1/8;grid-row:2}
+ .chain .lede,.apps .lede{grid-column:9/13;grid-row:2;margin:0 0 8px;font-size:1.02rem}
+ .roi .btn{grid-column:1/4;justify-self:start}
+ .chain .proof{grid-column:1/7;justify-self:start}
+}
+/* mobile : une expérience à part */
+@media(max-width:760px){
+ body{font-size:17px;line-height:1.6}
+ section{padding-block:64px}
+ header nav a,.lang a,.lang span{min-height:44px;display:inline-flex;align-items:center}
+ footer li a{display:inline-flex;min-height:44px;align-items:center}
+ footer li{margin:0}
+ .btn{min-height:52px}
+ .show.hx h1{font-size:clamp(40px,11.5vw,56px);line-height:.98}
+ .roi h2,.chain h2{font-size:clamp(34px,9.5vw,44px)}
+ .hx-chip{backdrop-filter:none}
+ .cdot{display:none}
+}
+
 .ofr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:#0B1A19;color:var(--on-night);border-radius:24px;padding:clamp(28px,4vw,56px);margin-top:26px}
 .ofr-n{margin:0;font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#EE8A33}
 .ofr-p{margin:14px 0 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
@@ -557,6 +609,6 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 <div class="wrap"><div class="band"><h2 style="margin-top:0">Start with a free check.</h2><p>Send me your business name or your Google Maps link. I look you up like a customer would, on Google, Maps and ChatGPT, and send you the screenshots. If you like what you see, I design a preview of your site. You pay only if you say yes.</p><div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn solid wa" href="https://wa.me/33687723145?text=Hello%20Vincent%2C%20I%20run%20a%20spa%20or%20salon%20in%20Phnom%20Penh%20and%20I%27d%20like%20a%20free%20check%20of%20my%20business%20on%20Google%2C%20Maps%20and%20ChatGPT." target="_blank" rel="noopener"><svg class="waic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/><path fill="currentColor" d="M21.9 18.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5 0-.1-.3-.2-.6-.4z"/></svg>Get my free check (WhatsApp)</a><a class="btn" href="https://t.me/+33687723145?text=Hello%20Vincent%2C%20I%20run%20a%20spa%20or%20salon%20in%20Phnom%20Penh%20and%20I%27d%20like%20a%20free%20check%20of%20my%20business%20on%20Google%2C%20Maps%20and%20ChatGPT." target="_blank" rel="noopener">Telegram</a></div></div></div>
 </main>
 <footer><div class="wrap"><div class="cols"><div><h2 class="foot-h">Services</h2><ul><li><a href="/fully-booked">Fully Booked · $1,000</a></li><li><a href="/branding-agency-phnom-penh">Branding and identity</a></li><li><a href="/social-media-agency-phnom-penh">Social media</a></li><li><a href="/meta-google-ads-phnom-penh">Meta and Google ads</a></li><li><a href="/website-app-design-phnom-penh">Websites and apps</a></li></ul></div><div><h2 class="foot-h">Case studies</h2><ul><li><a href="/case-study-han-mei">Han Mei Centre</a></li><li><a href="/case-study-moana">Moana Beauty Spa</a></li><li><a href="/case-study-medical-centre">A medical centre (in progress)</a></li><li><a href="/case-study-pharmacy">A pharmacy group (in progress)</a></li><li><a href="/work">All work and concepts</a></li></ul></div><div><h2 class="foot-h">By trade and guides</h2><ul><li><a href="/guides">All guides</a></li><li><a href="/restaurant-website-phnom-penh">Restaurants</a></li><li><a href="/spa-salon-website-phnom-penh">Spas and salons</a></li><li><a href="/hotel-website-phnom-penh">Hotels</a></li><li><a href="/boutique-website-phnom-penh">Boutiques</a></li><li><a href="/website-cost-phnom-penh">Website cost in Phnom Penh</a></li><li><a href="/website-vs-facebook-page">Website or Facebook page?</a></li><li><a href="/whatsapp-booking-website">WhatsApp bookings</a></li></ul></div><div><h2 class="foot-h">Contact</h2><ul><li><a href="https://wa.me/33687723145?text=Hello%20Vincent%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/+33687723145" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/about">About Vincent</a></li><li>Phnom Penh, Cambodia</li><li><a href="/site-spa-salon-phnom-penh" hreflang="fr" lang="fr">Version française</a></li></ul></div></div><p class="legal">© 2026 Atelier Penh · French-run 360° agency in Phnom Penh · <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></p></div><div class="wrap"><div class="fwm" aria-hidden="true">Atelier <em>Penh</em></div></div></footer>
-<script src="/js/cs.js?v=20261213f" defer></script>
+<script src="/js/cs.js?v=20261213g" defer></script>
 </body>
 </html>

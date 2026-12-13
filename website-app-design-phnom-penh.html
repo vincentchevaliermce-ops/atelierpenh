@@ -24,8 +24,6 @@
 <link rel="preload" href="/fonts/BricolageGrotesque-normal-11603f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-normal-f0c28d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-italic-78bd98.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-d77319.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-8d0aea.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -868,6 +866,60 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 .svl a:hover{padding-left:18px;background:linear-gradient(90deg,rgba(238,138,51,.1),transparent)}
 @media (prefers-reduced-motion:reduce){.show::after{animation:none}.scrollbar,.cdot{display:none}}
 @media (hover:none){.cdot{display:none}}
+
+/* ===== Passe de finition (brief 13/12) ===== */
+:root{--f-mono:"Bricolage Grotesque",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--hair:rgba(19,42,40,.12);--hair-n:rgba(233,239,234,.12)}
+.label,.eyebrow,footer .foot-h,footer .legal,.cs-stats span,.ofr-n,.roi-g small,.uniq small,.chain li small,.hx-proof,.wlist em,.ofr-lim,.feat small,.cc small{font-family:var(--f-display);font-weight:600;letter-spacing:.11em;font-variation-settings:normal}
+.label{font-size:.72rem}
+.hx-bar span,.ofr-lim,.hx-proof{letter-spacing:.06em}
+b,strong,.price,.k,.hx-chip b,.roi-g b,.ofr-p b,.bigstats b,.cs-stats b,.ofr-math b.big,.proof b,.chain .proof b{font-variant-numeric:tabular-nums lining-nums}
+section{padding-block:clamp(72px,9vw,140px)}
+.fx .sp .w>span{transition-duration:.6s;transition-timing-function:var(--ease-out);transition-delay:calc(var(--i,0) * 28ms)}
+.fx .ir{transition:opacity .5s var(--ease-out) var(--d,0ms),transform .6s var(--ease-out) var(--d,0ms),clip-path .6s var(--ease-out) var(--d,0ms)}
+.rv8{transition:opacity .5s var(--ease-out),transform .55s var(--ease-out)}
+/* filets fins plutôt qu'ombres lourdes */
+.cc a{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.cc a:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.feat{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.feat:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.roi-g div{border:1px solid rgba(11,26,25,.4)}
+.ofr{border:1px solid var(--hair-n)}
+.ofr-math>div,.uniq,.uniq div{border-color:var(--hair)}
+.ba-in{box-shadow:none;border:1px solid var(--hair)}
+/* rayons imbriqués : extérieur = intérieur + marge */
+.wtog{border-radius:999px;padding:4px}.wtog button{border-radius:999px}
+.ofr{border-radius:28px}.ofr-c .btn{border-radius:999px}
+.roi-g div{border-radius:20px}
+.cc a{border-radius:20px}.cc a img{border-radius:0}
+/* boutons : courbes, focus et appui */
+.btn{transition:transform .35s var(--ease-out),background-color .25s var(--ease-io),color .25s var(--ease-io),box-shadow .35s var(--ease-out),border-color .25s}
+.btn:active{transform:scale(.97)!important;transition-duration:.08s}
+a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #EE8A33;outline-offset:3px;border-radius:8px}
+.svl a,.wlist a{transition:padding .4s var(--ease-out),background .3s}
+.wlist a:active,.svl a:active,.cc a:active,.feat:active{transform:scale(.99)}
+/* grille 12 colonnes, ruptures asymétriques (accueil) */
+@media(min-width:1000px){
+ .chain .wrap,.apps .wrap,.roi .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+ .chain .wrap>*,.apps .wrap>*,.roi .wrap>*{grid-column:1/-1}
+ .chain .label,.apps .label,.roi .label{grid-column:1/6}
+ .chain h2,.apps h2,.roi h2{grid-column:1/8;grid-row:2}
+ .chain .lede,.apps .lede{grid-column:9/13;grid-row:2;margin:0 0 8px;font-size:1.02rem}
+ .roi .btn{grid-column:1/4;justify-self:start}
+ .chain .proof{grid-column:1/7;justify-self:start}
+}
+/* mobile : une expérience à part */
+@media(max-width:760px){
+ body{font-size:17px;line-height:1.6}
+ section{padding-block:64px}
+ header nav a,.lang a,.lang span{min-height:44px;display:inline-flex;align-items:center}
+ footer li a{display:inline-flex;min-height:44px;align-items:center}
+ footer li{margin:0}
+ .btn{min-height:52px}
+ .show.hx h1{font-size:clamp(40px,11.5vw,56px);line-height:.98}
+ .roi h2,.chain h2{font-size:clamp(34px,9.5vw,44px)}
+ .hx-chip{backdrop-filter:none}
+ .cdot{display:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Websites and apps in Phnom Penh", "description": "Websites and apps for businesses in Phnom Penh: sites designed from your brand, in several languages, booking apps with KHQR deposits, class apps for schools, Google and AI visibility.", "url": "https://atelierpenh.com/website-app-design-phnom-penh", "inLanguage": "en", "areaServed": {"@type": "City", "name": "Phnom Penh"}, "provider": {"@type": "ProfessionalService", "@id": "https://atelierpenh.com/#studio", "name": "Atelier Penh", "url": "https://atelierpenh.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you take a commission on bookings?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bookings through your own site or app cost you nothing per client."}}, {"@type": "Question", "name": "Who owns the site?", "acceptedAnswer": {"@type": "Answer", "text": "You do. The domain is registered in your name, and the code is handed over if you ever move to someone else."}}, {"@type": "Question", "name": "Can I change things myself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: photos, prices and texts in your own editor, or send them to me on WhatsApp."}}, {"@type": "Question", "name": "Which languages?", "acceptedAnswer": {"@type": "Answer", "text": "English and French. Chinese, Khmer and Japanese on request, proofread by a native speaker."}}]}</script>
 </head>
@@ -878,6 +930,6 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 <section class="hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> <span>/</span> <span>Services</span> <span>/</span> <span>Websites and apps in Phnom Penh</span></p><p class="label" style="margin-top:18px">Service · Websites and apps</p><h1>Websites and apps in Phnom Penh. <em>Built to book.</em></h1><p class="lede">Sites designed from your brand, fast on a phone and visible on Google and ChatGPT. Booking and class apps that save your team hours every week.</p><div class="cta"><a class="btn solid" href="/start-a-project">Start a project<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a><a class="btn" href="/case-study-han-mei">See the case studies</a></div></div></section><section><div class="wrap"><h2 style="margin-top:0">What you get</h2><div class="grid"><div class="card"><h3>A site from your brand</h3><p>Designed from your identity and your photos, never a recoloured template.</p></div><div class="card"><h3>In your customers&#39; languages</h3><p>English, French, Khmer, Chinese or Japanese, each on its own address so Google shows the right one.</p></div><div class="card"><h3>Booking apps</h3><p>Bookings in a few taps, deposits by KHQR, reminders on Telegram or WhatsApp, your day on one screen. Zero commission.</p></div><div class="card"><h3>Business apps</h3><p>Class apps for schools: trial lessons, roll call in one tap, notes and payments for parents.</p></div><div class="card"><h3>Google and AI visibility</h3><p>Your Google listing in order and pages written so Google and ChatGPT answer with your name.</p></div><div class="card"><h3>Fast and yours</h3><p>Light pages for 4G, your domain in your name, the code and files handed over if you ever move.</p></div></div></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">How it works</h2><ol class="steps"><li><div><b>A free check and a brief</b><br>Where you show up on Google, Maps and ChatGPT, and what your site or app must do.</div></li><li><div><b>You see it first</b><br>A first preview shown on a tablet before you commit.</div></li><li><div><b>Build and launch</b><br>Online in a few days to a few weeks, with the date written in the quote.</div></li><li><div><b>Results you can see</b><br>A one-page report after three months: requests and bookings.</div></li></ol></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">Recent sites and apps</h2><div class="cs-gal"><figure class="w"><img src="/img/cs-med-tele.webp" alt="Medical centre · teleconsultation (in progress)" loading="lazy" decoding="async"><figcaption>Medical centre · teleconsultation (in progress)</figcaption></figure><figure class="w"><img src="/img/hm-desk.webp" alt="Han Mei · site in three languages" loading="lazy" decoding="async"><figcaption>Han Mei · site in three languages</figcaption></figure><figure><img src="/img/hm-app-teacher.webp" alt="Han Mei · class app" loading="lazy" decoding="async"><figcaption>Han Mei · class app</figcaption></figure><figure><img src="/img/mo-booking.webp" alt="Moana · booking app" loading="lazy" decoding="async"><figcaption>Moana · booking app</figcaption></figure><figure class="w"><img src="/img/moana-desk.webp" alt="Moana · site in five languages" loading="lazy" decoding="async"><figcaption>Moana · site in five languages</figcaption></figure></div><div class="cases"><a href="/case-study-han-mei"><img src="/img/hm-desk.webp" alt="" loading="lazy" decoding="async"><div><b>Han Mei Centre</b><span>Chinese school · the full 360°</span></div></a><a href="/case-study-moana"><img src="/img/moana-desk.webp" alt="" loading="lazy" decoding="async"><div><b>Moana Beauty Spa</b><span>Beauty spa · brand, site, booking app</span></div></a><a href="/case-study-medical-centre"><img src="/img/cs-med-home.webp" alt="" loading="lazy" decoding="async"><div><b>A European medical centre</b><span>In progress · site, teleconsultation, visibility</span></div></a><a href="/case-study-pharmacy"><img src="/img/cs-ph-colours.webp" alt="" loading="lazy" decoding="async"><div><b>A pharmacy group</b><span>In progress · strategy, identity, brand book</span></div></a></div><p>Looking for a specific trade? See <a href="/restaurant-website-phnom-penh">restaurants</a>, <a href="/spa-salon-website-phnom-penh">spas and salons</a>, <a href="/hotel-website-phnom-penh">hotels</a> and <a href="/boutique-website-phnom-penh">boutiques</a>.</p></div></section><section class="faq" id="faq"><div class="wrap"><h2>Questions business owners ask</h2><details><summary>Do you take a commission on bookings?</summary><p>No. Bookings through your own site or app cost you nothing per client.</p></details><details><summary>Who owns the site?</summary><p>You do. The domain is registered in your name, and the code is handed over if you ever move to someone else.</p></details><details><summary>Can I change things myself?</summary><p>Yes: photos, prices and texts in your own editor, or send them to me on WhatsApp.</p></details><details><summary>Which languages?</summary><p>English and French. Chinese, Khmer and Japanese on request, proofread by a native speaker.</p></details></div></section><div class="wrap"><div class="band"><h2 style="margin-top:0">Let&#39;s talk about your project.</h2><p>Tell me what you need, your budget and your timing. I reply the same day.</p><div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn solid" href="/start-a-project">Start a project</a><a class="btn" href="/case-study-han-mei">See the case studies</a></div></div></div>
 </main>
 <footer><div class="wrap"><div class="cols"><div><h2 class="foot-h">Services</h2><ul><li><a href="/fully-booked">Fully Booked · $1,000</a></li><li><a href="/branding-agency-phnom-penh">Branding and identity</a></li><li><a href="/social-media-agency-phnom-penh">Social media</a></li><li><a href="/meta-google-ads-phnom-penh">Meta and Google ads</a></li><li><a href="/website-app-design-phnom-penh">Websites and apps</a></li></ul></div><div><h2 class="foot-h">Case studies</h2><ul><li><a href="/case-study-han-mei">Han Mei Centre</a></li><li><a href="/case-study-moana">Moana Beauty Spa</a></li><li><a href="/case-study-medical-centre">A medical centre (in progress)</a></li><li><a href="/case-study-pharmacy">A pharmacy group (in progress)</a></li><li><a href="/work">All work and concepts</a></li></ul></div><div><h2 class="foot-h">By trade and guides</h2><ul><li><a href="/guides">All guides</a></li><li><a href="/restaurant-website-phnom-penh">Restaurants</a></li><li><a href="/spa-salon-website-phnom-penh">Spas and salons</a></li><li><a href="/hotel-website-phnom-penh">Hotels</a></li><li><a href="/boutique-website-phnom-penh">Boutiques</a></li><li><a href="/website-cost-phnom-penh">Website cost in Phnom Penh</a></li><li><a href="/website-vs-facebook-page">Website or Facebook page?</a></li><li><a href="/whatsapp-booking-website">WhatsApp bookings</a></li></ul></div><div><h2 class="foot-h">Contact</h2><ul><li><a href="https://wa.me/33687723145?text=Hello%20Vincent%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/+33687723145" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/about">About Vincent</a></li><li>Phnom Penh, Cambodia</li><li><a href="/creation-site-appli-phnom-penh" hreflang="fr" lang="fr">Version française</a></li></ul></div></div><p class="legal">© 2026 Atelier Penh · French-run 360° agency in Phnom Penh · <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></p></div><div class="wrap"><div class="fwm" aria-hidden="true">Atelier <em>Penh</em></div></div></footer>
-<script src="/js/cs.js?v=20261213f" defer></script>
+<script src="/js/cs.js?v=20261213g" defer></script>
 </body>
 </html>

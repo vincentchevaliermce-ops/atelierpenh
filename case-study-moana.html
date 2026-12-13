@@ -24,8 +24,6 @@
 <link rel="preload" href="/fonts/BricolageGrotesque-normal-11603f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-normal-f0c28d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-italic-78bd98.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-d77319.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-8d0aea.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -868,6 +866,60 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 .svl a:hover{padding-left:18px;background:linear-gradient(90deg,rgba(238,138,51,.1),transparent)}
 @media (prefers-reduced-motion:reduce){.show::after{animation:none}.scrollbar,.cdot{display:none}}
 @media (hover:none){.cdot{display:none}}
+
+/* ===== Passe de finition (brief 13/12) ===== */
+:root{--f-mono:"Bricolage Grotesque",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--hair:rgba(19,42,40,.12);--hair-n:rgba(233,239,234,.12)}
+.label,.eyebrow,footer .foot-h,footer .legal,.cs-stats span,.ofr-n,.roi-g small,.uniq small,.chain li small,.hx-proof,.wlist em,.ofr-lim,.feat small,.cc small{font-family:var(--f-display);font-weight:600;letter-spacing:.11em;font-variation-settings:normal}
+.label{font-size:.72rem}
+.hx-bar span,.ofr-lim,.hx-proof{letter-spacing:.06em}
+b,strong,.price,.k,.hx-chip b,.roi-g b,.ofr-p b,.bigstats b,.cs-stats b,.ofr-math b.big,.proof b,.chain .proof b{font-variant-numeric:tabular-nums lining-nums}
+section{padding-block:clamp(72px,9vw,140px)}
+.fx .sp .w>span{transition-duration:.6s;transition-timing-function:var(--ease-out);transition-delay:calc(var(--i,0) * 28ms)}
+.fx .ir{transition:opacity .5s var(--ease-out) var(--d,0ms),transform .6s var(--ease-out) var(--d,0ms),clip-path .6s var(--ease-out) var(--d,0ms)}
+.rv8{transition:opacity .5s var(--ease-out),transform .55s var(--ease-out)}
+/* filets fins plutôt qu'ombres lourdes */
+.cc a{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.cc a:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.feat{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.feat:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.roi-g div{border:1px solid rgba(11,26,25,.4)}
+.ofr{border:1px solid var(--hair-n)}
+.ofr-math>div,.uniq,.uniq div{border-color:var(--hair)}
+.ba-in{box-shadow:none;border:1px solid var(--hair)}
+/* rayons imbriqués : extérieur = intérieur + marge */
+.wtog{border-radius:999px;padding:4px}.wtog button{border-radius:999px}
+.ofr{border-radius:28px}.ofr-c .btn{border-radius:999px}
+.roi-g div{border-radius:20px}
+.cc a{border-radius:20px}.cc a img{border-radius:0}
+/* boutons : courbes, focus et appui */
+.btn{transition:transform .35s var(--ease-out),background-color .25s var(--ease-io),color .25s var(--ease-io),box-shadow .35s var(--ease-out),border-color .25s}
+.btn:active{transform:scale(.97)!important;transition-duration:.08s}
+a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #EE8A33;outline-offset:3px;border-radius:8px}
+.svl a,.wlist a{transition:padding .4s var(--ease-out),background .3s}
+.wlist a:active,.svl a:active,.cc a:active,.feat:active{transform:scale(.99)}
+/* grille 12 colonnes, ruptures asymétriques (accueil) */
+@media(min-width:1000px){
+ .chain .wrap,.apps .wrap,.roi .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+ .chain .wrap>*,.apps .wrap>*,.roi .wrap>*{grid-column:1/-1}
+ .chain .label,.apps .label,.roi .label{grid-column:1/6}
+ .chain h2,.apps h2,.roi h2{grid-column:1/8;grid-row:2}
+ .chain .lede,.apps .lede{grid-column:9/13;grid-row:2;margin:0 0 8px;font-size:1.02rem}
+ .roi .btn{grid-column:1/4;justify-self:start}
+ .chain .proof{grid-column:1/7;justify-self:start}
+}
+/* mobile : une expérience à part */
+@media(max-width:760px){
+ body{font-size:17px;line-height:1.6}
+ section{padding-block:64px}
+ header nav a,.lang a,.lang span{min-height:44px;display:inline-flex;align-items:center}
+ footer li a{display:inline-flex;min-height:44px;align-items:center}
+ footer li{margin:0}
+ .btn{min-height:52px}
+ .show.hx h1{font-size:clamp(40px,11.5vw,56px);line-height:.98}
+ .roi h2,.chain h2{font-size:clamp(34px,9.5vw,44px)}
+ .hx-chip{backdrop-filter:none}
+ .cdot{display:none}
+}
 </style>
 
 </head>
@@ -878,6 +930,6 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 <section class="hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> <span>/</span> <span>Case studies</span> <span>/</span> <span>Moana Beauty Spa</span></p><p class="label" style="margin-top:18px">Case study · Beauty · Tonle Bassac, Phnom Penh</p><h1>Moana Beauty Spa. <em>A small spa, a brand that books.</em></h1><p class="lede">A beauty spa a short walk from BKK1. I built the whole brand around it, from the logo on the window to the booking on the phone.</p><div class="cta"><a class="btn solid" href="https://moanabeautyspa-phnompenh.com/" target="_blank" rel="noopener">Visit the live site<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a><a class="btn" href="/start-a-project">Start a project</a></div><div class="cs-stats"><div><b>×3</b><span>revenue in two months</span></div><div><b>10 → 95</b><span>Google reviews</span></div><div><b>30+</b><span>bookings in the first month online</span></div><div><b>5</b><span>languages on the site</span></div><div><b>~$32</b><span>average spend</span></div></div></div></section><section class="story"><div class="wrap"><div class="st-row"><p class="label">01 · The problem</p><p class="st-t">A good spa living on walk-ins and messages. Prices hard to find, no way to book at night, nothing to make a traveller stop on the street.</p></div><div class="st-row"><p class="label">02 · The idea</p><p class="st-t">A premium but warm look, gold on rose, the same on the window, the menu and the phone. Clear prices everywhere, booking in a few taps, gift cards for the holidays, and a steady rhythm on Google.</p></div></div></section><section style="padding-top:0"><div class="wrap"><p class="label">03 · What I made</p><h2 style="margin-top:0">Website in five languages and booking app</h2><div class="cs-gal"><figure class="w"><img src="/img/moana-desk.webp" alt="moanabeautyspa-phnompenh.com" loading="lazy" decoding="async"><figcaption>moanabeautyspa-phnompenh.com</figcaption></figure><figure><img src="/img/mo-site-gift.webp" alt="Gift cards online" loading="lazy" decoding="async"><figcaption>Gift cards online</figcaption></figure><figure><img src="/img/mo-booking.webp" alt="Booking: treatment, day and time" loading="lazy" decoding="async"><figcaption>Booking: treatment, day and time</figcaption></figure><figure><img src="/img/mo-langs.webp" alt="Five languages" loading="lazy" decoding="async"><figcaption>Five languages</figcaption></figure></div></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">Social video and Google posts</h2><div class="cs-gal"><figure class="t"><video data-inview src="/img/mo-vid-asmr.mp4" poster="/img/mo-vid-asmr.jpg" muted loop playsinline preload="none" aria-label="Reel: ASMR Stop Scroll"></video><figcaption>Reel: ASMR Stop Scroll</figcaption></figure><figure class="w"><img src="/img/mo-post-asmr.webp" alt="Signature treatment" loading="lazy" decoding="async"><figcaption>Signature treatment</figcaption></figure><figure><img src="/img/mo-post-trio.webp" alt="Package" loading="lazy" decoding="async"><figcaption>Package</figcaption></figure><figure><img src="/img/mo-post-gift.webp" alt="Gift cards" loading="lazy" decoding="async"><figcaption>Gift cards</figcaption></figure></div></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">Identity and print</h2><div class="cs-gal"><figure><img src="/img/mo-poster.webp" alt="“Scan &amp; book” window poster" loading="lazy" decoding="async"><figcaption>“Scan &amp; book” window poster</figcaption></figure><figure><img src="/img/mo-menu.webp" alt="Printed menu" loading="lazy" decoding="async"><figcaption>Printed menu</figcaption></figure><figure class="w"><img src="/img/mo-board.webp" alt="Outdoor menu board, night version" loading="lazy" decoding="async"><figcaption>Outdoor menu board, night version</figcaption></figure><figure class="w"><img src="/img/mo-giftcard.webp" alt="Gift card" loading="lazy" decoding="async"><figcaption>Gift card</figcaption></figure></div></div></section><section style="padding-top:0"><div class="wrap"><p class="label">Before / after</p><h2 style="margin-top:0">Drag the line. <em>See the difference.</em></h2><div style="max-width:900px"><figure class="ba"><div class="ba-in"><img src="/img/ba-mo-after.webp" alt="After · Moana Beauty Spa: the new unit today, then the planned spa front" loading="lazy" decoding="async"><img class="ba-b" src="/img/ba-mo-before.webp" alt="Before · Moana Beauty Spa: the new unit today, then the planned spa front" loading="lazy" decoding="async"><span class="ba-tag l">Before</span><span class="ba-tag r">After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"><span class="ba-h"></span></div><figcaption>Moana Beauty Spa: the new unit today, then the planned spa front</figcaption></figure></div></div></section><section style="padding-top:0"><div class="wrap"><p class="label">04 · Results</p><h2 style="margin-top:0">Results</h2><p class="honest">In its first month online, the site brought 30 bookings and more, with an average spend around $32: about $950 of extra revenue. Two months on, revenue has tripled and Google reviews went from 10 to 95. Figures shared by Moana Beauty Spa. Moana was my first client and is a business close to me: I say so, so you can weigh the figures.</p></div></section><div class="wrap"><div class="band"><h2 style="margin-top:0">Your spa, clinic or restaurant next?</h2><p>Tell me about your project: what you need, your budget, your timing. I reply the same day.</p><div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn solid" href="/start-a-project">Start a project</a><a class="btn" href="/case-study-han-mei">Next case: Han Mei Centre</a></div></div></div>
 </main>
 <footer><div class="wrap"><div class="cols"><div><h2 class="foot-h">Services</h2><ul><li><a href="/fully-booked">Fully Booked · $1,000</a></li><li><a href="/branding-agency-phnom-penh">Branding and identity</a></li><li><a href="/social-media-agency-phnom-penh">Social media</a></li><li><a href="/meta-google-ads-phnom-penh">Meta and Google ads</a></li><li><a href="/website-app-design-phnom-penh">Websites and apps</a></li></ul></div><div><h2 class="foot-h">Case studies</h2><ul><li><a href="/case-study-han-mei">Han Mei Centre</a></li><li><a href="/case-study-moana">Moana Beauty Spa</a></li><li><a href="/case-study-medical-centre">A medical centre (in progress)</a></li><li><a href="/case-study-pharmacy">A pharmacy group (in progress)</a></li><li><a href="/work">All work and concepts</a></li></ul></div><div><h2 class="foot-h">By trade and guides</h2><ul><li><a href="/guides">All guides</a></li><li><a href="/restaurant-website-phnom-penh">Restaurants</a></li><li><a href="/spa-salon-website-phnom-penh">Spas and salons</a></li><li><a href="/hotel-website-phnom-penh">Hotels</a></li><li><a href="/boutique-website-phnom-penh">Boutiques</a></li><li><a href="/website-cost-phnom-penh">Website cost in Phnom Penh</a></li><li><a href="/website-vs-facebook-page">Website or Facebook page?</a></li><li><a href="/whatsapp-booking-website">WhatsApp bookings</a></li></ul></div><div><h2 class="foot-h">Contact</h2><ul><li><a href="https://wa.me/33687723145?text=Hello%20Vincent%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/+33687723145" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/about">About Vincent</a></li><li>Phnom Penh, Cambodia</li><li><a href="/etude-de-cas-moana" hreflang="fr" lang="fr">Version française</a></li></ul></div></div><p class="legal">© 2026 Atelier Penh · French-run 360° agency in Phnom Penh · <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></p></div><div class="wrap"><div class="fwm" aria-hidden="true">Atelier <em>Penh</em></div></div></footer>
-<script src="/js/cs.js?v=20261213f" defer></script>
+<script src="/js/cs.js?v=20261213g" defer></script>
 </body>
 </html>

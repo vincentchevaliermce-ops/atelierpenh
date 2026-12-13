@@ -24,8 +24,6 @@
 <link rel="preload" href="/fonts/BricolageGrotesque-normal-11603f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-normal-f0c28d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-italic-78bd98.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-d77319.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/IBMPlexMono-normal-8d0aea.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -869,6 +867,60 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 @media (prefers-reduced-motion:reduce){.show::after{animation:none}.scrollbar,.cdot{display:none}}
 @media (hover:none){.cdot{display:none}}
 
+/* ===== Passe de finition (brief 13/12) ===== */
+:root{--f-mono:"Bricolage Grotesque",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--hair:rgba(19,42,40,.12);--hair-n:rgba(233,239,234,.12)}
+.label,.eyebrow,footer .foot-h,footer .legal,.cs-stats span,.ofr-n,.roi-g small,.uniq small,.chain li small,.hx-proof,.wlist em,.ofr-lim,.feat small,.cc small{font-family:var(--f-display);font-weight:600;letter-spacing:.11em;font-variation-settings:normal}
+.label{font-size:.72rem}
+.hx-bar span,.ofr-lim,.hx-proof{letter-spacing:.06em}
+b,strong,.price,.k,.hx-chip b,.roi-g b,.ofr-p b,.bigstats b,.cs-stats b,.ofr-math b.big,.proof b,.chain .proof b{font-variant-numeric:tabular-nums lining-nums}
+section{padding-block:clamp(72px,9vw,140px)}
+.fx .sp .w>span{transition-duration:.6s;transition-timing-function:var(--ease-out);transition-delay:calc(var(--i,0) * 28ms)}
+.fx .ir{transition:opacity .5s var(--ease-out) var(--d,0ms),transform .6s var(--ease-out) var(--d,0ms),clip-path .6s var(--ease-out) var(--d,0ms)}
+.rv8{transition:opacity .5s var(--ease-out),transform .55s var(--ease-out)}
+/* filets fins plutôt qu'ombres lourdes */
+.cc a{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.cc a:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.feat{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.feat:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.roi-g div{border:1px solid rgba(11,26,25,.4)}
+.ofr{border:1px solid var(--hair-n)}
+.ofr-math>div,.uniq,.uniq div{border-color:var(--hair)}
+.ba-in{box-shadow:none;border:1px solid var(--hair)}
+/* rayons imbriqués : extérieur = intérieur + marge */
+.wtog{border-radius:999px;padding:4px}.wtog button{border-radius:999px}
+.ofr{border-radius:28px}.ofr-c .btn{border-radius:999px}
+.roi-g div{border-radius:20px}
+.cc a{border-radius:20px}.cc a img{border-radius:0}
+/* boutons : courbes, focus et appui */
+.btn{transition:transform .35s var(--ease-out),background-color .25s var(--ease-io),color .25s var(--ease-io),box-shadow .35s var(--ease-out),border-color .25s}
+.btn:active{transform:scale(.97)!important;transition-duration:.08s}
+a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #EE8A33;outline-offset:3px;border-radius:8px}
+.svl a,.wlist a{transition:padding .4s var(--ease-out),background .3s}
+.wlist a:active,.svl a:active,.cc a:active,.feat:active{transform:scale(.99)}
+/* grille 12 colonnes, ruptures asymétriques (accueil) */
+@media(min-width:1000px){
+ .chain .wrap,.apps .wrap,.roi .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+ .chain .wrap>*,.apps .wrap>*,.roi .wrap>*{grid-column:1/-1}
+ .chain .label,.apps .label,.roi .label{grid-column:1/6}
+ .chain h2,.apps h2,.roi h2{grid-column:1/8;grid-row:2}
+ .chain .lede,.apps .lede{grid-column:9/13;grid-row:2;margin:0 0 8px;font-size:1.02rem}
+ .roi .btn{grid-column:1/4;justify-self:start}
+ .chain .proof{grid-column:1/7;justify-self:start}
+}
+/* mobile : une expérience à part */
+@media(max-width:760px){
+ body{font-size:17px;line-height:1.6}
+ section{padding-block:64px}
+ header nav a,.lang a,.lang span{min-height:44px;display:inline-flex;align-items:center}
+ footer li a{display:inline-flex;min-height:44px;align-items:center}
+ footer li{margin:0}
+ .btn{min-height:52px}
+ .show.hx h1{font-size:clamp(40px,11.5vw,56px);line-height:.98}
+ .roi h2,.chain h2{font-size:clamp(34px,9.5vw,44px)}
+ .hx-chip{backdrop-filter:none}
+ .cdot{display:none}
+}
+
 .ofr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:#0B1A19;color:var(--on-night);border-radius:24px;padding:clamp(28px,4vw,56px);margin-top:26px}
 .ofr-n{margin:0;font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#EE8A33}
 .ofr-p{margin:14px 0 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
@@ -901,6 +953,6 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 <section class="hero"><div class="wrap"><p class="crumbs"><a href="/fr">Accueil</a> <span>/</span> <span>Travaux</span></p><p class="label" style="margin-top:18px">Travaux</p><h1>Les travaux. <em>De vrais clients, de vrais résultats.</em></h1><p class="lede">Deux projets livrés, deux en cours et huit concepts. Chaque cas montre ce qui a été fait, comment, et ce que ça a changé. Aucun chiffre inventé.</p><div class="cta"><a class="btn solid" href="/demarrer-un-projet">Lancer un projet<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div></div></section><section><div class="wrap"><h2 style="margin-top:0">Études de cas</h2><div class="wtog" role="group" aria-label="Affichage"><button type="button" data-v="grid" aria-pressed="true">Grille</button><button type="button" data-v="list" aria-pressed="false">Liste</button></div><div id="wgrid"><div class="cc"><a href="/etude-de-cas-han-mei"><div class="im"><img src="/img/card-han-mei.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span class="view">Voir le cas →</span></div><div class="tx"><small>École de chinois · Phnom Penh · livré</small><h3>Han Mei Centre : une seule marque, du site à l’appli, des réseaux à la pub.</h3><ul><li><b>93/100</b>vitesse sur mobile, contre 73 avant</li><li><b>29</b>vidéos courtes pour les réseaux</li></ul></div></a><a href="/etude-de-cas-moana"><div class="im"><img src="/img/card-moana.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span class="view">Voir le cas →</span></div><div class="tx"><small>Spa · Phnom Penh · livré</small><h3>Moana Beauty Spa : une nouvelle marque, 30+ réservations le premier mois.</h3><ul><li><b>30+</b>réservations le premier mois</li><li><b>5</b>langues sur le site</li></ul></div></a><a href="/etude-de-cas-centre-medical"><div class="im"><img src="/img/card-medical.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span class="view">Voir le cas →</span></div><div class="tx"><small>Santé · Phnom Penh · en cours</small><h3>Un centre médical européen : soigné dans votre langue, trouvé sur Google et l’IA.</h3><ul><li><b>55</b>pages prévues pour Google</li><li><b>3</b>langues du site</li></ul></div></a><a href="/etude-de-cas-pharmacie"><div class="im"><img src="/img/card-pharmacy.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span class="view">Voir le cas →</span></div><div class="tx"><small>Pharmacie · Phnom Penh · en cours</small><h3>Un groupe familial de pharmacies : des décennies de conseil, une nouvelle identité.</h3><ul><li><b>57</b>pages de charte graphique</li><li><b>3</b>profils clients derrière chaque choix</li></ul></div></a></div></div><div id="wlist" class="wlist" hidden><a href="/etude-de-cas-han-mei" data-img="/img/card-han-mei.webp"><img src="/img/card-han-mei.webp" alt="" loading="lazy"><b>Han Mei Centre </b><span>École de chinois</span><em>livré</em><i aria-hidden="true">→</i></a><a href="/etude-de-cas-moana" data-img="/img/card-moana.webp"><img src="/img/card-moana.webp" alt="" loading="lazy"><b>Moana Beauty Spa </b><span>Spa</span><em>livré</em><i aria-hidden="true">→</i></a><a href="/etude-de-cas-centre-medical" data-img="/img/card-medical.webp"><img src="/img/card-medical.webp" alt="" loading="lazy"><b>Un centre médical européen </b><span>Santé</span><em>en cours</em><i aria-hidden="true">→</i></a><a href="/etude-de-cas-pharmacie" data-img="/img/card-pharmacy.webp"><img src="/img/card-pharmacy.webp" alt="" loading="lazy"><b>Un groupe familial de pharmacies </b><span>Pharmacie</span><em>en cours</em><i aria-hidden="true">→</i></a></div></div></section><section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">Concepts</h2><p class="lede" style="max-width:62ch">Des concepts de sites dessinés pour de vraies entreprises du Cambodge, à partir de leur logo, de leurs couleurs et de leurs photos. Non commandés : noms masqués par respect pour chaque marque.</p><div class="cs-gal cg4"><figure><video data-inview src="/img/work-54.mp4" data-poster="/img/work-54.jpg" muted loop playsinline preload="none" aria-label="Centre de plongée · Koh Rong"></video><figcaption>Centre de plongée · Koh Rong</figcaption></figure><figure><video data-inview src="/img/work-49.mp4" data-poster="/img/work-49.jpg" muted loop playsinline preload="none" aria-label="Théâtre d’ombres · Siem Reap"></video><figcaption>Théâtre d’ombres · Siem Reap</figcaption></figure><figure><video data-inview src="/img/work-47.mp4" data-poster="/img/work-47.jpg" muted loop playsinline preload="none" aria-label="Hôtel et appartements · Daun Penh"></video><figcaption>Hôtel et appartements · Daun Penh</figcaption></figure><figure><video data-inview src="/img/work-38.mp4" data-poster="/img/work-38.jpg" muted loop playsinline preload="none" aria-label="Hôtel, vue rooftop à 360° · Wat Phnom"></video><figcaption>Hôtel, vue rooftop à 360° · Wat Phnom</figcaption></figure><figure><video data-inview src="/img/work-01.mp4" data-poster="/img/work-01.jpg" muted loop playsinline preload="none" aria-label="Maison de couture · Daun Penh"></video><figcaption>Maison de couture · Daun Penh</figcaption></figure><figure><video data-inview src="/img/work-04.mp4" data-poster="/img/work-04.jpg" muted loop playsinline preload="none" aria-label="Bar steak et wok · Phnom Penh"></video><figcaption>Bar steak et wok · Phnom Penh</figcaption></figure><figure><video data-inview src="/img/work-12.mp4" data-poster="/img/work-12.jpg" muted loop playsinline preload="none" aria-label="Atelier d’art contemporain · Daun Penh"></video><figcaption>Atelier d’art contemporain · Daun Penh</figcaption></figure><figure><video data-inview src="/img/work-31.mp4" data-poster="/img/work-31.jpg" muted loop playsinline preload="none" aria-label="Centre médical européen · Daun Penh"></video><figcaption>Centre médical européen · Daun Penh</figcaption></figure></div></div></section><div class="wrap"><div class="band"><h2 style="margin-top:0">Parlez-moi de votre projet.</h2><p>Choisissez ce qu’il vous faut : votre message s’écrit tout seul. Envoyez-le par WhatsApp, Telegram ou e-mail.</p><div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn solid" href="/demarrer-un-projet">Lancer un projet</a></div></div></div>
 </main>
 <footer><div class="wrap"><div class="cols"><div><h2 class="foot-h">Métiers</h2><ul><li><a href="/offre-fully-booked">Fully Booked · 1 000 $</a></li><li><a href="/agence-branding-phnom-penh">Stratégie de marque et identité</a></li><li><a href="/agence-reseaux-sociaux-phnom-penh">Réseaux sociaux</a></li><li><a href="/publicite-meta-google-phnom-penh">Publicité Meta et Google</a></li><li><a href="/creation-site-appli-phnom-penh">Sites et applis</a></li></ul></div><div><h2 class="foot-h">Études de cas</h2><ul><li><a href="/etude-de-cas-han-mei">Han Mei Centre</a></li><li><a href="/etude-de-cas-moana">Moana Beauty Spa</a></li><li><a href="/etude-de-cas-centre-medical">Un centre médical (en cours)</a></li><li><a href="/etude-de-cas-pharmacie">Un groupe de pharmacies (en cours)</a></li><li><a href="/travaux">Tous les travaux et concepts</a></li></ul></div><div><h2 class="foot-h">Par métier et guides</h2><ul><li><a href="/conseils">Tous les conseils</a></li><li><a href="/site-restaurant-phnom-penh">Restaurants</a></li><li><a href="/site-spa-salon-phnom-penh">Spas et salons</a></li><li><a href="/site-hotel-phnom-penh">Hôtels</a></li><li><a href="/site-boutique-phnom-penh">Boutiques</a></li><li><a href="/prix-site-internet-phnom-penh">Prix d’un site à Phnom Penh</a></li><li><a href="/site-internet-ou-page-facebook">Site ou page Facebook ?</a></li><li><a href="/reservations-whatsapp-site">Réservations WhatsApp</a></li></ul></div><div><h2 class="foot-h">Contact</h2><ul><li><a href="https://wa.me/33687723145?text=Bonjour%20Vincent%2C%20j%E2%80%99aimerais%20parler%20d%E2%80%99un%20projet." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/+33687723145" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></li><li><a href="/a-propos">Qui est Vincent</a></li><li>Phnom Penh, Cambodge</li><li><a href="/work" hreflang="en" lang="en">English version</a></li></ul></div></div><p class="legal">© 2026 Atelier Penh · Agence 360° tenue par un Français à Phnom Penh · <a href="mailto:vincent@atelierpenh.com">vincent@atelierpenh.com</a></p></div><div class="wrap"><div class="fwm" aria-hidden="true">Atelier <em>Penh</em></div></div></footer>
-<script src="/js/cs.js?v=20261213f" defer></script>
+<script src="/js/cs.js?v=20261213g" defer></script>
 </body>
 </html>

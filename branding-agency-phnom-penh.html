@@ -432,6 +432,19 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 .cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:10px 14px;border-radius:999px;background:#EE8A33;color:#0B1A19;font:700 13px/1 var(--f-display);opacity:0;transform:translate(14px,14px) scale(.8);transition:opacity .18s,transform .18s;white-space:nowrap}
 .cur.on{opacity:1;transform:translate(14px,14px) scale(1)}
 @media (prefers-reduced-motion:reduce){.wprev,.cur{transition:none}}
+
+.roi{background:#E2914A;color:#0B1A19}
+.roi .wrap{padding-block:clamp(64px,8vw,110px)}
+.roi .label{color:#0B1A19;opacity:.75}
+.roi h2{font:700 clamp(38px,5.4vw,76px)/1 var(--f-display);letter-spacing:-.025em;margin:0;max-width:16ch}
+.roi h2 em{display:block;font-family:var(--f-body);font-weight:400;font-style:italic;color:#5A2608}
+.roi-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:44px 0 34px}
+.roi-g div{background:#0B1A19;color:#E8EFEC;border-radius:20px;padding:28px 26px 30px}
+.roi-g small{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#EE8A33}
+.roi-g b{display:block;font:700 clamp(24px,2.3vw,32px)/1.1 var(--f-display);margin:14px 0 12px;color:#fff}
+.roi-g p{margin:0;font-size:16px;line-height:1.5;color:#B9C7C2}
+.roi .btn.solid{background:#0B1A19;color:#fff;border-color:#0B1A19}
+@media(max-width:860px){.roi-g{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Branding in Phnom Penh", "description": "Brand strategy, logo and brand guidelines for businesses in Phnom Penh, by a French-run 360° agency. From positioning to the shop front, the menu and the first post.", "url": "https://atelierpenh.com/branding-agency-phnom-penh", "inLanguage": "en", "areaServed": {"@type": "City", "name": "Phnom Penh"}, "provider": {"@type": "ProfessionalService", "@id": "https://atelierpenh.com/#studio", "name": "Atelier Penh", "url": "https://atelierpenh.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a brand identity take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the scope. The dates are written in your quote, and the clock starts once the brief is validated."}}, {"@type": "Question", "name": "Do I need a new name?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. If your name works, we keep it and build the identity around it."}}, {"@type": "Question", "name": "Who owns the logo?", "acceptedAnswer": {"@type": "Answer", "text": "You do. You receive the source files and the guidelines."}}, {"@type": "Question", "name": "Can you work with my existing logo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many projects start by tidying up an existing logo and building the rest of the identity around it."}}]}</script>
 </head>

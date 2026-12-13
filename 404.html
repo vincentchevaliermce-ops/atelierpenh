@@ -512,6 +512,60 @@ body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper
 @media (prefers-reduced-motion:reduce){.show::after{animation:none}.scrollbar,.cdot{display:none}}
 @media (hover:none){.cdot{display:none}}
 
+/* ===== Passe de finition (brief 13/12) ===== */
+:root{--f-mono:"Bricolage Grotesque",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--hair:rgba(19,42,40,.12);--hair-n:rgba(233,239,234,.12)}
+.label,.eyebrow,footer .foot-h,footer .legal,.cs-stats span,.ofr-n,.roi-g small,.uniq small,.chain li small,.hx-proof,.wlist em,.ofr-lim,.feat small,.cc small{font-family:var(--f-display);font-weight:600;letter-spacing:.11em;font-variation-settings:normal}
+.label{font-size:.72rem}
+.hx-bar span,.ofr-lim,.hx-proof{letter-spacing:.06em}
+b,strong,.price,.k,.hx-chip b,.roi-g b,.ofr-p b,.bigstats b,.cs-stats b,.ofr-math b.big,.proof b,.chain .proof b{font-variant-numeric:tabular-nums lining-nums}
+section{padding-block:clamp(72px,9vw,140px)}
+.fx .sp .w>span{transition-duration:.6s;transition-timing-function:var(--ease-out);transition-delay:calc(var(--i,0) * 28ms)}
+.fx .ir{transition:opacity .5s var(--ease-out) var(--d,0ms),transform .6s var(--ease-out) var(--d,0ms),clip-path .6s var(--ease-out) var(--d,0ms)}
+.rv8{transition:opacity .5s var(--ease-out),transform .55s var(--ease-out)}
+/* filets fins plutôt qu'ombres lourdes */
+.cc a{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.cc a:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.feat{border:1px solid var(--hair);box-shadow:none;transition:transform .45s var(--ease-out),border-color .3s}
+.feat:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(19,42,40,.28)}
+.roi-g div{border:1px solid rgba(11,26,25,.4)}
+.ofr{border:1px solid var(--hair-n)}
+.ofr-math>div,.uniq,.uniq div{border-color:var(--hair)}
+.ba-in{box-shadow:none;border:1px solid var(--hair)}
+/* rayons imbriqués : extérieur = intérieur + marge */
+.wtog{border-radius:999px;padding:4px}.wtog button{border-radius:999px}
+.ofr{border-radius:28px}.ofr-c .btn{border-radius:999px}
+.roi-g div{border-radius:20px}
+.cc a{border-radius:20px}.cc a img{border-radius:0}
+/* boutons : courbes, focus et appui */
+.btn{transition:transform .35s var(--ease-out),background-color .25s var(--ease-io),color .25s var(--ease-io),box-shadow .35s var(--ease-out),border-color .25s}
+.btn:active{transform:scale(.97)!important;transition-duration:.08s}
+a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #EE8A33;outline-offset:3px;border-radius:8px}
+.svl a,.wlist a{transition:padding .4s var(--ease-out),background .3s}
+.wlist a:active,.svl a:active,.cc a:active,.feat:active{transform:scale(.99)}
+/* grille 12 colonnes, ruptures asymétriques (accueil) */
+@media(min-width:1000px){
+ .chain .wrap,.apps .wrap,.roi .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+ .chain .wrap>*,.apps .wrap>*,.roi .wrap>*{grid-column:1/-1}
+ .chain .label,.apps .label,.roi .label{grid-column:1/6}
+ .chain h2,.apps h2,.roi h2{grid-column:1/8;grid-row:2}
+ .chain .lede,.apps .lede{grid-column:9/13;grid-row:2;margin:0 0 8px;font-size:1.02rem}
+ .roi .btn{grid-column:1/4;justify-self:start}
+ .chain .proof{grid-column:1/7;justify-self:start}
+}
+/* mobile : une expérience à part */
+@media(max-width:760px){
+ body{font-size:17px;line-height:1.6}
+ section{padding-block:64px}
+ header nav a,.lang a,.lang span{min-height:44px;display:inline-flex;align-items:center}
+ footer li a{display:inline-flex;min-height:44px;align-items:center}
+ footer li{margin:0}
+ .btn{min-height:52px}
+ .show.hx h1{font-size:clamp(40px,11.5vw,56px);line-height:.98}
+ .roi h2,.chain h2{font-size:clamp(34px,9.5vw,44px)}
+ .hx-chip{backdrop-filter:none}
+ .cdot{display:none}
+}
+
 .ofr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:#0B1A19;color:var(--on-night);border-radius:24px;padding:clamp(28px,4vw,56px);margin-top:26px}
 .ofr-n{margin:0;font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#EE8A33}
 .ofr-p{margin:14px 0 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}

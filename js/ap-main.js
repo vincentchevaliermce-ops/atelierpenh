@@ -512,13 +512,16 @@
   /* ---------- contact court : WhatsApp / Telegram / email, message repris du module « Et votre commerce ? » ---------- */
   var form = $('#form'), kName = $('#f-name'), kBiz = $('#f-biz'), kMsg = $('#f-msg'), kWa = $('#kWa'), kTg = $('#kTg'), kMail = $('#kMail'), waPrev = $('#waPrev'), kTouched = false;
   function kv(e) { return e ? e.value.trim() : ''; }
+  var kProj = $('#f-proj'), kBudg = $('#f-budg'), kTime = $('#f-time');
   function contactMsg() {
-    var n = kv(kName), b = kv(kBiz), m = kv(kMsg);
-    if (!kTouched || (!n && !b && !m)) return waMsg();
-    var tl = shop.picked ? String(tc().label || '').toLowerCase() : '';
+    var n = kv(kName), b = kv(kBiz), m = kv(kMsg), p = kv(kProj), bu = kv(kBudg), t = kv(kTime);
+    if (!kTouched || (!n && !b && !m && !p && !bu && !t)) return L.brief0 || waMsg();
     var s = n ? L.hi.replace('{n}', n) + (b ? L.frm.replace('{b}', b) : '') : b ? L.for_.replace('{b}', b) : L.hello;
-    if (b && tl && b.toLowerCase().indexOf(tl) < 0) s += ' (' + tl + ')';
-    return s + '. ' + L.ask + (m ? '\n\n' + m : '');
+    s += '. ' + (L.ask2 || L.ask);
+    var lines = [];
+    if (p) lines.push(L.proj + ' : ' + p); if (bu) lines.push(L.budg + ' : ' + bu); if (t) lines.push(L.time + ' : ' + t);
+    if (AP.lang === 'en') lines = lines.map(function (x) { return x.replace(' : ', ': '); });
+    return s + (lines.length ? '\n' + lines.join('\n') : '') + (m ? '\n\n' + m : '');
   }
   function contactUpd() {
     if (!kWa) return; var m = contactMsg();
@@ -529,6 +532,7 @@
   }
   if (form && kWa) {
     [kName, kMsg].forEach(function (e) { if (e) e.addEventListener('input', function () { kTouched = true; contactUpd(); }); });
+    [kProj, kBudg, kTime].forEach(function (e) { if (e) e.addEventListener('change', function () { kTouched = true; contactUpd(); }); });
     if (kBiz) kBiz.addEventListener('input', function () { kTouched = true; setName(kBiz.value, kBiz); contactUpd(); });
     form.addEventListener('submit', function (e) { e.preventDefault(); contactUpd(); kWa.click(); });
     if (kTg) kTg.addEventListener('click', function () { var m = contactMsg(); try { navigator.clipboard.writeText(m).then(function () { toast(L.copied); }, function () { }); } catch (_) { } });
@@ -568,7 +572,7 @@
   }
   try {
     if (matchMedia('(pointer: coarse)').matches) {
-      var heroCta = $('.beat.b1 .ctas a.btn[href="#contact"]');
+      var heroCta = null;
       if (heroCta) { heroCta.href = waHref(); heroCta.target = '_blank'; heroCta.rel = 'noopener'; heroCta.addEventListener('click', function () { heroCta.href = waHref(); }, true); }
     }
   } catch (_) { }

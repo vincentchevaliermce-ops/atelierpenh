@@ -588,6 +588,14 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,inp
 .ofr-math b.big{display:block;font:700 48px/1 var(--f-display);color:#C8601C;margin-bottom:10px}
 .ofr-math p{margin:0}
 @media(max-width:860px){.ofr,.ofr-math{grid-template-columns:1fr}}
+.ofv{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ofv-f{margin:0;border-radius:28px;overflow:hidden;background:#0B1A19;aspect-ratio:9/16;box-shadow:0 30px 80px -30px rgba(11,26,25,.55)}
+.ofv-f video{display:block;width:100%;height:100%;object-fit:cover}
+.ofv-l{margin:0 0 12px;font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#C8601C}
+.ofv-t h2{margin:0 0 14px}
+.ofv-t p{max-width:46ch}
+.ofv-t .btn{margin-top:10px}
+@media(max-width:760px){.ofv{grid-template-columns:1fr}.ofv-f{width:min(78vw,330px);margin:0 auto}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://atelierpenh.com/fr"}, {"@type": "ListItem", "position": 2, "name": "Sites d'hôtels et guesthouses", "item": "https://atelierpenh.com/site-hotel-phnom-penh"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Création de site internet pour hôtel et guesthouse à Phnom Penh", "serviceType": "Création de site internet", "provider": {"@type": "ProfessionalService", "@id": "https://atelierpenh.com/#studio", "name": "Atelier Penh", "url": "https://atelierpenh.com/", "email": "vincent@atelierpenh.com"}, "areaServed": {"@type": "City", "name": "Phnom Penh"}, "inLanguage": "fr", "url": "https://atelierpenh.com/site-hotel-phnom-penh"}</script>

@@ -309,6 +309,56 @@ header nav .lang{order:1}
 header nav .btn.cta{order:2}
 header nav .opt{display:block;order:4;flex:1;text-align:center;font-size:.86rem;padding:9px 0 11px;border-top:1px solid rgba(233,239,234,.1);opacity:.9}
 }
+
+.ticker{overflow:hidden;background:#0B1A19;border-top:1px solid rgba(233,239,234,.08);padding:26px 0}
+.ticker div{display:flex;gap:44px;width:max-content;animation:tk 45s linear infinite;font:700 clamp(30px,4.6vw,64px)/1 var(--f-display);letter-spacing:-.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(233,239,234,.5)}
+.ticker span:nth-child(4n+1){color:var(--sun);-webkit-text-stroke:0}
+@keyframes tk{to{transform:translateX(-50%)}}
+.bigstats{background:#EE8A33;color:#0B1A19}
+.bigstats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:clamp(48px,6vw,84px)}
+.bigstats b{display:block;font:700 clamp(46px,6.4vw,96px)/.9 var(--f-display);letter-spacing:-.03em}
+.bigstats span{display:block;margin-top:12px;font-size:15px;line-height:1.4;max-width:24ch}
+@media(max-width:760px){.bigstats .wrap{grid-template-columns:1fr 1fr}}
+.trust2{background:#0B1A19;color:var(--on-night)}
+.trust2 .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;padding-block:22px;font:600 16px/1.3 var(--f-display)}
+.trust2 span{font:500 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-night-mute)}
+.trust2 i{font-style:normal;font-weight:500;color:var(--on-night-mute)}
+.feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;margin-top:26px;border-radius:24px;overflow:hidden;background:#F6EADC;color:#132A28;text-decoration:none;transition:transform .35s ease,box-shadow .35s ease}
+.feat:hover{transform:translateY(-4px);box-shadow:0 40px 80px -44px rgba(0,0,0,.5)}
+.feat img{display:block;width:100%;height:100%;object-fit:cover}
+.feat .tx{padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.feat small{font:500 11px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#7A4A1E}
+.feat h3{font:700 clamp(26px,2.8vw,42px)/1.05 var(--f-display);letter-spacing:-.02em;margin:14px 0 22px}
+.feat ul{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat li b{display:block;font:700 34px/1 var(--f-display)}
+.feat li{font-size:14px;line-height:1.35;color:#56493C}
+.feat u{text-decoration:none;font-weight:700;border-bottom:2px solid #C8601C;align-self:flex-start}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+.cc.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.cc.three{grid-template-columns:1fr}}
+.apps{background:#132A28;color:var(--on-night);overflow:hidden}
+.apps .wrap{padding-block:clamp(64px,8vw,110px)}
+.apps .label{color:var(--on-night-mute)}
+.apps h2{font:700 clamp(32px,4.6vw,64px)/1 var(--f-display);letter-spacing:-.02em;margin:0 0 14px;max-width:16ch}
+.apps h2 em{color:var(--sun)}
+.apps p.lede{color:var(--on-night-mute);max-width:56ch}
+.phones{display:flex;gap:clamp(14px,2vw,28px);margin-top:44px;align-items:flex-end}
+.phones figure{margin:0;flex:1 1 0;min-width:0;text-align:center}
+.phones figure:nth-child(even){transform:translateY(-28px)}
+.phones img{display:block;width:100%;height:auto;border-radius:30px;border:7px solid #0A0F0E;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);background:#fff}
+.phones figcaption{margin-top:14px;font:500 12px/1.4 var(--f-mono);color:var(--on-night-mute)}
+@media(max-width:760px){.phones{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.phones figure{flex:0 0 58%;scroll-snap-align:start}.phones figure:nth-child(even){transform:none}}
+.svl{margin-top:20px;border-bottom:1px solid var(--line)}
+.svl a{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr) 40px;gap:20px;align-items:center;padding:26px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.svl small{font:500 13px/1 var(--f-mono);color:#9A4710}
+.svl b{font:700 clamp(24px,3vw,40px)/1.05 var(--f-display);letter-spacing:-.02em;transition:color .25s}
+.svl p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.5}
+.svl i{font-style:normal;font-size:26px;transition:transform .25s}
+.svl a:hover b{color:#C8601C}
+.svl a:hover i{transform:translateX(6px)}
+@media(max-width:760px){.svl a{grid-template-columns:44px 1fr 24px}.svl p{grid-column:2/3}}
+@media (prefers-color-scheme:dark){.svl small{color:var(--saffron)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}.feat,.svl i{transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Publicité à Phnom Penh", "description": "Campagnes Meta et Google pour les entreprises de Phnom Penh : stratégie, ciblage, pubs vidéo et image en anglais et en khmer, liens de suivi, un point chaque semaine et un bilan clair.", "url": "https://atelierpenh.com/publicite-meta-google-phnom-penh", "inLanguage": "fr", "areaServed": {"@type": "City", "name": "Phnom Penh"}, "provider": {"@type": "ProfessionalService", "@id": "https://atelierpenh.com/#studio", "name": "Atelier Penh", "url": "https://atelierpenh.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel budget faut-il ?", "acceptedAnswer": {"@type": "Answer", "text": "On le fixe ensemble à partir de votre objectif. Le budget pub part directement chez Meta et Google ; mon travail fait l’objet d’un devis à part."}}, {"@type": "Question", "name": "À qui appartient le compte publicitaire ?", "acceptedAnswer": {"@type": "Answer", "text": "À vous. Je travaille dans votre compte avec un accès que vous pouvez retirer à tout moment."}}, {"@type": "Question", "name": "Faites-vous des pubs en khmer ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La série de pubs de Han Mei Centre existe en khmer comme en anglais."}}, {"@type": "Question", "name": "Garantissez-vous des résultats ?", "acceptedAnswer": {"@type": "Answer", "text": "Personne d’honnête ne le peut. Ce que je promets : un test clair, un point chaque semaine et un bilan lisible."}}]}</script>
 </head>

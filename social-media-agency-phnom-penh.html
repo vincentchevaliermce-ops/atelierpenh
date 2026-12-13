@@ -359,6 +359,79 @@ header nav .opt{display:block;order:4;flex:1;text-align:center;font-size:.86rem;
 @media(max-width:760px){.svl a{grid-template-columns:44px 1fr 24px}.svl p{grid-column:2/3}}
 @media (prefers-color-scheme:dark){.svl small{color:var(--saffron)}}
 @media (prefers-reduced-motion:reduce){.ticker div{animation:none}.feat,.svl i{transition:none}}
+
+.story .wrap{display:grid;gap:clamp(28px,4vw,56px);padding-block:clamp(48px,6vw,88px)}
+.st-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.st-t{margin:0;font:600 clamp(22px,2.6vw,36px)/1.25 var(--f-display);letter-spacing:-.01em;max-width:34ch}
+@media(max-width:760px){.st-row{grid-template-columns:1fr;gap:8px}}
+body.cs-hm{--acc:#E2574C;--hbg:#4A1518;--hem:#F7B9A6}
+body.cs-mo{--acc:#B8893B;--hbg:#3A2722;--hem:#E5C27A}
+body.cs-med{--acc:#2F6FD6;--hbg:#12284A;--hem:#9CC3FF}
+body.cs-ph{--acc:#0A9B63;--hbg:#0D3A2B;--hem:#5FE0A8}
+body[class^="cs-"] .hero{background:var(--hbg)}
+body[class^="cs-"] .hero h1 em{color:var(--hem)}
+body[class^="cs-"] main .label{color:var(--acc)}
+body[class^="cs-"] .cs-stats div{border-top-color:var(--acc)}
+body[class^="cs-"] .cs-stats b{color:var(--acc)}
+body[class^="cs-"] .hero .cs-stats b{color:var(--hem)}
+body[class^="cs-"] .steps li::before,body[class^="cs-"] .steps b{color:var(--acc)}
+body[class^="cs-"] .story{background:color-mix(in srgb,var(--hbg) 6%,var(--paper))}
+.ba{margin:0}
+.ba-in{position:relative;overflow:hidden;border-radius:18px;--p:50%;user-select:none;box-shadow:0 30px 60px -36px rgba(0,0,0,.45)}
+.ba-in img{display:block;width:100%;height:auto}
+.ba-in .ba-b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+.ba-h::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#132A28;display:grid;place-items:center;font:700 18px/1 var(--f-display);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ba-in input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-in input:focus-visible+.ba-h::after{outline:3px solid #EE8A33;outline-offset:2px}
+.ba-tag{position:absolute;bottom:14px;padding:6px 10px;border-radius:999px;background:rgba(11,26,25,.82);color:#fff;font:600 12px/1 var(--f-display);pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+.ba figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.ba-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;align-items:start}
+@media(max-width:900px){.ba-grid{grid-template-columns:1fr}}
+.chain{background:#0B1A19;color:var(--on-night)}
+.chain .wrap{padding-block:clamp(64px,8vw,110px)}
+.chain .label{color:var(--on-night-mute)}
+.chain h2{font:700 clamp(30px,4.4vw,60px)/1.02 var(--f-display);letter-spacing:-.02em;margin:0 0 14px;max-width:18ch}
+.chain h2 em{color:var(--sun)}
+.chain .lede{color:var(--on-night-mute);max-width:58ch}
+.chain ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.chain li{position:relative;padding:22px 18px 22px 0;border-top:2px solid rgba(238,138,51,.35)}
+.chain li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#EE8A33}
+.chain li b{display:block;font:700 clamp(17px,1.4vw,21px)/1.2 var(--f-display);margin:8px 0 8px}
+.chain li small{display:block;font:500 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#EE8A33}
+.chain li span{display:block;font-size:14px;line-height:1.45;color:var(--on-night-mute)}
+.chain li:last-child b{color:#EE8A33}
+.chain .proof{margin-top:30px;display:inline-flex;gap:12px;align-items:center;padding:14px 18px;border:1px solid rgba(238,138,51,.4);border-radius:14px;font-size:15px}
+.chain .proof b{font:700 22px/1 var(--f-display);color:#EE8A33}
+@media(max-width:1000px){.chain ol{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:620px){.chain ol{grid-template-columns:1fr}.chain li{border-top:0;border-left:2px solid rgba(238,138,51,.35);padding:4px 0 22px 22px}.chain li::before{top:6px;left:-7px}}
+.uniq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.uniq div{padding:26px 24px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.uniq small{font:500 12px/1 var(--f-mono);color:#9A4710}
+.uniq b{display:block;font:700 clamp(20px,1.8vw,26px)/1.15 var(--f-display);margin:12px 0 10px}
+.uniq p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+@media(max-width:1000px){.uniq{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.uniq{grid-template-columns:1fr}}
+.wtog{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin:18px 0 0}
+.wtog button{border:0;background:none;padding:8px 16px;border-radius:999px;font:600 14px/1 var(--f-display);color:var(--ink);cursor:pointer}
+.wtog button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.wlist{margin-top:26px;border-bottom:1px solid var(--line)}
+.wlist a{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 140px 40px;gap:18px;align-items:center;padding:24px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.wlist b{font:700 clamp(22px,2.6vw,36px)/1.05 var(--f-display);letter-spacing:-.02em;transition:color .25s}
+.wlist span{color:var(--muted);font-size:15px}
+.wlist em{font:500 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#9A4710}
+.wlist i{font-style:normal;font-size:24px;transition:transform .25s}
+.wlist a:hover b{color:#C8601C}.wlist a:hover i{transform:translateX(6px)}
+.wlist img{display:none}
+@media(max-width:760px){.wlist a{grid-template-columns:96px 1fr 24px}.wlist img{display:block;width:96px;height:64px;object-fit:cover;border-radius:10px;grid-row:span 3}.wlist span,.wlist em{grid-column:2}}
+[hidden]{display:none!important}
+.wprev{position:fixed;left:0;top:0;width:340px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;pointer-events:none;z-index:50;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .2s,transform .2s;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.wprev.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.wprev img{width:100%;height:100%;object-fit:cover}
+.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:10px 14px;border-radius:999px;background:#EE8A33;color:#0B1A19;font:700 13px/1 var(--f-display);opacity:0;transform:translate(14px,14px) scale(.8);transition:opacity .18s,transform .18s;white-space:nowrap}
+.cur.on{opacity:1;transform:translate(14px,14px) scale(1)}
+@media (prefers-reduced-motion:reduce){.wprev,.cur{transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Social media in Phnom Penh", "description": "Instagram and Facebook management for businesses in Phnom Penh: a monthly plan, posts, carousels, short videos, replies to comments and reviews, and a monthly report.", "url": "https://atelierpenh.com/social-media-agency-phnom-penh", "inLanguage": "en", "areaServed": {"@type": "City", "name": "Phnom Penh"}, "provider": {"@type": "ProfessionalService", "@id": "https://atelierpenh.com/#studio", "name": "Atelier Penh", "url": "https://atelierpenh.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which networks do you manage?", "acceptedAnswer": {"@type": "Answer", "text": "Instagram and Facebook, plus posts on your Google listing. Not TikTok: it has to be run from a phone, so I hand you the vertical videos to post in two taps."}}, {"@type": "Question", "name": "How many posts a month?", "acceptedAnswer": {"@type": "Answer", "text": "The rhythm is set in your plan, from your goals and your budget."}}, {"@type": "Question", "name": "Do I need professional photos?", "acceptedAnswer": {"@type": "Answer", "text": "They help, but we can start with what you have. We can also plan a shoot."}}, {"@type": "Question", "name": "Is there a minimum commitment?", "acceptedAnswer": {"@type": "Answer", "text": "Six months. Social media pays off with regularity."}}]}</script>
 </head>

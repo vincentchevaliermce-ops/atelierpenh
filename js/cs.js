@@ -66,3 +66,40 @@
     else if (/^\/(start-a-project|demarrer-un-projet)$/.test(h)) hit('cta');
   }, true);
 })();
+
+/* comparateur avant/après */
+(function () {
+  var r = document.querySelectorAll('.ba-in input');
+  for (var i = 0; i < r.length; i++) (function (inp) {
+    var box = inp.parentNode; function set() { box.style.setProperty('--p', inp.value + '%'); }
+    inp.addEventListener('input', set); set();
+  })(r[i]);
+})();
+
+/* travaux : bascule grille / liste */
+(function () {
+  var t = document.querySelectorAll('.wtog button'); if (!t.length) return;
+  var g = document.getElementById('wgrid'), l = document.getElementById('wlist');
+  for (var i = 0; i < t.length; i++) t[i].addEventListener('click', function () {
+    var list = this.dataset.v === 'list';
+    for (var j = 0; j < t.length; j++) t[j].setAttribute('aria-pressed', String(t[j] === this));
+    g.hidden = list; l.hidden = !list;
+  });
+})();
+
+/* curseur « Voir le cas » et aperçu flottant (souris seulement) */
+(function () {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var fr = document.documentElement.lang === 'fr';
+  var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = fr ? 'Voir le cas →' : 'View the case →'; document.body.appendChild(cur);
+  var pv = document.createElement('div'); pv.className = 'wprev'; pv.setAttribute('aria-hidden', 'true'); pv.innerHTML = '<img alt="">'; document.body.appendChild(pv);
+  var x = 0, y = 0, raf = 0;
+  function draw() { raf = 0; cur.style.left = x + 'px'; cur.style.top = y + 'px'; pv.style.left = x + 'px'; pv.style.top = y + 'px'; }
+  addEventListener('mousemove', function (e) { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+  document.addEventListener('mouseover', function (e) {
+    var a = e.target.closest && e.target.closest('.cc a, .feat, .cases a, .wlist a');
+    cur.classList.toggle('on', !!a && !(a.closest('.wlist')));
+    var row = a && a.closest('.wlist') ? a : null;
+    if (row && row.dataset.img) { pv.firstChild.src = row.dataset.img; pv.classList.add('on'); } else pv.classList.remove('on');
+  });
+})();

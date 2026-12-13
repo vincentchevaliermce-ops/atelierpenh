@@ -681,7 +681,7 @@
     /* galerie : quand on s'en approche */
     var built = false, gio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting && !built && !lite) {
+        if (e.isIntersecting && !built && !lite && !gal.classList.contains('flat')) {
           built = true;
           try {
             galApi = window.APGallery.init($('#galCv'), works.map(function (w) { return { img: w.img, video: w.v }; }), {

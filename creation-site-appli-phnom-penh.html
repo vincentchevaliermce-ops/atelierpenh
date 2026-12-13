@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Création de site et d’appli à Phnom Penh · Sites de réservation et applis métier | Atelier Penh</title>
+<title>Sites et applis à Phnom Penh · Atelier Penh</title>
 <meta name="description" content="Sites et applis pour les entreprises de Phnom Penh : sites dessinés à partir de votre marque, en plusieurs langues, applis de réservation avec acompte KHQR, applis de cours pour les écoles, visibilité Google et IA.">
 <link rel="canonical" href="https://atelierpenh.com/creation-site-appli-phnom-penh">
 <link rel="alternate" hreflang="en" href="https://atelierpenh.com/website-app-design-phnom-penh">
@@ -299,6 +299,16 @@ header nav .btn.cta{background:#C9661A;border-color:#C9661A;color:#0B1A19;opacit
 .vbtn:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .vbtn svg{width:14px;height:14px}
 .show .vbtn{top:auto;bottom:18px;right:var(--gutter)}
+
+@media (max-width:760px){
+header.top .wrap{flex-wrap:wrap;row-gap:0;column-gap:10px;padding-top:8px}
+header.top .logo{margin-right:auto}
+header nav{display:contents}
+header.top .wrap::after{content:"";flex-basis:100%;order:3;height:0}
+header nav .lang{order:1}
+header nav .btn.cta{order:2}
+header nav .opt{display:block;order:4;flex:1;text-align:center;font-size:.86rem;padding:9px 0 11px;border-top:1px solid rgba(233,239,234,.1);opacity:.9}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Sites et applis à Phnom Penh", "description": "Sites et applis pour les entreprises de Phnom Penh : sites dessinés à partir de votre marque, en plusieurs langues, applis de réservation avec acompte KHQR, applis de cours pour les écoles, visibilité Google et IA.", "url": "https://atelierpenh.com/creation-site-appli-phnom-penh", "inLanguage": "fr", "areaServed": {"@type": "City", "name": "Phnom Penh"}, "provider": {"@type": "ProfessionalService", "@id": "https://atelierpenh.com/#studio", "name": "Atelier Penh", "url": "https://atelierpenh.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Prenez-vous une commission sur les réservations ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les réservations passées par votre propre site ou appli ne vous coûtent rien par client."}}, {"@type": "Question", "name": "À qui appartient le site ?", "acceptedAnswer": {"@type": "Answer", "text": "À vous. Le domaine est à votre nom, et le code vous est remis si vous changez de prestataire."}}, {"@type": "Question", "name": "Puis-je modifier moi-même ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : photos, prix et textes dans votre éditeur, ou envoyez-les-moi sur WhatsApp."}}, {"@type": "Question", "name": "Quelles langues ?", "acceptedAnswer": {"@type": "Answer", "text": "Anglais et français. Chinois, khmer et japonais sur demande, relus par un locuteur natif."}}]}</script>
 </head>

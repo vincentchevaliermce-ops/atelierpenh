@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Case study: a European medical centre in Phnom Penh, website, teleconsultation and visibility | Atelier Penh</title>
+<title>Case study: a medical centre · Atelier Penh</title>
 <meta name="description" content="Work in progress for a European medical centre in Phnom Penh: a site in three languages, a page per speciality and per doctor, online booking, teleconsultation paid online, and a Google and AI visibility audit.">
 <link rel="canonical" href="https://atelierpenh.com/case-study-medical-centre">
 <link rel="alternate" hreflang="en" href="https://atelierpenh.com/case-study-medical-centre">
@@ -299,6 +299,16 @@ header nav .btn.cta{background:#C9661A;border-color:#C9661A;color:#0B1A19;opacit
 .vbtn:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .vbtn svg{width:14px;height:14px}
 .show .vbtn{top:auto;bottom:18px;right:var(--gutter)}
+
+@media (max-width:760px){
+header.top .wrap{flex-wrap:wrap;row-gap:0;column-gap:10px;padding-top:8px}
+header.top .logo{margin-right:auto}
+header nav{display:contents}
+header.top .wrap::after{content:"";flex-basis:100%;order:3;height:0}
+header nav .lang{order:1}
+header nav .btn.cta{order:2}
+header nav .opt{display:block;order:4;flex:1;text-align:center;font-size:.86rem;padding:9px 0 11px;border-top:1px solid rgba(233,239,234,.1);opacity:.9}
+}
 </style>
 
 </head>

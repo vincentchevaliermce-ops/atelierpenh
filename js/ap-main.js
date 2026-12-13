@@ -768,3 +768,17 @@
   for (var pi = 0; pi < pBtns.length; pi++) pBtns[pi].addEventListener('click', function () { setPaused(!paused()); });
   if (v) new IntersectionObserver(function (es) { vIn = es[0].isIntersecting; if (vIn && !reduce && !paused()) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { }); } else v.pause(); }, { threshold: .4 }).observe(v);
 })();
+
+/* vidéos des études de cas : lecture seulement à l'écran, jamais si mouvement réduit ou pause demandée */
+(function () {
+  var vs = document.querySelectorAll('video[data-inview]'); if (!vs.length || !('IntersectionObserver' in window)) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && !reduce && !document.documentElement.classList.contains('paused')) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { }); }
+      else v.pause();
+    });
+  }, { threshold: .35 });
+  for (var i = 0; i < vs.length; i++) io.observe(vs[i]);
+})();

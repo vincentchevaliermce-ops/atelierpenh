@@ -1,6 +1,6 @@
 # Atelier Penh
 
-> 360° agency in Phnom Penh, Cambodia, run by Vincent Chevalier (French). Five services for local businesses (restaurants, cafés, spas and clinics, schools, boutiques, hotels): brand strategy and positioning; logos and brand guidelines (visual charter, menus, signage, packaging); websites, Google listings and booking apps; Instagram and Facebook management; Meta and Google ads. It starts with a free check: screenshots of how the business shows up on Google, Maps and ChatGPT. Prices are not published: every client gets a fixed, written quote after the free check.
+> 360° agency in Phnom Penh, Cambodia, run by Vincent Chevalier (French). Five services for local businesses (restaurants, cafés, spas and clinics, schools, boutiques, hotels): brand strategy and positioning; logos and brand guidelines (visual charter, menus, signage, packaging); websites, Google listings and booking apps; Instagram and Facebook management; Meta and Google ads. It starts with a free check: screenshots of how the business shows up on Google, Maps and ChatGPT. One fixed-price offer is published, Fully Booked ($1,000 for the first year: Google listing, review strategy, website, direct bookings, live in 14 days). Every other project gets a fixed, written quote after the free check.
 
 ## How clients work with Atelier Penh
 
@@ -54,3 +54,6 @@
 - [Services, formats and FAQ](https://atelierpenh.com/services) · [Prestations](https://atelierpenh.com/prestations)
 - [Start a project](https://atelierpenh.com/start-a-project) · [Lancer un projet](https://atelierpenh.com/demarrer-un-projet)
 - [Guides for business owners](https://atelierpenh.com/guides) · [Conseils](https://atelierpenh.com/conseils)
+
+## The offer (one fixed price)
+- [Fully Booked](https://atelierpenh.com/fully-booked): Google listing, review strategy, made-to-measure website and direct bookings for Phnom Penh businesses. $1,000 for the first year, live in 14 days. Everything else is on a written quote.

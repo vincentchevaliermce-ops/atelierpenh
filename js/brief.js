@@ -34,3 +34,9 @@
   });
   upd();
 })();
+
+/* ?offer=fully-booked : présélectionne l'offre */
+(function () {
+  if (!/[?&]offer=fully-booked/.test(location.search)) return;
+  var s = document.getElementById('f-proj'); if (s && s.options.length > 1) { s.selectedIndex = 1; s.dispatchEvent(new Event('change', { bubbles: true })); }
+})();

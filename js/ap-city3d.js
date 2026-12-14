@@ -112,10 +112,10 @@
     function pinShape() { var s = new THREE.Shape(), k, th, x, y; for (k = 0; k <= 64; k++) { th = (180 + 283.25 * k / 64) * Math.PI / 180; x = 24 + 24 * Math.cos(th); y = 45 - 24 * Math.sin(th); if (k) s.lineTo(x, y); else s.moveTo(x, y); }
       s.lineTo(18.5, 14); s.lineTo(2.6, -6); s.lineTo(0, 9); s.closePath(); var h = new THREE.Path(); h.absarc(24, 45, 8.2, 0, TAU, true); s.holes.push(h); return s; }
     var pinG = new THREE.ExtrudeGeometry(pinShape(), { depth: 8, bevelEnabled: true, bevelThickness: 2.6, bevelSize: 2.0, bevelSegments: 6, curveSegments: 28 }); pinG.translate(-2.6, 6, -4); // origin: the tip
-    var MR = .82, MD = .17, MY = 3.32, PSC = 2.1 / 75, ringG = new THREE.RingGeometry(.74, .82, 96), ringBaseM = new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, .09, .012), transparent: true, opacity: .9, depthWrite: false });
+    var MR = .58, MD = .13, MY = 2.12, PH = 1.3, PSC = PH / 75, ringG = new THREE.RingGeometry(.5, .56, 96), ringBaseM = new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, .09, .012), transparent: true, opacity: .9, depthWrite: false });
     var waveG = new THREE.RingGeometry(.93, 1, 96);
     /* the wheel: the same track of dark glass with two rails of light as the circle of the home page, in seven links */
-    var WR1 = 1.95, WR2 = 2.6, WRM = (WR1 + WR2) / 2, wheelG = (function (segs) { var PF = [[WR1, -.3], [WR1, -.035], [WR1 + .035, 0], [WR2 - .035, 0], [WR2, -.035], [WR2, -.3]], pos = [], nor = [], ab = [], idx = [], e, q, a, v = 0;
+    var WR1 = 1.62, WR2 = 2.14, WRM = (WR1 + WR2) / 2, wheelG = (function (segs) { var PF = [[WR1, -.3], [WR1, -.035], [WR1 + .035, 0], [WR2 - .035, 0], [WR2, -.035], [WR2, -.3]], pos = [], nor = [], ab = [], idx = [], e, q, a, v = 0;
       for (e = 0; e < 5; e++) { var p0 = PF[e], p1 = PF[e + 1], dr = p1[0] - p0[0], dy = p1[1] - p0[1], ln = Math.hypot(dr, dy), top = e === 2; dr /= ln; dy /= ln;
         for (q = 0; q <= segs; q++) { a = q / segs * TAU; var rx = Math.sin(a), rz = Math.cos(a), nx = -dy * rx, ny = dr, nz = -dy * rz, t = q / segs;
           pos.push(p0[0] * rx, p0[1], p0[0] * rz, p1[0] * rx, p1[1], p1[0] * rz); nor.push(nx, ny, nz, nx, ny, nz);
@@ -136,7 +136,7 @@
             'float wBeads = pow(.5 + .5 * sin((vB.x * 21. - uTime * .45) * 6.2832), 14.);',
             'float wSpill = exp(-max(wE - .16, 0.) * 7.) * wTop;',
             'float wAc = 1. - smoothstep(.4, .6, min(abs(wI - uAct), 7. - abs(wI - uAct)));',
-            'float wStud = wTop * (1. - smoothstep(.13, .17, length(vec2((wF - .5) * 2.04, (vB.y - .5) * .65))));',
+            'float wStud = wTop * (1. - smoothstep(.11, .145, length(vec2((wF - .5) * ' + (TAU * WRM / 7).toFixed(3) + ', (vB.y - .5) * ' + (WR2 - WR1).toFixed(3) + '))));',
             'vec3 wSun = vec3(.855, .254, .033); vec3 wHot = vec3(1., .70, .36);',
             'vec3 wEm = wSun * wRail * wLit * wGap * (2.2 + 4. * wBeads + 3. * uGlow + 3.5 * wAc);',
             'wEm += vec3(.045, .08, .075) * wRail * (1. - wLit) * wGap * (1. + 2.5 * wAc);',
@@ -165,7 +165,7 @@
         p.med.traverse(function (o) { if (o.isMesh) o.castShadow = true; }); p.med.position.y = MY; p.med.visible = false; p.g.add(p.med); }
       p.nums = []; for (var n = 0; n < 7; n++) p.nums.push(label('ppw-n', '0' + (n + 1)));
       p.call = label('ppw-call', '');
-      if (!p.you) clear('p' + k, p.x, p.z, .6, WR1 - .08, WR2 + .08);
+      if (!p.you) clear('p' + k, p.x, p.z, .42, WR1 - .08, WR2 + .08);
       return p; });
 
     /* ---------- the names of the city ---------- */
@@ -216,11 +216,11 @@
         p.hover += ((hov === k ? 1 : 0) - p.hover) * Math.min(1, dt * 10); p.beat = Math.max(0, p.beat - dt * 2.6);
         p.g.visible = on; if (!on) { if (p.it.chip) p.it.chip.classList.remove('is-v'); for (n = 0; n < 7; n++) p.nums[n].classList.remove('is-v'); p.call.classList.remove('is-v'); continue; }
         if (a >= .36 && !p.landed) { p.landed = true; if (!FREEZE) { p.wave = 0; burst(p.x, p.z, p.you ? 46 : 22); p.flash = 1; } if (p.you && O.onLand) O.onLand(k); }
-        var s = PSC * (1 + .16 * p.hover + .09 * Math.sin(Math.PI * p.beat)); p.m.position.y = (1 - b) * (p.you ? 15 : 9) + .06 + .05 * Math.sin(t * 1.5 + k * 2) * (a >= 1 ? 1 : 0); p.m.scale.set(s * (1 + .14 * sq), s * (1 - .17 * sq), s); p.m.rotation.y = -.26 + .16 * Math.sin(t * .7 + k * 1.7) + sxm * .3 + (1 - a) * 2.2 * (p.you ? 1 : 0);
+        var s = PSC * (1 + .16 * p.hover + .09 * Math.sin(Math.PI * p.beat)); p.m.position.y = (1 - b) * (p.you ? 13 : 8) + .05 + .05 * Math.sin(t * 1.5 + k * 2) * (a >= 1 ? 1 : 0); p.m.scale.set(s * (1 + .14 * sq), s * (1 - .17 * sq), s); p.m.rotation.y = -.26 + .16 * Math.sin(t * .7 + k * 1.7) + sxm * .3 + (1 - a) * 2.2 * (p.you ? 1 : 0);
         p.flash = Math.max(0, (p.flash || 0) - dt * 1.4); p.m.material.emissiveIntensity = .9 + .5 * p.hover + .9 * Math.sin(Math.PI * p.beat) + 1.2 * sq + 1.5 * p.flash;
         if (p.med) { var ma = cl((tt - p.t0 - .6) / .75, 0, 1), mb = ma - 1, msc = ma <= 0 ? 0 : 1 + 2.70158 * mb * mb * mb + 1.70158 * mb * mb, mw = t * .7 + k * 1.3; p.med.visible = ma > 0; p.med.scale.setScalar(Math.max(.001, msc) * (1 + .08 * p.hover) * (1 - .1 * p.dim));
           p.med.rotation.y = cam.az + (FREEZE ? .32 : mw - .37 * Math.sin(2 * mw) + (1 - ma) * 7); p.med.position.y = MY + .07 * Math.sin(t * 1.3 + k * 2.1); }
-        if (p.wave >= 0) { p.wave += dt / 1.1; if (p.wave >= 1) { p.wave = -1; p.wv.visible = false; } else { p.wv.visible = true; p.wv.scale.setScalar(.4 + 6.6 * (1 - Math.pow(1 - p.wave, 3))); p.wm.opacity = .9 * (1 - p.wave) * (1 - p.wave); } }
+        if (p.wave >= 0) { p.wave += dt / 1.1; if (p.wave >= 1) { p.wave = -1; p.wv.visible = false; } else { p.wv.visible = true; p.wv.scale.setScalar(.3 + 5.2 * (1 - Math.pow(1 - p.wave, 3))); p.wm.opacity = .9 * (1 - p.wave) * (1 - p.wave); } }
         /* the small ring under a pin, and the wheel that opens out of it when the pin is in focus */
         p.show += ((p.showT) - p.show) * (1 - Math.exp(-dt * 4.2)); if (FREEZE) p.show = p.showT; var sh = p.show, lit = 0;
         for (n = 0; n < 7; n++) { var sd = p.segT[n] - p.seg[n]; p.seg[n] += Math.sign(sd) * Math.min(Math.abs(sd), dt * (sd > 0 ? 1.5 : 4)); if (FREEZE) p.seg[n] = p.segT[n]; lit += p.seg[n]; }
@@ -229,14 +229,14 @@
           var want = cam.az - p.act / 7 * TAU, dr = want - p.rot; dr -= Math.round(dr / TAU) * TAU; p.rot += dr * (1 - Math.exp(-dt * 5)); if (FREEZE) p.rot = want; p.wh.rotation.y = p.rot;
           p.glow += ((p.glowT || 0) - p.glow) * Math.min(1, dt * 3); p.U.uGlow.value = p.glow + .5 * (p.flash || 0); p.U.uAct.value = p.actOn === false ? -9 : ((Math.round(p.act) % 7) + 7) % 7; }
         /* light spills on the streets around a pin, as far as its wheel is lit */
-        if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw, 3.4 + 1.2 * (p.flash || 0)); }
+        if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw, 3.0 + 1.2 * (p.flash || 0)); }
         /* the labels follow */
-        var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .12 : 2.42) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); chip.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H - 13).toFixed(1) + 'px,0) translate(-50%,-100%)';
+        var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .1 : PH + .22) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); chip.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H - 13).toFixed(1) + 'px,0) translate(-50%,-100%)';
           chip.classList.toggle('is-v', a > .6 && V.z < 1 && !p.hideChip && p.dim < .5); chip.classList.toggle('mini', sh > .3 && !p.you && !p.med); if (p.med && sh > .3) chip.classList.remove('is-v'); chip.classList.toggle('on', hov === k); }
         var ai = ((Math.round(p.act) % 7) + 7) % 7;
         for (n = 0; n < 7; n++) { var el = p.nums[n], an = n / 7 * TAU + p.rot, vis = sh > .7 && p.numsOn !== false; if (vis) { V.set(p.x + Math.sin(an) * (WR2 + .42), .2, p.z + Math.cos(an) * (WR2 + .42)).project(camera); el.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H).toFixed(1) + 'px,0) translate(-50%,-50%)'; el.classList.toggle('lit', p.seg[n] > .97); el.classList.toggle('act', n === ai && p.actOn !== false); }
           el.classList.toggle('is-v', vis && V.z < 1); }
-        var cs = sh > .7 && p.actOn !== false && !!p.callHtml; if (cs) { var aa = ai / 7 * TAU + p.rot; V.set(p.x + Math.sin(aa) * WRM, .55, p.z + Math.cos(aa) * WRM).project(camera); p.call.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H).toFixed(1) + 'px,0) translate(-50%,-100%)'; } p.call.classList.toggle('is-v', cs); }
+        var cs = sh > .7 && p.actOn !== false && !!p.callHtml; if (cs) { var aa = ai / 7 * TAU + p.rot; V.set(p.x + Math.sin(aa) * WRM, .42, p.z + Math.cos(aa) * WRM).project(camera); p.call.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H).toFixed(1) + 'px,0) translate(-50%,-100%)'; } p.call.classList.toggle('is-v', cs); }
       for (; nSpot < 6; nSpot++) SPOT[nSpot].z = 0;
       for (k = 0; k < marks.length; k++) { var mk = marks[k], busy = false; for (n = 0; n < pins.length; n++) if (pins[n].show > .3 && (pins[n].you || Math.hypot(pins[n].x - mk.x, pins[n].z - mk.z) < WR2)) busy = true;
         V.set(mk.x, .05, mk.z).project(camera); var mok = ready && !busy && V.z < 1; if (mok) mk.el.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W - 16).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H + 8).toFixed(1) + 'px,0) translate(-100%,0)'; mk.el.classList.toggle('is-v', mok); }
@@ -245,7 +245,7 @@
       for (k = 0; k < names.length; k++) { var nm = names[k], pr = nm.a.k === 1 ? (nm.a.r < 9 ? 1 : 2) : nm.a.k === 0 ? 1 : (nm.a.r < 6 ? 2 : 3), ok = pr <= lim && ready && !O.noNames;
         if (ok) { V.set(nm.x, .05, nm.z).project(camera); var sx = (V.x * .5 + .5) * W, sy = (-V.y * .5 + .5) * H; ok = V.z < 1 && sx > 20 && sx < W - 20 && sy > 54 && sy < H - 16;
           if (ok) for (n = 0; n < placed.length; n++) if (Math.abs(placed[n][0] - sx) < (placed[n][2] + nm.w) / 2 + 8 && Math.abs(placed[n][1] - sy) < 20) { ok = false; break; }
-          if (ok) for (n = 0; n < pins.length; n++) if (pins[n].g.visible) { V.set(pins[n].x, 1.1, pins[n].z).project(camera); var qx = (V.x * .5 + .5) * W, qy = (-V.y * .5 + .5) * H, rr = pins[n].show > .5 ? H * .2 : 46; if (Math.abs(qx - sx) < rr + nm.w / 2 && Math.abs(qy - sy) < rr) { ok = false; break; } }
+          if (ok) for (n = 0; n < pins.length; n++) if (pins[n].g.visible) { V.set(pins[n].x, .9, pins[n].z).project(camera); var qx = (V.x * .5 + .5) * W, qy = (-V.y * .5 + .5) * H, rr = pins[n].show > .5 ? H * .17 : 38; if (Math.abs(qx - sx) < rr + nm.w / 2 && Math.abs(qy - sy) < rr) { ok = false; break; } }
           if (ok) { placed.push([sx, sy, nm.w]); nm.el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,-50%)'; } }
         if (ok !== nm.on) { nm.on = ok; nm.el.classList.toggle('is-v', ok); } }
       if (!FREEZE) stepSparks(dt); ptM.uniforms.uT.value = t;
@@ -288,7 +288,7 @@
       wheel: function (k, w) { var p = pins[k]; if (!p) return; if (w.show != null) p.showT = w.show ? 1 : 0; if (w.segs) for (var n = 0; n < 7; n++) p.segT[n] = cl(+w.segs[n] || 0, 0, 1); if (w.nums != null) p.numsOn = w.nums; if (w.dim != null) p.dimT = w.dim ? 1 : 0; if (w.act != null) { p.act = w.act; p.actOn = true; } if (w.act === false) p.actOn = false; if (w.call !== undefined) { p.callHtml = w.call; p.call.innerHTML = w.call || ''; } if (w.callOff != null) p.call.classList.toggle('off', !!w.callOff); if (w.glow != null) p.glowT = w.glow; if (w.hideChip != null) p.hideChip = w.hideChip; if (FREEZE) render(2, 0); },
       /* the visitor's pin: falls on (x, z); null takes it away */
       you: function (o) { var p = pins.filter(function (q) { return q.you; })[0]; if (!p) return -1; if (!o) { p.t0 = 1e9; p.landed = false; p.showT = 0; clear('you'); return p.k; }
-        p.x = o.x; p.z = o.z; p.g.position.set(o.x, 0, o.z); clear('you', o.x, o.z, .6, WR1 - .08, WR2 + .08); p.landed = false; p.segT = [0, 0, 0, 0, 0, 0, 0]; p.seg.fill(0); p.t0 = FREEZE ? 0 : TT + (o.delay != null ? o.delay : 1.1); if (FREEZE) render(2, 0); return p.k; },
+        p.x = o.x; p.z = o.z; p.g.position.set(o.x, 0, o.z); clear('you', o.x, o.z, .42, WR1 - .08, WR2 + .08); p.landed = false; p.segT = [0, 0, 0, 0, 0, 0, 0]; p.seg.fill(0); p.t0 = FREEZE ? 0 : TT + (o.delay != null ? o.delay : 1.1); if (FREEZE) render(2, 0); return p.k; },
       pick: function (cb) { picking = cb || null; cv.style.cursor = cb ? 'crosshair' : ''; },
       water: function (x, z) { return mask(waM, x, z) > .5; },
       xy: function (k) { var p = pins[k]; V.set(p.x, 1.0, p.z).project(camera); return [(V.x * .5 + .5) * W, (-V.y * .5 + .5) * H]; },

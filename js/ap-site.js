@@ -30,8 +30,8 @@
     if (id === 'hero') return w ? { x: c.x, z: c.z, y: .3, d: c.d, az: -.3, el: .62, ox: .23, oy: .03 } : { x: c.x, z: c.z, y: .3, d: c.d * .98, az: -.22, el: .7, ox: 0, oy: .02 };
     if (id === 'city') return w ? { x: c.x, z: c.z, y: .3, d: c.d * .9, az: -.16, el: .88, ox: .17, oy: 0 } : { x: c.x, z: c.z, y: .3, d: c.d * .92, az: -.1, el: .92, ox: 0, oy: .02 };
     if (id === 'offer') return w ? { x: c.x, z: c.z, y: .3, d: c.d * 1.12, az: .16, el: 1.0, ox: .17, oy: 0 } : { x: c.x, z: c.z, y: .3, d: c.d * 1.08, az: .14, el: 1.02, ox: 0, oy: .02 };
-    if (id === 'you') return YOU.pinned ? { k: YOU.k, d: w ? 15.5 : 13.5, az: -.3, el: .62, ox: w ? .17 : 0, oy: w ? 0 : .06 } : { x: c.x + .6, z: c.z + .4, y: .3, d: c.d * (w ? .82 : .86), az: -.04, el: 1.12, ox: w ? .17 : 0, oy: 0 };
-    return { k: +id.slice(1), d: w ? 15.5 : 13.5, az: -.34, el: .6, ox: w ? .17 : 0, oy: w ? 0 : .06 }; }
+    if (id === 'you') return YOU.pinned ? { k: YOU.k, d: w ? 13 : 11.5, az: -.3, el: .62, ox: w ? .17 : 0, oy: w ? 0 : .05, y: .7 } : { x: c.x + .6, z: c.z + .4, y: .3, d: c.d * (w ? .82 : .86), az: -.04, el: 1.12, ox: w ? .17 : 0, oy: 0 };
+    return { k: +id.slice(1), d: w ? 13 : 11.5, az: -.34, el: .6, ox: w ? .17 : 0, oy: w ? 0 : .05, y: .7 }; }
   function setAct(k, step, i, user) { var ls = links(step), li = ls[i]; if (!li) return; ls.forEach(function (x, n) { x.classList.toggle('act', n === i); });
     var on = li.classList.contains('on'), t = li.querySelector('span'), v = li.querySelector(on ? 'strong' : 'em');
     gl.wheel(k, { act: i, call: '<b>' + esc(v ? v.textContent : '') + '</b><i>' + esc(t ? t.textContent : '') + '</i>', callOff: !on });
@@ -139,6 +139,6 @@
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   function boot() { if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 300); return; }
-    var go = function () { load('/js/ap-pp.js?v=1', function () { load('/js/ap-city3d.js?v=1', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
+    var go = function () { load('/js/ap-pp.js?v=1', function () { load('/js/ap-city3d.js?v=2', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();

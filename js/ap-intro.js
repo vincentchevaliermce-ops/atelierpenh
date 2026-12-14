@@ -290,6 +290,52 @@ var D={"W_text":442.5,"W_logo":449.52,"top":-72.2,"bot":6.0,"atelier":"M0.29 0 1
     ctx.restore(); U = KU;
   }
 
+  var BEAM = null;
+  function beamSprite() { if (BEAM) return BEAM; var c = document.createElement('canvas'); c.width = 128; c.height = 512; var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 128, 0); g.addColorStop(0, 'rgba(255,170,90,0)'); g.addColorStop(.38, 'rgba(255,170,90,.35)'); g.addColorStop(.5, 'rgba(255,244,225,1)'); g.addColorStop(.62, 'rgba(255,170,90,.35)'); g.addColorStop(1, 'rgba(255,170,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 512);
+    x.globalCompositeOperation = 'destination-in'; var v = x.createLinearGradient(0, 0, 0, 512); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(.55, 'rgba(0,0,0,.55)'); v.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = v; x.fillRect(0, 0, 128, 512); BEAM = c; return c; }
+  var BOK = (function () { var r = rng(88), o = []; for (var i = 0; i < 22; i++) o.push({ x: r(), y: r(), s: 18 + r() * 80, v: .012 + r() * .03, ph: r() * 6.28, c: r() < .7 ? '238,138,51' : '244,238,230', a: .05 + r() * .09 }); return o; })();
+  function fx(t, gp, mapK) {
+    var tilt = cl(cam.phi / .95, 0, 1), i, u;
+    /* depth: the far city fades into a night haze, with a warm glow on the horizon */
+    if (tilt > 0) { var hz = H * .62, fg = ctx.createLinearGradient(0, 0, 0, hz); fg.addColorStop(0, 'rgba(6,15,14,' + (.96 * tilt) + ')'); fg.addColorStop(.35, 'rgba(8,20,19,' + (.7 * tilt) + ')'); fg.addColorStop(1, 'rgba(8,20,19,0)'); ctx.fillStyle = fg; ctx.fillRect(0, 0, W, hz);
+      var wl = sg(t, T.hit + .2, T.hit + 1.4) * tilt; if (wl > 0) { var hg = ctx.createRadialGradient(W * .5, H * .16, 0, W * .5, H * .16, W * .6); hg.addColorStop(0, 'rgba(238,138,51,' + (.16 * wl) + ')'); hg.addColorStop(1, 'rgba(238,138,51,0)'); ctx.save(); ctx.translate(W * .5, H * .16); ctx.scale(1, .22); ctx.translate(-W * .5, -H * .16); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(W * .5, H * .16, W * .6, 0, 6.2832); ctx.fill(); ctx.restore(); } }
+    /* the beacon: a column of light shoots up from the pin */
+    var b0 = sg(t, T.hit - .02, T.hit + .25), b1 = 1 - eio(sg(t, T.back - .2, T.back + .35));
+    if (b0 > 0 && b1 > 0) { var flash = Math.exp(-Math.max(0, t - T.hit) * 4), a = (.42 + .58 * flash) * eo(b0) * b1 * (.92 + .08 * Math.sin(t * 9)), bw = (56 + 120 * flash) * gp[2], bh = gp[1] + 40 * U;
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a; ctx.drawImage(beamSprite(), gp[0] - bw, gp[1] - bh * eo(b0), bw * 2, bh * eo(b0)); ctx.globalAlpha = a * .5; ctx.drawImage(beamSprite(), gp[0] - bw * 3, gp[1] - bh * eo(b0), bw * 6, bh * eo(b0)); ctx.restore(); }
+    /* anamorphic flare on impact */
+    u = sg(t, T.hit, T.hit + .9); if (u > 0 && u < 1) { var fa = (1 - u) * (1 - u); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      var lg = ctx.createLinearGradient(0, 0, W, 0), cx = gp[0] / W; lg.addColorStop(0, 'rgba(238,138,51,0)'); lg.addColorStop(cl(cx - .25, 0, 1), 'rgba(238,138,51,' + (.35 * fa) + ')'); lg.addColorStop(cl(cx, 0, 1), 'rgba(255,250,240,' + fa + ')'); lg.addColorStop(cl(cx + .25, 0, 1), 'rgba(238,138,51,' + (.35 * fa) + ')'); lg.addColorStop(1, 'rgba(238,138,51,0)'); ctx.fillStyle = lg; ctx.fillRect(0, gp[1] - 3 * U, W, 6 * U); ctx.globalAlpha = .45; ctx.fillRect(0, gp[1] - 14 * U, W, 28 * U);
+      ctx.globalAlpha = 1; var dx = W / 2 - gp[0], dy = H / 2 - gp[1]; [[.6, 38, '255,190,120'], [1.25, 70, '120,200,190'], [1.7, 26, '255,230,200']].forEach(function (g2) { var gx = gp[0] + dx * g2[0] * 2, gy = gp[1] + dy * g2[0] * 2, rg2 = ctx.createRadialGradient(gx, gy, 0, gx, gy, g2[1] * U); rg2.addColorStop(0, 'rgba(' + g2[2] + ',' + (.22 * fa) + ')'); rg2.addColorStop(.8, 'rgba(' + g2[2] + ',' + (.08 * fa) + ')'); rg2.addColorStop(1, 'rgba(' + g2[2] + ',0)'); ctx.fillStyle = rg2; ctx.beginPath(); ctx.arc(gx, gy, g2[1] * U, 0, 6.2832); ctx.fill(); }); ctx.restore(); }
+    /* bokeh drifting in the foreground */
+    var bk = mapK * (.4 + .6 * tilt); if (bk > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (i = 0; i < BOK.length; i++) { var o = BOK[i], yy = ((o.y - t * o.v) % 1 + 1) % 1, xx = o.x + .02 * Math.sin(t * .7 + o.ph), rad = o.s * U, px = xx * W, py = yy * H, gb = ctx.createRadialGradient(px, py, 0, px, py, rad); gb.addColorStop(0, 'rgba(' + o.c + ',' + (o.a * bk) + ')'); gb.addColorStop(.7, 'rgba(' + o.c + ',' + (o.a * .6 * bk) + ')'); gb.addColorStop(1, 'rgba(' + o.c + ',0)'); ctx.fillStyle = gb; ctx.beginPath(); ctx.arc(px, py, rad, 0, 6.2832); ctx.fill(); } ctx.restore(); }
+  }
+  var SHOPS = (function () { var names = ['Spa', 'Café', 'Restaurant', 'Salon', 'Bakery', 'Boutique', 'Gym', 'Hotel', 'Rooftop bar', 'Florist', 'Barber', 'Yoga'];
+    var angs = [-.5, 2.4, .9, -2.3, 1.7, -1.3, 3.0, .2, -2.9, 1.25, -.9, 2.05], out = [];
+    for (var i = 0; i < names.length; i++) { var best = -1, bs = 1e9, want = 330 + (i % 4) * 230; for (var k = 0; k < nodes.length; k++) { var n = nodes[k]; if (n.far || n.d < 220 || n.d > 1500) continue; var a = Math.atan2(n.y - GY, n.x - GX), da = Math.abs(Math.atan2(Math.sin(a - angs[i]), Math.cos(a - angs[i]))), sc = da * 500 + Math.abs(n.d - want); for (var q = 0; q < out.length; q++) if (Math.hypot(out[q].x - n.x, out[q].y - n.y) < 260) sc += 4000; if (sc < bs) { bs = sc; best = k; } }
+      if (best >= 0) out.push({ x: nodes[best].x + 30, y: nodes[best].y + 30, d: nodes[best].d, n: names[i], stars: 3 + (i * 7 % 3) }); }
+    return out; })();
+  function shops(t, al) {
+    if (t < T.hit - .05 || cam.phi < .05) return;
+    var Rg = 2700 * eo2(sg(t, T.hit, T.hit + 1.7)), down = eio(sg(t, T.back - .25, T.back + .25)), list = [], i;
+    for (i = 0; i < SHOPS.length; i++) { var o = SHOPS[i], on = sg(t, T.hit + o.d / 1500 + .25, T.hit + o.d / 1500 + .6); if (on <= 0) continue; var g = pr(o.x, o.y, 0); if (g[0] < -100 || g[0] > W + 100 || g[1] < -50 || g[1] > H + 100) continue; list.push([g[2], o, on, g]); }
+    list.sort(function (a, b) { return a[0] - b[0]; });
+    ctx.save(); ctx.globalAlpha = al * (1 - down);
+    for (i = 0; i < list.length; i++) { var o2 = list[i][1], p = back(list[i][2]), g2 = list[i][3], sc = 1.35 * cl(g2[2] / cam.z, .7, 1.2), top = pr(o2.x, o2.y, 120 * p);
+      // stem and ground dot
+      ctx.strokeStyle = 'rgba(244,238,230,.55)'; ctx.lineWidth = 1.5 * U; ctx.beginPath(); ctx.moveTo(g2[0], g2[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,214,160,.9)'; ctx.beginPath(); ctx.ellipse(g2[0], g2[1], 5 * U * sc, 2.4 * U * sc, 0, 0, 6.2832); ctx.fill();
+      // label chip
+      var fs = 15 * U * sc; ctx.font = '650 ' + fs + 'px system-ui,-apple-system,"Segoe UI",sans-serif'; var tw = ctx.measureText(o2.n).width, cw = tw + 52 * U * sc, chh = 30 * U * sc, x0 = top[0] - cw / 2, y0 = top[1] - chh;
+      ctx.save(); ctx.translate(top[0], top[1]); ctx.scale(p, p); ctx.translate(-top[0], -top[1]);
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(x0 + 2 * U, y0 + 4 * U, cw, chh, chh / 2); ctx.fill();
+      ctx.fillStyle = 'rgba(14,32,30,.92)'; rr(x0, y0, cw, chh, chh / 2); ctx.fill(); ctx.strokeStyle = 'rgba(238,138,51,.75)'; ctx.lineWidth = 1.3 * U; ctx.stroke();
+      ctx.fillStyle = C.sun; ctx.beginPath(); ctx.arc(x0 + 15 * U * sc, y0 + chh / 2, 5.5 * U * sc, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = C.cream; ctx.textBaseline = 'middle'; ctx.fillText(o2.n, x0 + 27 * U * sc, y0 + chh / 2 + .5 * U);
+      ctx.fillStyle = 'rgba(238,138,51,.9)'; ctx.fillText('★', x0 + 31 * U * sc + tw, y0 + chh / 2); ctx.restore(); }
+    ctx.restore();
+  }
   var GR = null, GRP = null;
   function render(t) {
     t = cl(t, 0, DUR); setCam(t);
@@ -308,6 +354,8 @@ var D={"W_text":442.5,"W_logo":449.52,"top":-72.2,"bot":6.0,"atelier":"M0.29 0 1
     /* the city on its way: small lights flowing along the streets towards the pin */
     var flow = sg(t, T.hit + .9, T.hit + 1.7) * (1 - eio(sg(t, T.back, T.home)) * .75);
     if (flow > 0) { ctx.globalCompositeOperation = 'lighter'; for (i = 0; i < STREAM.length; i++) { var sm = STREAM[i], fq = ((t - T.hit) * sm.sp + sm.ph) % 1, fs = fq * sm.len, fp = along(sm, sm.len - fs), fpp = pr(fp[0], fp[1]); if (fpp[0] < -20 || fpp[0] > W + 20 || fpp[1] < -20 || fpp[1] > H + 20) continue; var fa = flow * Math.sin(Math.PI * fq) * .95; ctx.fillStyle = 'rgba(255,214,160,' + fa + ')'; ctx.beginPath(); ctx.arc(fpp[0], fpp[1], Math.max(1.4, 5 * fpp[2]), 0, 6.2832); ctx.fill(); ctx.fillStyle = 'rgba(238,138,51,' + (fa * .35) + ')'; ctx.beginPath(); ctx.arc(fpp[0], fpp[1], Math.max(3, 15 * fpp[2]), 0, 6.2832); ctx.fill(); } ctx.globalCompositeOperation = 'source-over'; }
+    shops(t, mapA);
+    fx(t, pr(GX, GY), mapA);
     /* customers on the streets */
     var arrived = 0;
     for (i = 0; i < NCUST; i++) { var c = cust[i], q = sg(t, c.t0, c.t1); if (t >= c.t1) arrived++; if (q <= 0 || q >= 1) { var pop = sg(t, c.t1, c.t1 + .45); if (pop > 0 && pop < 1) ring(GX, GY, 26 + 150 * eo(pop), Math.max(1.5, 7 * (1 - pop) * cam.z), 'rgba(244,238,230,' + (.9 * (1 - pop)) + ')'); continue; }
@@ -373,6 +421,7 @@ var D={"W_text":442.5,"W_logo":449.52,"top":-72.2,"bot":6.0,"atelier":"M0.29 0 1
     if (s1 > 0) { var gap = 26, s2k = 1.1, tot = D.slo1.w + gap + D.slo2.w * s2k, size = LW * (ASP >= 1.5 ? .90 : .96) / tot * 100, x0 = W / 2 - tot * size / 200, by = LY + TIPY * LK + size * 1.42;
       ctx.save(); ctx.globalAlpha = s1; txt(D.slo1, x0, by + (1 - s1) * size * .25, size, C.cream); ctx.restore();
       ctx.save(); ctx.globalAlpha = s2; txt(D.slo2, x0 + (D.slo1.w + gap) * size / 100, by + (1 - s2) * size * .25, size * s2k, C.sun); ctx.restore(); }
+    var lgk = eio(sg(t, T.home - .1, T.home + .6)); if (lgk > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(' + Math.round(22 * U) + 'px)'; ctx.globalAlpha = .28 * lgk; ctx.translate(LX, LY); ctx.scale(LK, LK); ctx.fillStyle = '#EE8A33'; ctx.fill(PIN1, 'evenodd'); ctx.globalAlpha = .10 * lgk; ctx.fillStyle = '#F4EEE6'; ctx.fill(P_AT); ctx.translate(D.xE_logo, 0); ctx.fill(P_ENH); ctx.restore(); ctx.filter = 'none'; }
     /* a light sweeps across the wordmark when it is home */
     var sw2 = sg(t, T.home + .35, T.home + 1.15);
     if (sw2 > 0 && sw2 < 1) { var bx = lp(-120, D.W_logo + 120, eio(sw2)); [P_AT, P_ENH].forEach(function (pth, n) { ctx.save(); ctx.translate(LX + (n ? D.xE_logo * LK : 0), LY); ctx.scale(LK, LK); ctx.clip(pth); var gx = bx - (n ? D.xE_logo : 0), lg = ctx.createLinearGradient(gx - 60, -80, gx + 60, 10); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,246,230,.85)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = lg; ctx.fillRect(-20, -90, D.W_logo + 40, 110); ctx.restore(); }); }

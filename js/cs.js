@@ -58,6 +58,7 @@
 
 /* compteurs anonymes Abacus (même espace que l'ancien accueil) : pages vues, langue, appareil, source, clics de contact ; aucun cookie */
 (function () {
+  return; /* remplacé par /js/ap-stats.js (base D1 atelierpenh-stats) le 15/12/2026 */
   var p = location.pathname.replace(/\/$/, '') || '/';
   if (!/^(\/|\/fr|\/start-a-project|\/demarrer-un-projet)$/.test(p) || !window.fetch) return;
   try { if (/^(localhost|127\.|192\.168\.)/.test(location.hostname) || location.protocol === 'file:') return; } catch (_) { return; }

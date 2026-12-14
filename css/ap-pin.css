@@ -1,0 +1,33 @@
+/* Atelier Penh · "Le repère": the P is a map pin, it lands where something is found.
+   Rule 1: orange belongs to the pin. Rule 2: the pin replaces bullets and step numbers.
+   Rule 3: one signature move, the pin drops and a ring spreads. */
+.label::before{content:"";display:inline-block;width:.78em;height:1.05em;margin-right:.6em;vertical-align:-.16em;background:var(--sun,#EE8A33);-webkit-mask:url(/img/pin.svg) center/contain no-repeat;mask:url(/img/pin.svg) center/contain no-repeat}
+.label.pin-w::before{opacity:0;transform:translateY(-.9em)}
+.label.pin-in::before{animation:apDrop .8s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes apDrop{0%{opacity:0;transform:translateY(-1em)}40%{opacity:1}70%{transform:translateY(.05em) scaleY(.88)}100%{opacity:1;transform:none}}
+.label.pin-in{position:relative}
+.label.pin-in::after{content:"";position:absolute;left:.05em;bottom:-.1em;width:.7em;height:.28em;border:1.5px solid var(--sun,#EE8A33);border-radius:50%;opacity:0;animation:apRing 1s .5s ease-out both;pointer-events:none}
+@keyframes apRing{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(3.2)}}
+/* steps: a route of pins instead of numbers */
+.steps li{position:relative}
+.steps li::before{content:"";width:20px;height:28px;margin-top:2px;background:var(--sun,#EE8A33);-webkit-mask:url(/img/pin.svg) left center/contain no-repeat;mask:url(/img/pin.svg) left center/contain no-repeat;font-size:0}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:9px;top:46px;bottom:-14px;border-left:2px dotted rgba(238,138,51,.55)}
+/* home hero: the clients on the map */
+.hxm{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;border:1px solid var(--hair-n,rgba(233,239,234,.12));background:#0C1E1C;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.hxm svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hxm-chip{position:absolute;transform:translate(-50%,0);display:flex;flex-direction:column;gap:2px;padding:9px 14px 10px;border-radius:14px;background:rgba(11,26,25,.86);border:1px solid rgba(238,138,51,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;animation:hxmIn .7s var(--ease-out,ease-out) forwards;white-space:nowrap;pointer-events:none}
+.hxm-chip b{font:700 clamp(12px,1.25vw,15px)/1.2 var(--f-display,"Bricolage Grotesque",system-ui,sans-serif);color:#F4EEE6}
+.hxm-chip i{font:600 clamp(11px,1.05vw,13px)/1.2 var(--f-mono,system-ui,sans-serif);font-style:normal;color:#EE8A33;letter-spacing:.02em}
+@keyframes hxmIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.hxm-pin{transform-box:fill-box;transform-origin:50% 100%;animation:hxmDrop .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes hxmDrop{0%{opacity:0;transform:translateY(-70px)}35%{opacity:1}75%{transform:translateY(3px) scaleY(.9)}100%{opacity:1;transform:none}}
+.hxm-wave{fill:none;stroke:#EE8A33;stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0;animation:hxmWave 3.6s ease-out infinite}
+@keyframes hxmWave{0%{opacity:.8;transform:scale(.2)}70%,100%{opacity:0;transform:scale(1)}}
+.hxm-ring{fill:none;stroke:#FFC64F;stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;stroke-dasharray:0 100;animation:hxmFill 6s ease-in-out infinite}
+@keyframes hxmFill{0%,22%{stroke-dasharray:0 100;opacity:1}55%,88%{stroke-dasharray:100 0;opacity:1}100%{stroke-dasharray:100 0;opacity:0}}
+@media(max-width:900px){.hxm{aspect-ratio:4/3;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.label.pin-w::before{opacity:1;transform:none}.label.pin-in::before,.label.pin-in::after,.hxm-pin,.hxm-wave,.hxm-ring,.hxm-chip{animation:none!important}.hxm-chip{opacity:1}.hxm-ring{stroke-dasharray:100 0}.hxm-wave{opacity:0}}
+/* the chain of links is a route: every stop is a pin standing on the line */
+.chain li::before{top:-22px;left:-2px;width:17px;height:24px;border-radius:0;background:#EE8A33;-webkit-mask:url(/img/pin.svg) center/contain no-repeat;mask:url(/img/pin.svg) center/contain no-repeat}
+.chain li:last-child::before{width:24px;height:34px;top:-32px;left:-4px}
+.chain li.ir{clip-path:none!important}

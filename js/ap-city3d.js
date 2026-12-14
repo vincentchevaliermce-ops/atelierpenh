@@ -112,7 +112,7 @@
     function pinShape() { var s = new THREE.Shape(), k, th, x, y; for (k = 0; k <= 64; k++) { th = (180 + 283.25 * k / 64) * Math.PI / 180; x = 24 + 24 * Math.cos(th); y = 45 - 24 * Math.sin(th); if (k) s.lineTo(x, y); else s.moveTo(x, y); }
       s.lineTo(18.5, 14); s.lineTo(2.6, -6); s.lineTo(0, 9); s.closePath(); var h = new THREE.Path(); h.absarc(24, 45, 8.2, 0, TAU, true); s.holes.push(h); return s; }
     var pinG = new THREE.ExtrudeGeometry(pinShape(), { depth: 8, bevelEnabled: true, bevelThickness: 2.6, bevelSize: 2.0, bevelSegments: 6, curveSegments: 28 }); pinG.translate(-2.6, 6, -4); // origin: the tip
-    var MR = .58, MD = .13, MY = 2.12, PH = 1.3, PSC = PH / 75, ringG = new THREE.RingGeometry(.5, .56, 96), ringBaseM = new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, .09, .012), transparent: true, opacity: .9, depthWrite: false });
+    var MR = .8, MD = .15, PH = .86, MY = PH + MR + .3, PSC = PH / 75, ringG = new THREE.RingGeometry(.36, .41, 96), ringBaseM = new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, .09, .012), transparent: true, opacity: .9, depthWrite: false });
     var waveG = new THREE.RingGeometry(.93, 1, 96);
     /* the wheel: the same track of dark glass with two rails of light as the circle of the home page, in seven links */
     var WR1 = 1.62, WR2 = 2.14, WRM = (WR1 + WR2) / 2, wheelG = (function (segs) { var PF = [[WR1, -.3], [WR1, -.035], [WR1 + .035, 0], [WR2 - .035, 0], [WR2, -.035], [WR2, -.3]], pos = [], nor = [], ab = [], idx = [], e, q, a, v = 0;
@@ -163,9 +163,12 @@
         p.med = new THREE.Group(); var rim = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, MD, 64, 1, true), rimM); rim.rotation.x = Math.PI / 2; p.med.add(rim);
         [1, -1].forEach(function (sd) { var f = new THREE.Mesh(new THREE.CircleGeometry(MR - .07, 64), faceM), bz = new THREE.Mesh(new THREE.RingGeometry(MR - .075, MR, 64), rimM); f.position.z = bz.position.z = sd * MD / 2; if (sd < 0) { f.rotation.y = Math.PI; bz.rotation.y = Math.PI; } p.med.add(f); p.med.add(bz); });
         p.med.traverse(function (o) { if (o.isMesh) o.castShadow = true; }); p.med.position.y = MY; p.med.visible = false; p.g.add(p.med); }
+      p.mkMed = function (faceM) { var rimM = new THREE.MeshStandardMaterial({ color: C(SUN), emissive: C(SUN), emissiveIntensity: .75, roughness: .28, metalness: .3, envMapIntensity: 1.2 }), g = new THREE.Group(), rim = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, MD, 64, 1, true), rimM); rim.rotation.x = Math.PI / 2; g.add(rim);
+        [1, -1].forEach(function (sd) { var f = new THREE.Mesh(new THREE.CircleGeometry(MR - .07, 64), faceM), bz = new THREE.Mesh(new THREE.RingGeometry(MR - .075, MR, 64), rimM); f.position.z = bz.position.z = sd * MD / 2; if (sd < 0) { f.rotation.y = Math.PI; bz.rotation.y = Math.PI; } g.add(f); g.add(bz); });
+        g.traverse(function (o) { if (o.isMesh) o.castShadow = true; }); g.position.y = MY; g.visible = false; p.g.add(g); return g; };
       p.nums = []; for (var n = 0; n < 7; n++) p.nums.push(label('ppw-n', '0' + (n + 1)));
       p.call = label('ppw-call', '');
-      if (!p.you) clear('p' + k, p.x, p.z, .42, WR1 - .08, WR2 + .08);
+      if (!p.you) clear('p' + k, p.x, p.z, .34, WR1 - .08, WR2 + .08);
       return p; });
 
     /* ---------- the names of the city ---------- */
@@ -218,7 +221,7 @@
         if (a >= .36 && !p.landed) { p.landed = true; if (!FREEZE) { p.wave = 0; burst(p.x, p.z, p.you ? 46 : 22); p.flash = 1; } if (p.you && O.onLand) O.onLand(k); }
         var s = PSC * (1 + .16 * p.hover + .09 * Math.sin(Math.PI * p.beat)); p.m.position.y = (1 - b) * (p.you ? 13 : 8) + .05 + .05 * Math.sin(t * 1.5 + k * 2) * (a >= 1 ? 1 : 0); p.m.scale.set(s * (1 + .14 * sq), s * (1 - .17 * sq), s); p.m.rotation.y = -.26 + .16 * Math.sin(t * .7 + k * 1.7) + sxm * .3 + (1 - a) * 2.2 * (p.you ? 1 : 0);
         p.flash = Math.max(0, (p.flash || 0) - dt * 1.4); p.m.material.emissiveIntensity = .9 + .5 * p.hover + .9 * Math.sin(Math.PI * p.beat) + 1.2 * sq + 1.5 * p.flash;
-        if (p.med) { var ma = cl((tt - p.t0 - .6) / .75, 0, 1), mb = ma - 1, msc = ma <= 0 ? 0 : 1 + 2.70158 * mb * mb * mb + 1.70158 * mb * mb, mw = t * .7 + k * 1.3; p.med.visible = ma > 0; p.med.scale.setScalar(Math.max(.001, msc) * (1 + .08 * p.hover) * (1 - .1 * p.dim));
+        if (p.med) { var ma = p.medOff ? 0 : cl((tt - (p.medT0 != null ? p.medT0 : p.t0 + .6)) / .75, 0, 1), mb = ma - 1, msc = ma <= 0 ? 0 : 1 + 2.70158 * mb * mb * mb + 1.70158 * mb * mb, mw = t * .7 + k * 1.3; p.med.visible = ma > 0; p.med.scale.setScalar(Math.max(.001, msc) * (1 + .08 * p.hover) * (1 - .1 * p.dim));
           p.med.rotation.y = cam.az + (FREEZE ? .32 : mw - .37 * Math.sin(2 * mw) + (1 - ma) * 7); p.med.position.y = MY + .07 * Math.sin(t * 1.3 + k * 2.1); }
         if (p.wave >= 0) { p.wave += dt / 1.1; if (p.wave >= 1) { p.wave = -1; p.wv.visible = false; } else { p.wv.visible = true; p.wv.scale.setScalar(.3 + 5.2 * (1 - Math.pow(1 - p.wave, 3))); p.wm.opacity = .9 * (1 - p.wave) * (1 - p.wave); } }
         /* the small ring under a pin, and the wheel that opens out of it when the pin is in focus */
@@ -288,7 +291,14 @@
       wheel: function (k, w) { var p = pins[k]; if (!p) return; if (w.show != null) p.showT = w.show ? 1 : 0; if (w.segs) for (var n = 0; n < 7; n++) p.segT[n] = cl(+w.segs[n] || 0, 0, 1); if (w.nums != null) p.numsOn = w.nums; if (w.dim != null) p.dimT = w.dim ? 1 : 0; if (w.act != null) { p.act = w.act; p.actOn = true; } if (w.act === false) p.actOn = false; if (w.call !== undefined) { p.callHtml = w.call; p.call.innerHTML = w.call || ''; } if (w.callOff != null) p.call.classList.toggle('off', !!w.callOff); if (w.glow != null) p.glowT = w.glow; if (w.hideChip != null) p.hideChip = w.hideChip; if (FREEZE) render(2, 0); },
       /* the visitor's pin: falls on (x, z); null takes it away */
       you: function (o) { var p = pins.filter(function (q) { return q.you; })[0]; if (!p) return -1; if (!o) { p.t0 = 1e9; p.landed = false; p.showT = 0; clear('you'); return p.k; }
-        p.x = o.x; p.z = o.z; p.g.position.set(o.x, 0, o.z); clear('you', o.x, o.z, .42, WR1 - .08, WR2 + .08); p.landed = false; p.segT = [0, 0, 0, 0, 0, 0, 0]; p.seg.fill(0); p.t0 = FREEZE ? 0 : TT + (o.delay != null ? o.delay : 1.1); if (FREEZE) render(2, 0); return p.k; },
+        p.x = o.x; p.z = o.z; p.g.position.set(o.x, 0, o.z); clear('you', o.x, o.z, .34, WR1 - .08, WR2 + .08); p.landed = false; p.segT = [0, 0, 0, 0, 0, 0, 0]; p.seg.fill(0); p.t0 = FREEZE ? 0 : TT + (o.delay != null ? o.delay : 1.1); if (FREEZE) render(2, 0); return p.k; },
+      /* the score of the live check: a medallion with the number, above the visitor's pin */
+      score: function (n) { var p = pins.filter(function (q) { return q.you; })[0]; if (!p) return; if (n == null) { p.medOff = true; if (p.med) p.med.visible = false; return; }
+        var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d'); x.fillStyle = '#0B1A19'; x.fillRect(0, 0, 256, 256); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+        x.fillStyle = '#F4EEE6'; x.font = '700 124px "Bricolage Grotesque", system-ui, sans-serif'; x.fillText(String(n), 128, 150); x.fillStyle = '#EE8A33'; x.font = '600 40px "Bricolage Grotesque", system-ui, sans-serif'; x.fillText('/ 100', 128, 200);
+        var tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4;
+        if (!p.med) { p.medFace = new THREE.MeshStandardMaterial({ map: tx, emissive: new THREE.Color(1, 1, 1), emissiveMap: tx, emissiveIntensity: .7, roughness: .5, metalness: 0, envMapIntensity: .35 }); p.med = p.mkMed(p.medFace); } else { p.medFace.map = p.medFace.emissiveMap = tx; p.medFace.needsUpdate = true; }
+        p.medOff = false; p.medT0 = FREEZE ? -9 : TT; if (FREEZE) render(2, 0); },
       pick: function (cb) { picking = cb || null; cv.style.cursor = cb ? 'crosshair' : ''; },
       water: function (x, z) { return mask(waM, x, z) > .5; },
       xy: function (k) { var p = pins[k]; V.set(p.x, 1.0, p.z).project(camera); return [(V.x * .5 + .5) * W, (-V.y * .5 + .5) * H]; },

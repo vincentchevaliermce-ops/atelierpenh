@@ -98,8 +98,8 @@
     front(1);
     CHK.tm = setInterval(function () { var now = Date.now();
       if (fail && !CHK.got[i] && i <= 7) { clearInterval(CHK.tm); CHK.on = false; say(fail === 'limit' ? AU.T.limit : AU.T.off, true); gl.wheel(YOU.k, { act: false, call: '' }); ls.forEach(function (li, n) { if (li.classList.contains('load')) setLine(li, 'miss', AU.T.err); }); showForm(true); return; }
-      if (i <= 7) { var e = CHK.got[i]; if (e && now - t0 > (FREEZE ? 0 : 1500)) { var ln = AU.line(e); CHK.lines[i] = { e: e, ln: ln }; setLine(ls[i - 1], ln.st, ln.v, ln.sub, ln.src); seg[i - 1] = ln.st === 'ok' ? 1 : ln.st === 'weak' ? .5 : 0;
-          gl.wheel(YOU.k, { segs: seg.slice(), call: '<b>' + esc(ln.v) + '</b><i>' + esc(ls[i - 1].querySelector('span').textContent) + '</i>', callOff: ln.st === 'miss' }); i++; t0 = now; setTimeout(function () { if (CHK.on && i <= 7) front(i); }, FREEZE ? 0 : 900); }
+      if (i <= 7) { var e = CHK.got[i]; if (e && now - t0 > (FREEZE ? 0 : 1050)) { var ln = AU.line(e); CHK.lines[i] = { e: e, ln: ln }; setLine(ls[i - 1], ln.st, ln.v, ln.sub, ln.src); seg[i - 1] = ln.st === 'ok' ? 1 : ln.st === 'weak' ? .5 : 0;
+          gl.wheel(YOU.k, { segs: seg.slice(), call: '<b>' + esc(ln.v) + '</b><i>' + esc(ls[i - 1].querySelector('span').textContent) + '</i>', callOff: ln.st === 'miss' }); i++; t0 = now; setTimeout(function () { if (CHK.on && i <= 7) front(i); }, FREEZE ? 0 : 550); }
         else if (!e) { seg[i - 1] = Math.min(.9, seg[i - 1] + .012); gl.wheel(YOU.k, { segs: seg.slice() }); } return; }
       if (CHK.score == null && now - t0 < 9000) return;
       clearInterval(CHK.tm); CHK.on = false; finish(seg); }, FREEZE ? 5 : 110); }

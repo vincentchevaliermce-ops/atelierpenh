@@ -174,6 +174,7 @@
     /* ---------- the names of the city ---------- */
     var marks = O.marks || [];
     var names = (PP.places || []).map(function (a) { var w = window.AP_W(a.lat, a.lng), t = FR ? a.fr : a.n; return { a: a, x: w[0], z: w[1], el: label('ppl ppl-' + a.k, a.k === 2 ? '<i></i><span></span>' : '<span></span>'), w: t.length * (a.k === 1 ? 8.6 : 7) + (a.k === 2 ? 16 : 0), on: false, t: t }; });
+    var BX = [];   /* the boxes of the chips and call-outs on screen this frame: a place name never sits under one of them */
     names.forEach(function (n) { n.el.querySelector('span').textContent = n.t; }); names.sort(function (a, b) { return (a.a.k === 1 ? 0 : a.a.k === 0 ? 1 : 2) * 100 + a.a.r - ((b.a.k === 1 ? 0 : b.a.k === 0 ? 1 : 2) * 100 + b.a.r); });
 
     /* ---------- post: HDR → bloom → grade (same as the circle) ---------- */
@@ -244,23 +245,26 @@
         /* light spills on the streets around a pin, as far as its wheel is lit */
         if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw, 3.0 + 1.2 * (p.flash || 0)); }
         /* the labels follow */
-        var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .1 + (p.lift || 0) : PH + .22) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); chip.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H - 13).toFixed(1) + 'px,0) translate(-50%,-100%)';
-          chip.classList.toggle('is-v', a > .6 && V.z < 1 && !p.hideChip && p.dim < .5); chip.classList.toggle('mini', sh > .3 && !p.you && !p.med); if (p.med && sh > .3) chip.classList.remove('is-v'); chip.classList.toggle('on', hov === k); }
+        var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .1 + (p.lift || 0) : PH + .22) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); var cxp = (V.x * .5 + .5) * W, cyp = (-V.y * .5 + .5) * H - 13; chip.style.transform = 'translate3d(' + cxp.toFixed(1) + 'px,' + cyp.toFixed(1) + 'px,0) translate(-50%,-100%)';
+          chip.classList.toggle('is-v', a > .6 && V.z < 1 && !p.hideChip && p.dim < .5); chip.classList.toggle('mini', sh > .3 && !p.you && !p.med); if (p.med && sh > .3) chip.classList.remove('is-v'); chip.classList.toggle('on', hov === k);
+          if (chip.classList.contains('is-v')) { var chh = chip.offsetHeight || 44; BX.push([cxp, cyp - chh / 2, chip.offsetWidth || 170, chh]); } }
         var ai = ((Math.round(p.act) % 7) + 7) % 7;
         for (n = 0; n < 7; n++) { var el = p.nums[n], an = n / 7 * TAU + p.rot, vis = sh > .7 && p.numsOn !== false; if (vis) { V.set(p.x + Math.sin(an) * (WR2 + .42), .2, p.z + Math.cos(an) * (WR2 + .42)).project(camera); el.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H).toFixed(1) + 'px,0) translate(-50%,-50%)'; el.classList.toggle('lit', p.seg[n] > .97); el.classList.toggle('act', n === ai && p.actOn !== false); }
           el.classList.toggle('is-v', vis && V.z < 1); }
-        var cs = sh > .7 && p.actOn !== false && !!p.callHtml; if (cs) { var aa = ai / 7 * TAU + p.rot; V.set(p.x + Math.sin(aa) * WRM, .42, p.z + Math.cos(aa) * WRM).project(camera); p.call.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H).toFixed(1) + 'px,0) translate(-50%,-100%)'; } p.call.classList.toggle('is-v', cs); }
+        var cs = sh > .7 && p.actOn !== false && !!p.callHtml; if (cs) { var aa = ai / 7 * TAU + p.rot; V.set(p.x + Math.sin(aa) * WRM, .42, p.z + Math.cos(aa) * WRM).project(camera); var kx = (V.x * .5 + .5) * W, ky = (-V.y * .5 + .5) * H, khh = p.call.offsetHeight || 60; p.call.style.transform = 'translate3d(' + kx.toFixed(1) + 'px,' + ky.toFixed(1) + 'px,0) translate(-50%,-100%)'; BX.push([kx, ky - khh / 2, p.call.offsetWidth || 180, khh]); } p.call.classList.toggle('is-v', cs); }
       for (; nSpot < 6; nSpot++) SPOT[nSpot].z = 0;
       for (k = 0; k < marks.length; k++) { var mk = marks[k], busy = false; for (n = 0; n < pins.length; n++) if (pins[n].show > .3 && (pins[n].you || Math.hypot(pins[n].x - mk.x, pins[n].z - mk.z) < WR2)) busy = true;
-        V.set(mk.x, .05, mk.z).project(camera); var mok = ready && !busy && V.z < 1; if (mok) mk.el.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W - 16).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H + 8).toFixed(1) + 'px,0) translate(-100%,0)'; mk.el.classList.toggle('is-v', mok); }
+        V.set(mk.x, .05, mk.z).project(camera); var mok = ready && !busy && V.z < 1; if (mok) mk.el.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W - 16).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H + 8).toFixed(1) + 'px,0) translate(-100%,0)'; mk.el.classList.toggle('is-v', mok); if (mok) { var mw2 = mk.el.offsetWidth || 170, mh2 = mk.el.offsetHeight || 40; BX.push([(V.x * .5 + .5) * W - 16 - mw2 / 2, (-V.y * .5 + .5) * H + 8 + mh2 / 2, mw2, mh2]); } }
       /* names: the nearer the camera, the more of them; never two on top of each other */
       var placed = [], lim = d < 20 ? 3 : d < 30 ? 2 : 1;
       for (k = 0; k < names.length; k++) { var nm = names[k], pr = nm.a.k === 1 ? (nm.a.r < 9 ? 1 : 2) : nm.a.k === 0 ? 1 : (nm.a.r < 6 ? 2 : 3), ok = pr <= lim && ready && !O.noNames;
         if (ok) { V.set(nm.x, .05, nm.z).project(camera); var sx = (V.x * .5 + .5) * W, sy = (-V.y * .5 + .5) * H; ok = V.z < 1 && sx > 20 && sx < W - 20 && sy > 54 && sy < H - 16;
           if (ok) for (n = 0; n < placed.length; n++) if (Math.abs(placed[n][0] - sx) < (placed[n][2] + nm.w) / 2 + 8 && Math.abs(placed[n][1] - sy) < 20) { ok = false; break; }
+          if (ok) for (n = 0; n < BX.length; n++) if (Math.abs(BX[n][0] - sx) < (BX[n][2] + nm.w) / 2 + 8 && Math.abs(BX[n][1] - sy) < BX[n][3] / 2 + 13) { ok = false; break; }
           if (ok) for (n = 0; n < pins.length; n++) if (pins[n].g.visible) { V.set(pins[n].x, .9, pins[n].z).project(camera); var qx = (V.x * .5 + .5) * W, qy = (-V.y * .5 + .5) * H, rr = pins[n].show > .5 ? H * .17 : 38; if (Math.abs(qx - sx) < rr + nm.w / 2 && Math.abs(qy - sy) < rr) { ok = false; break; } }
           if (ok) { placed.push([sx, sy, nm.w]); nm.el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,-50%)'; } }
         if (ok !== nm.on) { nm.on = ok; nm.el.classList.toggle('is-v', ok); } }
+      BX.length = 0;
       if (!FREEZE) stepSparks(dt); ptM.uniforms.uT.value = t;
       renderer.setRenderTarget(rtS); renderer.render(scene, camera);
       mBright.uniforms.t.value = rtS.texture; pass(mBright, rtA); blur(rtA, rtB, rtA, 1); blur(rtA, rtB, rtC, 2.2); blur(rtC, rtD, rtE, 2.4);

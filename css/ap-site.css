@@ -232,3 +232,5 @@ body.pp-body .chain{background:#0B1A19;z-index:1}
 /* no 3D, or motion reduced: the sheets stay, on a plain night */
 .pp-stage.no-gl{position:absolute;height:100%}
 @media(prefers-reduced-motion:reduce){.pp-cue::before{animation:none}.pp-gl{transition:none}}
+
+.pp-src a{color:#C9D4D0;text-decoration:underline;text-underline-offset:2px}

@@ -87,3 +87,12 @@
 @keyframes czRing{0%{opacity:.9;transform:scale(.15)}100%{opacity:0;transform:scale(1.5)}}
 .cz.full .cz-base{stroke:rgba(255,215,166,.4)}
 @media(max-width:900px){.cz-st{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;text-align:center;gap:6px;padding:0 20px}.cz-wheel{order:-1;width:min(88vw,calc(100svh - var(--hh,72px) - 190px));margin-top:8px}.cz-cap{align-items:center;max-width:34ch;min-height:150px}.cz-t{font-size:26px}.cz-d{font-size:15.5px}}
+/* the circle in real-time 3D: the canvas fills the stage, the flat wheel only keeps its place */
+.cz-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cz.cz-3d .cz-wheel{visibility:hidden}
+.cz.cz-3d .cz-cap{position:relative;z-index:2}
+.cz.cz-3d .cz-st::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,#0B1A19 62%,rgba(11,26,25,0));pointer-events:none;z-index:1}
+@media(max-width:900px){.cz.cz-3d .cz-st::after{inset:auto 0 0 0;width:auto;height:34%;background:linear-gradient(0deg,#0B1A19 60%,rgba(11,26,25,0))}}
+.cz-cta{align-self:flex-start;margin-top:10px;white-space:nowrap;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease-out,ease-out),visibility 0s .5s}
+.cz-cap.fin .cz-cta{visibility:visible;opacity:1;transform:none;transition-delay:.35s,.35s,0s}
+@media(max-width:900px){.cz-cta{align-self:center}}

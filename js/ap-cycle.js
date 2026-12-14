@@ -18,12 +18,13 @@
     var box = document.createElement('div'); box.className = 'cz';
     var nodesSvg = '', numSvg = '';
     for (i = 0; i < N; i++) { var p = pt(i / N); nodesSvg += '<g class="cz-n" data-i="' + i + '"><circle class="cz-nh" cx="' + p[0] + '" cy="' + p[1] + '" r="26"/><circle class="cz-nc" cx="' + p[0] + '" cy="' + p[1] + '" r="15"/><text x="' + p[0] + '" y="' + (p[1] + 4.5) + '">' + (i + 1) + '</text></g>'; }
-    box.innerHTML = '<div class="cz-st"><div class="cz-cap" aria-hidden="true"><span class="cz-k"></span><b class="cz-t"></b><span class="cz-d"></span></div>' +
+    box.innerHTML = '<div class="cz-st"><div class="cz-cap"><span class="cz-k" aria-hidden="true"></span><b class="cz-t" aria-hidden="true"></b><span class="cz-d" aria-hidden="true"></span><a class="btn solid cz-cta"></a></div>' +
       '<div class="cz-wheel"><svg viewBox="0 0 520 520" aria-hidden="true"><defs><symbol id="czp" viewBox="0 -69 48 75"><path fill-rule="evenodd" d="' + PIN + '"/></symbol></defs>' +
       '<circle class="cz-base" cx="260" cy="260" r="200"/><circle class="cz-arc" cx="260" cy="260" r="200" pathLength="100"/><circle class="cz-spark" cx="260" cy="60" r="7"/>' + nodesSvg + '</svg>' +
       '<div class="cz-core"></div><svg class="cz-pin" viewBox="0 0 520 520" aria-hidden="true"><circle class="cz-r1" cx="260" cy="300" r="90"/><circle class="cz-r2" cx="260" cy="300" r="90"/><use class="cz-p" href="#czp" x="205" y="195" width="110" height="172"/></svg></div></div>';
     lede.parentNode.insertBefore(box, ol); ol.classList.add('cz-ol'); sec.classList.add('cz-on');
     var core = box.querySelector('.cz-core'), arc = box.querySelector('.cz-arc'), spark = box.querySelector('.cz-spark'), wheel = box.querySelector('.cz-wheel'), st = box.querySelector('.cz-st');
+    var FR = /^fr/i.test(document.documentElement.lang || ''), cta = box.querySelector('.cz-cta'), heroBtn = document.querySelector('.hx .cta .btn.solid'); cta.href = heroBtn ? heroBtn.getAttribute('href') : (FR ? '/demarrer-un-projet' : '/start-a-project'); cta.textContent = FR ? 'Mettez votre commerce sur la carte' : 'Pin your business on the map';
     var capK = box.querySelector('.cz-k'), capT = box.querySelector('.cz-t'), capD = box.querySelector('.cz-d'), cap = box.querySelector('.cz-cap'), pinS = box.querySelector('.cz-pin'), nodes = [].slice.call(box.querySelectorAll('.cz-n'));
 
     /* ---------- the seven little scenes (language free) ---------- */
@@ -55,8 +56,8 @@
     layers[2].querySelector('b').textContent = (document.querySelector('.trust2 b') || {}).textContent || 'Moana Beauty Spa'; layers[2].querySelector('b').textContent = 'Moana Beauty Spa';
 
     /* ---------- scroll ---------- */
-    var END = .84, cur = -1, pinOn = false, vh, top, span;
-    function measure() { vh = innerHeight; var hdr = document.querySelector('header'); box.style.setProperty('--hh', ((hdr ? hdr.offsetHeight : 72)) + 'px'); box.style.height = (N * .75 + 1.25) * vh + 'px'; top = box.getBoundingClientRect().top + scrollY; span = box.offsetHeight - st.offsetHeight; }
+    var END = .84, cur = -1, pinOn = false, vh, top, span, g3 = null, l3 = 0;
+    function measure() { vh = innerHeight; var hdr = document.querySelector('header'); box.style.setProperty('--hh', ((hdr ? hdr.offsetHeight : 72)) + 'px'); box.style.height = (N * (g3 ? .82 : .75) + 1.3) * vh + 'px'; top = box.getBoundingClientRect().top + scrollY; span = box.offsetHeight - st.offsetHeight; if (g3) g3.fit(); }
     function setCap(i) { cur = i; cap.classList.remove('in'); void cap.offsetWidth; capK.textContent = items[i].n + ' / 0' + N; capT.textContent = items[i].t; capD.textContent = items[i].d; cap.classList.add('in'); }
     var tick = 0;
     function frame() {
@@ -65,13 +66,23 @@
       arc.style.strokeDasharray = (f * 100) + ' 100'; var sp = pt(f); spark.setAttribute('cx', sp[0]); spark.setAttribute('cy', sp[1]); spark.style.opacity = f > 0 && f < 1 ? 1 : 0;
       nodes.forEach(function (n, j) { var lit = f * N >= j - 1e-6 && f > 0 || (j === 0 && p > 0); n.classList.toggle('lit', fs >= j && (j > 0 || p > .001)); n.classList.toggle('act', j === idx && uf === 0 && p > .001); });
       layers.forEach(function (L, j) { var on = j === idx && uf < .05 && p > .001, ul = cl(fs - j, 0, 1); L.style.opacity = on ? 1 : 0; if (on) V[j](ul); });
-      if (p > .001 && idx !== cur && uf === 0) setCap(idx); if (uf > 0 && cur !== 99) { cur = 99; cap.classList.remove('in'); capK.textContent = ''; capT.textContent = proof ? proof.querySelector('b') ? proof.querySelector('b').textContent : '' : ''; capD.textContent = proof ? proof.textContent.replace(proof.querySelector('b') ? proof.querySelector('b').textContent : '', '').trim() : ''; void cap.offsetWidth; cap.classList.add('in'); }
+      var capI = g3 ? Math.min(N - 1, Math.floor(fs + .15)) : idx; if (g3) g3.update(fs, uf);
+      if (p > .001 && capI !== cur && uf === 0) setCap(capI); if (uf > 0 && cur !== 99) { cur = 99; cap.classList.remove('in'); capK.textContent = ''; capT.textContent = proof ? proof.querySelector('b') ? proof.querySelector('b').textContent : '' : ''; capD.textContent = proof ? proof.textContent.replace(proof.querySelector('b') ? proof.querySelector('b').textContent : '', '').trim() : ''; void cap.offsetWidth; cap.classList.add('in'); }
       if (p <= .001) { cap.classList.remove('in'); cur = -1; }
-      box.style.setProperty('--glow', eo(uf).toFixed(3)); box.classList.toggle('full', uf > .02);
+      box.style.setProperty('--glow', eo(uf).toFixed(3)); box.classList.toggle('full', uf > .02); cap.classList.toggle('fin', uf > .55);
       var sc = lp(1.16, .9, eio(cl(uf * 1.4, 0, 1))); wheel.style.transform = 'scale(' + sc + ')';
       var on = uf > .38; if (on !== pinOn) { pinOn = on; pinS.classList.toggle('drop', on); }
     }
     function req() { if (!tick) tick = requestAnimationFrame(frame); }
+    /* real-time 3D when WebGL is there; the flat wheel above stays as the fallback */
+    function has3d() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+    function load(src, ok) { var s = document.createElement('script'); s.src = src; s.onload = ok; document.head.appendChild(s); }
+    function boot3d() {
+      if (g3 || l3) return; if (document.documentElement.classList.contains('intro')) { setTimeout(boot3d, 500); return; } l3 = 1;
+      var next = function () { load('/js/ap-cycle3d.js?v=1', function () { try { g3 = window.APCycle3D.create(st, wheel, N); box.classList.add('cz-3d'); cur = -1; measure(); frame(); } catch (e) { g3 = null; box.classList.remove('cz-3d'); var gl0 = st.querySelector('.cz-gl'); if (gl0) gl0.remove(); try { console.warn('cycle3d', e && e.message, e && e.stack); } catch (_) {} } }); };
+      if (window.THREE) next(); else load('/js/three.min.js?v=1', next);
+    }
+    if (!/[?&]cz2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot3d, 200); else addEventListener('load', function () { setTimeout(boot3d, 200); }); }
     measure(); frame(); addEventListener('scroll', req, { passive: true }); addEventListener('resize', function () { measure(); req(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); req(); });
     window.addEventListener('load', function () { measure(); req(); });

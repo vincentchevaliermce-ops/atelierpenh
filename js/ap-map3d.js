@@ -8,6 +8,7 @@
   function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function lp(a, b, t) { return a + (b - a) * t; }
   function sm(x, a, b) { var t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function eio(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function bounce(t) { var n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; }
   function rng(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
@@ -19,8 +20,10 @@
     var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' });
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
     var isGL2 = renderer.capabilities.isWebGL2;
-    box.insertBefore(cv, MAP.svg.nextSibling);
-    var scene = new THREE.Scene(), FOV = 30, camera = new THREE.PerspectiveCamera(FOV, 1.25, .5, 300), W = 1, H = 1, DPR = 1, DPRMAX = 9, i, j;
+    box.insertBefore(cv, MAP.svg ? MAP.svg.nextSibling : box.firstChild);
+    /* cine mode (case studies): the camera comes down on one client, its pin drops, then MAP.onDone(x, y) is called */
+    var CINE = MAP.cine || null, FT = (location.search.match(/[?&]mapt=([\d.]+)/) || [])[1], cineDone = false;
+    var scene = new THREE.Scene(), FOV = 30, camera = new THREE.PerspectiveCamera(FOV, 1.25, 1.5, 300), W = 1, H = 1, DPR = 1, DPRMAX = 9, i, j;
     var SUN = 0xEE8A33;
     function C(h) { return new THREE.Color(h).convertSRGBToLinear(); }
     function wx(X) { return (X - 320) / 40; } function wz(Y) { return (Y - 256) / 40; }
@@ -46,8 +49,8 @@
         pos.push(pts[q][0] + nx * hw, y, pts[q][1] + nz * hw, pts[q][0] - nx * hw, y, pts[q][1] - nz * hw); nor.push(0, 1, 0, 0, 1, 0); }
       for (q = 0; q < pts.length - 1; q++) { var L = q * 2, R = L + 1; idx.push(L, L + 2, R, R, L + 2, R + 2); }
       var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g; }
-    var water = new THREE.MeshStandardMaterial({ color: C(0x103A42), roughness: .1, metalness: .75, envMapIntensity: 1.5, emissive: C(0x0F4650), emissiveIntensity: .5 });
-    RIV.forEach(function (r) { var m = new THREE.Mesh(ribbon(r, .7, .02), water); m.receiveShadow = true; scene.add(m); });
+    var water = new THREE.MeshStandardMaterial({ color: C(0x103A42), roughness: .1, metalness: .75, envMapIntensity: 1.5, emissive: C(0x0F4650), emissiveIntensity: .5, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 });
+    RIV.forEach(function (r) { var m = new THREE.Mesh(ribbon(r, .7, .05), water); m.receiveShadow = true; scene.add(m); });
     /* ground: dark glass, the street grid drawn in the shader */
     var TH = 9 * Math.PI / 180, CS = Math.cos(TH), SN = Math.sin(TH), CX = .9, CZ = .85;
     function toGrid(x, z) { return [CS * x + SN * z, -SN * x + CS * z]; } function toWorld(gx, gz) { return [CS * gx - SN * gz, SN * gx + CS * gz]; }
@@ -102,7 +105,7 @@
       var rb = new THREE.Mesh(ringG, ringBaseM); rb.rotation.x = -Math.PI / 2; rb.position.y = .03; p.g.add(rb);
       p.rm = new THREE.ShaderMaterial({ uniforms: { uFill: { value: 0 }, uGlow: { value: 0 } }, transparent: true, depthWrite: false, vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         fragmentShader: 'uniform float uFill; uniform float uGlow; varying vec2 vP; void main(){ float a = fract(.25 - atan(vP.y, vP.x) / 6.2832); if (a > uFill) discard; gl_FragColor = vec4(vec3(.855, .254, .033) * (2.6 + 3. * uGlow), 1.); }' });
-      var rf = new THREE.Mesh(ringG, p.rm); rf.rotation.x = -Math.PI / 2; rf.position.y = .035; p.g.add(rf); p.ring = [rb, rf]; p.t0 = .5 + k * .55; p.hover = 0; p.land = false; });
+      var rf = new THREE.Mesh(ringG, p.rm); rf.rotation.x = -Math.PI / 2; rf.position.y = .035; p.g.add(rf); p.ring = [rb, rf]; p.t0 = CINE ? (k === CINE.focus ? .8 : -9) : .5 + k * .55; p.hover = 0; p.land = false; });
 
     /* ---------- post: HDR → bloom → grade (same as the circle) ---------- */
     var HF = isGL2 || renderer.extensions.get('OES_texture_half_float') ? THREE.HalfFloatType : THREE.UnsignedByteType, rtOpt = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, type: HF };
@@ -128,37 +131,40 @@
     /* ---------- framing: every pin in view, whatever the list holds ---------- */
     var cxm = 0, czm = 0, span = 4; pins.forEach(function (p) { cxm += p.x / pins.length; czm += p.z / pins.length; }); pins.forEach(function (p) { span = Math.max(span, 2 * Math.hypot(p.x - cxm, p.z - czm)); });
     var TX = cxm * .7, TZ = czm * .7 - .2, dist0 = 11 + span * 1.55, mx = 0, my = 0, sxm = 0, sym = 0, scr = 0, V = new THREE.Vector3(), ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hov = -1, T0 = -1;
-    function place(t) {
-      var az = -.26 + sxm * .13 + .02 * Math.sin(t * .2), el = .6 - sym * .05 - .08 * scr, d = dist0 * (W / H < 1.15 ? 1.12 : 1) * (1 - .1 * scr);
-      camera.position.set(TX + d * Math.sin(az) * Math.cos(el), d * Math.sin(el), TZ + d * Math.cos(az) * Math.cos(el)); camera.lookAt(TX, .3, TZ);
-      key.position.set(TX - 9, 15, TZ + 8); key.target.position.set(TX, 0, TZ); fogNear(d); }
+    function place(t, tt) {
+      var az = -.26 + sxm * .13 + .02 * Math.sin(t * .2), el = .6 - sym * .05 - .08 * scr, d = dist0 * (W / H < 1.15 ? 1.12 : 1) * (1 - .1 * scr), tx = TX, ty = .3, tz = TZ;
+      if (CINE) { var f = pins[CINE.focus], K = eio(cl(tt / 1.35, 0, 1)), slow = 1 - .04 * sm(tt, 1.35, 3.2); az = lp(-.85, -.3, K) + .05 * sm(tt, 1.3, 3.2); el = lp(1.2, .56, K); d = lp(dist0 * 2.4, (W / H < 1 ? 17 : 12.5) * slow, K); tx = lp(TX, f.x + .3, K); ty = lp(.3, .9, K); tz = lp(TZ, f.z, K); }
+      camera.position.set(tx + d * Math.sin(az) * Math.cos(el), ty + d * Math.sin(el), tz + d * Math.cos(az) * Math.cos(el)); camera.lookAt(tx, ty, tz);
+      key.position.set(tx - 9, 15, tz + 8); key.target.position.set(tx, 0, tz); fogNear(Math.max(d, 9)); }
     function fogNear(d) { scene.fog.near = d + 1; scene.fog.far = d + 15; }
     function render(t, dt) {
-      if (T0 < 0) T0 = t; var tt = FREEZE ? 9 : t - T0, k;
-      sxm += (mx - sxm) * Math.min(1, dt * 3.5); sym += (my - sym) * Math.min(1, dt * 3.5); place(t);
+      if (T0 < 0) T0 = t; var tt = FREEZE ? (FT != null ? +FT : 9) : t - T0, k;
+      sxm += (mx - sxm) * Math.min(1, dt * 3.5); sym += (my - sym) * Math.min(1, dt * 3.5); place(t, tt);
       for (k = 0; k < pins.length; k++) { var p = pins[k], a = cl((tt - p.t0) / .85, 0, 1), on = a > 0, b = bounce(a), sq = Math.sin(Math.PI * cl((a - .36) / .12, 0, 1));
         p.hover += ((hov === k ? 1 : 0) - p.hover) * Math.min(1, dt * 10); p.beat = Math.max(0, p.beat - dt * 2.6);
+        if (CINE && k !== CINE.focus) on = false;
         p.g.visible = on; if (!on) { p.it.chip.classList.remove('show'); continue; }
         var s = PSC * (1 + .16 * p.hover + .09 * Math.sin(Math.PI * p.beat)); p.m.position.y = (1 - b) * 9 + .06 + .05 * Math.sin(t * 1.5 + k * 2) * (a >= 1 ? 1 : 0); p.m.scale.set(s * (1 + .12 * sq), s * (1 - .15 * sq), s); p.m.rotation.y = -.26 + .16 * Math.sin(t * .7 + k * 1.7) + sxm * .3;
         p.m.material.emissiveIntensity = .9 + .5 * p.hover + .9 * Math.sin(Math.PI * p.beat) + 1.2 * sq;
         var ra = cl((tt - p.t0 - .5) / .5, 0, 1), cyc = ((tt + k * 2.2) % 7) / 7; p.ring[0].visible = p.ring[1].visible = ra > 0; p.ring[0].scale.setScalar(ra); p.ring[1].scale.setScalar(ra); p.rm.uniforms.uFill.value = sm(cyc, .05, .6) * (1 - sm(cyc, .9, 1)); p.rm.uniforms.uGlow.value = p.hover * .6 + Math.sin(Math.PI * p.beat) * .8;
         /* the label follows its pin */
-        V.set(p.x + .55, 1.35, p.z).project(camera); var px = (V.x * .5 + .5) * W, py = (-V.y * .5 + .5) * H, chip = p.it.chip, cw = chip.offsetWidth, left = px + 30 + cw > W - 8;
-        chip.style.transform = 'translate3d(' + (left ? px - 64 - cw : px + 30).toFixed(1) + 'px,' + (py - chip.offsetHeight / 2).toFixed(1) + 'px,0)'; chip.classList.toggle('show', a > .6); chip.classList.toggle('on', hov === k); }
+        V.set(p.x + 1.3, 1.25, p.z).project(camera); var px = (V.x * .5 + .5) * W, py = (-V.y * .5 + .5) * H, chip = p.it.chip, cw = chip.offsetWidth, left = px + 16 + cw > W - 8; if (left) { V.set(p.x - .1, 1.25, p.z).project(camera); px = (V.x * .5 + .5) * W; }
+        chip.style.transform = 'translate3d(' + (left ? px - 16 - cw : px + 16).toFixed(1) + 'px,' + (py - chip.offsetHeight / 2).toFixed(1) + 'px,0)'; chip.classList.toggle('show', a > .6); chip.classList.toggle('on', hov === k); }
       if (!FREEZE) walk(tt, dt); ptM.uniforms.uT.value = t;
       renderer.setRenderTarget(rtS); renderer.render(scene, camera);
       mBright.uniforms.t.value = rtS.texture; pass(mBright, rtA); blur(rtA, rtB, rtA, 1); blur(rtA, rtB, rtC, 2.2); blur(rtC, rtD, rtE, 2.4);
       var mc = mComp.uniforms; mc.tS.value = rtS.texture; mc.tB1.value = rtA.texture; mc.tB2.value = rtC.texture; mc.tB3.value = rtE.texture; mc.uT.value = t; pass(mComp, null);
+      if (CINE && !cineDone && !FREEZE && tt >= CINE.dur) { cineDone = true; var fp = pins[CINE.focus]; V.set(fp.x + .55, 1.0, fp.z).project(camera); if (MAP.onDone) MAP.onDone((V.x * .5 + .5) * W, (-V.y * .5 + .5) * H); }
     }
     function fit() { W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; renderer.setPixelRatio(DPR = Math.min(window.devicePixelRatio || 1, 2, DPRMAX)); renderer.setSize(W, H, false);
       var pw = Math.round(W * DPR), ph = Math.round(H * DPR); rtS.setSize(pw, ph); rtA.setSize(pw >> 1, ph >> 1); rtB.setSize(pw >> 1, ph >> 1); rtC.setSize(pw >> 2, ph >> 2); rtD.setSize(pw >> 3, ph >> 3); rtE.setSize(pw >> 3, ph >> 3); mComp.uniforms.uRes.value.set(pw, ph);
       camera.aspect = W / H; camera.updateProjectionMatrix(); ptM.uniforms.uPx.value = ph / (2 * Math.tan(FOV / 2 * Math.PI / 180)); if (FREEZE) render(2, 0); }
     /* pointer: the camera leans, a pin under the pointer wakes up, a click opens the client's case */
-    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; mx = cl(e.clientX / window.innerWidth * 2 - 1, -1, 1); my = cl(e.clientY / window.innerHeight * 2 - 1, -1, 1);
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || CINE) return; mx = cl(e.clientX / window.innerWidth * 2 - 1, -1, 1); my = cl(e.clientY / window.innerHeight * 2 - 1, -1, 1);
       var r = box.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { hov = -1; box.style.cursor = ''; return; }
       ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)); ray.setFromCamera(ndc, camera); var hit = ray.intersectObjects(pins.map(function (p) { return p.m; })); hov = hit.length ? pins.map(function (p) { return p.m; }).indexOf(hit[0].object) : -1; box.style.cursor = hov >= 0 && pins[hov].it.c[FR ? 'urlFr' : 'url'] ? 'pointer' : ''; }, { passive: true });
-    box.addEventListener('click', function () { if (hov >= 0) { var u = pins[hov].it.c[FR ? 'urlFr' : 'url']; if (u) location.href = u; } });
-    window.addEventListener('scroll', function () { var r = box.getBoundingClientRect(); scr = cl(-r.top / Math.max(1, r.height) * .8 + .1, 0, 1); }, { passive: true });
+    box.addEventListener('click', function () { if (hov >= 0 && !CINE) { var u = pins[hov].it.c[FR ? 'urlFr' : 'url']; if (u) location.href = u; } });
+    window.addEventListener('scroll', function () { if (CINE) return; var r = box.getBoundingClientRect(); scr = cl(-r.top / Math.max(1, r.height) * .8 + .1, 0, 1); }, { passive: true });
     window.addEventListener('resize', fit);
     var raf = 0, last = 0, T = 0, vis = false, slow = 0, frames = 0;
     function tick(now) { raf = 0; if (!vis) return; var raw = (now - last) / 1000 || 0, dt = Math.min(.05, raw); last = now; T += dt;
@@ -167,7 +173,7 @@
     function wake() { if (!raf && vis && !FREEZE) { last = performance.now(); raf = requestAnimationFrame(tick); } }
     if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; wake(); }).observe(box); } else { vis = true; wake(); }
     fit(); if (FREEZE) render(2, 0);
-    return { fit: fit };
+    return { fit: fit, dispose: function () { vis = false; try { window.removeEventListener('resize', fit); renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch (e) {} } };
   }
   window.APMap3D = { create: create };
 })();

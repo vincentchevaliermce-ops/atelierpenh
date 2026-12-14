@@ -6,13 +6,14 @@ window.AP_CLIENTS = [
   { name: 'Han Mei Centre',   lat: 11.5850, lng: 104.9130, rating: 4.4, reviews: 38, url: '/case-study-han-mei', urlFr: '/etude-de-cas-han-mei' },
   { name: 'Moana Beauty Spa', lat: 11.5518, lng: 104.9292, rating: 4.9, reviews: 95, url: '/case-study-moana',   urlFr: '/etude-de-cas-moana' }
 ];
+/* where a client sits on the drawing (640 × 512): the rivers meet at (520, 215) = 11.5625 N, 104.9400 E; 1 km = 50 units */
+window.AP_XY = function (c) { return [520 + (c.lng - 104.94) * 107 * 50, 215 - (c.lat - 11.5625) * 110.6 * 50]; };
 (function () {
   'use strict';
   try {
     var box = document.querySelector('.hxm'), svg = box && box.querySelector('svg'), L = window.AP_CLIENTS; if (!svg || !L || !L.length) return;
     var NS = 'http://www.w3.org/2000/svg', FR = /^fr/i.test(document.documentElement.lang || ''), W = 640, H = 512;
-    /* the rivers meet at (520, 215) on the drawing = 11.5625 N, 104.9400 E; 1 km = 50 units */
-    function xy(c) { return [520 + (c.lng - 104.94) * 107 * 50, 215 - (c.lat - 11.5625) * 110.6 * 50]; }
+    var xy = window.AP_XY;
     [].slice.call(svg.querySelectorAll('#hxa,#hxb')).forEach(function (g) { g.remove(); });
     [].slice.call(box.querySelectorAll('.hxm-chip')).forEach(function (c) { c.remove(); });
     var items = [];
@@ -33,7 +34,7 @@ window.AP_CLIENTS = [
     function has3d() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
     function load(src, ok) { var s = document.createElement('script'); s.src = src; s.onload = ok; document.head.appendChild(s); }
     function boot() { if (busy) return; if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 400); return; } busy = 1;
-      var next = function () { load('/js/ap-map3d.js?v=1', function () { try { MAP.gl = window.APMap3D.create(MAP); box.classList.add('is-3d'); } catch (e) { box.classList.remove('is-3d'); var g = box.querySelector('.hxm-gl'); if (g) g.remove(); try { console.warn('map3d', e && e.message, e && e.stack); } catch (_) {} } }); };
+      var next = function () { load('/js/ap-map3d.js?v=2', function () { try { MAP.gl = window.APMap3D.create(MAP); box.classList.add('is-3d'); } catch (e) { box.classList.remove('is-3d'); var g = box.querySelector('.hxm-gl'); if (g) g.remove(); try { console.warn('map3d', e && e.message, e && e.stack); } catch (_) {} } }); };
       if (window.THREE) next(); else load('/js/three.min.js?v=1', next); }
     if (!/[?&]map2d/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 60); else addEventListener('load', function () { setTimeout(boot, 60); }); }
   } catch (e) {}

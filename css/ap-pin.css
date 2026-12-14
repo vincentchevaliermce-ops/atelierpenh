@@ -124,8 +124,13 @@ h2 em{color:inherit!important;opacity:.72}
 /* buttons that already start with their own icon keep it */
 #kWa.btn.solid::before{display:none}
 .uniq small{color:var(--muted,#56706A)}
-/* the ring turns to the right: the scene sits on the left, the words on the right, so the lit path stays in view */
-@media(min-width:901px){.cz.cz-3d .cz-st{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.cz.cz-3d .cz-wheel{order:-1}.cz.cz-3d .cz-st::after{inset:0 0 0 auto;width:40%;background:linear-gradient(270deg,#0B1A19 62%,rgba(11,26,25,0))}}
+/* the featured step sits in the middle of the screen; the words go under it */
+@media(min-width:901px){.cz.cz-3d .cz-st{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;text-align:center;gap:0;padding:0 24px}
+.cz.cz-3d .cz-wheel{order:-1;width:min(84vw,calc(100svh - var(--hh,72px) - 250px))}
+.cz.cz-3d .cz-cap{align-items:center;max-width:56ch;min-height:200px;margin-top:-6px;gap:10px}
+.cz.cz-3d .cz-t{font-size:clamp(30px,3.2vw,48px)}
+.cz.cz-3d .cz-cta{align-self:center}
+.cz.cz-3d .cz-st::after{inset:auto 0 0 0;width:auto;height:36%;background:linear-gradient(0deg,#0B1A19 56%,rgba(11,26,25,0))}}
 /* the clients' map in real-time 3D */
 .hxm-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s}
 .hxm.is-3d{background:#0A1B19}
@@ -159,3 +164,4 @@ header.top{view-transition-name:ap-head}
 /* hero: the words drift up and fade as the page leaves, the map stays a beat longer */
 .hx-t{transform:translate3d(0,calc(var(--hs,0)*-46px),0);opacity:calc(1 - var(--hs,0)*1.15)}
 @media(prefers-reduced-motion:reduce){.fwm.pin-w .ap-p{opacity:1}.fwm.pin-in .ap-p{animation:none}.tilt{transform:none!important}.hx-t{transform:none;opacity:1}}
+.js .cz.rv8,.cz.rv8{opacity:1!important;transform:none!important;transition:none!important}

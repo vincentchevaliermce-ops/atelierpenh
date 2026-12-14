@@ -280,12 +280,12 @@
       BU.uArc.value = arc * 1.004; BU.uGlow.value = g * .55 + land * 1.2 + flash * .6; BU.uTime.value = t; BU.uHead.value = Math.max(speed, sm(finK, .02, .2) * (1 - sm(finK, .3, .5))); BU.uLap.value = lapT >= 0 ? 1000 - lapT : -1;
       gridM.uniforms.uK.value = g;
       var hide = 1 - eio(cl(finK / .32, 0, 1)), sway = cl(om * .05, -.1, .1);
-      for (q = 0; q < N; q++) { var st = stations[q], rel = Math.abs(((st.a - ang) % TAU + TAU + Math.PI) % TAU - Math.PI), foc = sm(rel, .75, .05), lit = q === 0 ? 1 : sm(arc * TAU - st.a, -.5, .02);
-        var ps = PS * (.84 + .16 * foc) * hide; st.props.visible = ps > .004;
+      for (q = 0; q < N; q++) { var st = stations[q], rel = Math.abs(((st.a - ang) % TAU + TAU + Math.PI) % TAU - Math.PI), foc = sm(rel, .9, .04), lit = q === 0 ? 1 : sm(arc * TAU - st.a, -.5, .02);
+        var pop = q === si ? Math.sin(Math.PI * sm(st.u, 0, .2)) : 0, ps = PS * (.74 + .42 * foc * foc + .06 * pop) * hide; st.props.visible = ps > .004;
         if (st.props.visible) { st.props.scale.setScalar(ps); st.props.rotation.z = sway * (.4 + .6 * foc); st.upd(st.u, t + q * 1.7, st.pu); var L = .2 + .8 * lit, mm = st.mats, w, m0; for (w = 0; w < mm.length; w++) { m0 = mm[w]; m0.emissiveIntensity = (m0.userData.ei != null ? m0.userData.ei : m0.userData.ei0) * L * L; m0.envMapIntensity = m0.userData.env0 * (.3 + .7 * L); if (m0.userData.dyn) m0.color.multiplyScalar(L); else m0.color.copy(m0.userData.c0).multiplyScalar(L); } }
         st.num.visible = hide > .01; st.num.material.color.copy(nOff).lerp(nOn, lit); st.num.material.opacity = (.55 + .45 * lit) * hide; }
       /* camera: three-quarter view on the front station, a slow drift; crane back and level for the finale */
-      var az = lp(wide ? .3 : .12, 0, K) + .035 * Math.sin(t * .23) * (1 - K), el = lp(wide ? .4 : .46, 0, K) + .012 * Math.sin(t * .31) * (1 - K), push = 1 - .05 * stations[si].u * (1 - speed), dist = lp(dStep * push, dFinal, K), ty = lp(1.95, 0, K), tz = lp(RR, 0, K);
+      var az = lp(wide ? .07 : .06, 0, K) + .03 * Math.sin(t * .23) * (1 - K), el = lp(wide ? .43 : .46, 0, K) + .012 * Math.sin(t * .31) * (1 - K), push = 1 - .05 * stations[si].u * (1 - speed), dist = lp(dStep * push, dFinal, K), ty = lp(1.95, 0, K), tz = lp(RR, 0, K);
       camera.position.set(dist * Math.sin(az) * Math.cos(el), ty + dist * Math.sin(el), tz + dist * Math.cos(az) * Math.cos(el)); camera.lookAt(0, ty, tz);
       key.position.set(lp(7, 10, K), 14, lp(RR + 8, 30, K)); key.target.position.set(0, 0, lp(RR, 0, K)); key.intensity = lp(1.25, 1.0, K);
       pool.position.set(0, 3.2, RR + 2.6); pool.intensity = (1.0 + 1.0 * stations[si].u) * (1 - speed) * hide;
@@ -309,7 +309,7 @@
       rtS.setSize(pw, ph); rtA.setSize(hw, hh); rtB.setSize(hw, hh); rtC.setSize(qw, qh); rtD.setSize(ew, eh); rtE.setSize(ew, eh); mComp.uniforms.uRes.value.set(pw, ph);
       var S = wheel.offsetWidth || Math.min(W, H), cx = wheel.offsetLeft + S / 2, cy = wheel.offsetTop + wheel.offsetHeight / 2, k = 2 * Math.tan(FOV / 2 * Math.PI / 180);
       camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H);
-      dStep = H * (wide ? 8.4 : 7.4) / (S * k); dFinal = H * (2 * R2 + 3) / (S * .94 * k); camera.updateProjectionMatrix(); spM.uniforms.uPx.value = ph / k;
+      dStep = H * (wide ? 6.9 : 7.4) / (S * k); dFinal = H * (2 * R2 + 3) / (S * .94 * k); camera.updateProjectionMatrix(); spM.uniforms.uPx.value = ph / k;
       if (FREEZE) render(2, 0);
     }
     var raf = 0, last = 0, T = 0, vis = false, slow = 0, frames = 0, DPRMAX = 9;

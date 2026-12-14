@@ -101,7 +101,7 @@
       var h = a.getAttribute('href') || '', k = kind(h), id = a.id;
       if (id === 'kWa' || id === 'kTg' || id === 'kMail') {
         var f = document.getElementById('form');
-        send('brief', { k: id === 'kWa' ? 'wa' : id === 'kTg' ? 'tg' : 'mail', w: f ? where(f) : 'form', x: { f: filled(), pin: /\/lab$/.test(path) && /maps\.google\.com/.test(decodeURIComponent(h)) ? 1 : 0 } });
+        send('brief', { k: id === 'kWa' ? 'wa' : id === 'kTg' ? 'tg' : 'mail', w: f ? where(f) : 'form', x: { f: filled(), pin: (/\/lab$/.test(path) || !!document.querySelector('.pp-stage')) && /maps\.google\.com/.test(decodeURIComponent(h)) ? 1 : 0   /* the map is the home since 15 Dec 2026 */ } });
         touch(); return;
       }
       if (!k) return;

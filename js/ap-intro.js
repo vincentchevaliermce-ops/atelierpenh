@@ -247,43 +247,6 @@ var D={"W_text":442.5,"W_logo":449.52,"top":-72.2,"bot":6.0,"atelier":"M0.29 0 1
 
   var CONF_P = (function () { var r = rng(77), o = []; for (var i = 0; i < 34; i++) o.push({ a: -Math.PI * (.08 + r() * .84), v: 520 + r() * 760, s: 9 + r() * 12, rot: r() * 6.28, w: (r() - .5) * 14, c: r() < .5 ? C.cream : (r() < .5 ? C.ink : C.hot) }); return o; })();
 
-  var STC = null, STK = 0;
-  function apStampC(u) { if (!STC || STK !== u) { STC = apStamp(D, u, 'A'); STK = u; } return STC; }
-  function apStamp(D, U, variant) {
-  function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var one = variant === 'B', sw = (one ? 286 : 232) * U, sh = (one ? 104 : 132) * U, pad = 15 * U, m = 22 * U;
-  var cw = sw + pad * 2, ch = sh + pad * 2, c = document.createElement('canvas'); c.width = Math.ceil(cw + m * 2); c.height = Math.ceil(ch + m * 2);
-  var x = c.getContext('2d');
-  function rr(g, X, Y, W, H, R) { g.beginPath(); g.moveTo(X + R, Y); g.arcTo(X + W, Y, X + W, Y + H, R); g.arcTo(X + W, Y + H, X, Y + H, R); g.arcTo(X, Y + H, X, Y, R); g.arcTo(X, Y, X + W, Y, R); g.closePath(); }
-  // the paper label
-  x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16 * U; x.shadowOffsetY = 7 * U; x.fillStyle = '#F4EEE6'; rr(x, m, m, cw, ch, 15 * U); x.fill(); x.restore();
-  var pg = x.createLinearGradient(0, m, 0, m + ch); pg.addColorStop(0, 'rgba(255,255,255,.55)'); pg.addColorStop(.5, 'rgba(255,255,255,0)'); pg.addColorStop(1, 'rgba(120,96,70,.10)'); x.fillStyle = pg; rr(x, m, m, cw, ch, 15 * U); x.fill();
-  // the ink, on its own layer
-  var k = document.createElement('canvas'); k.width = c.width; k.height = c.height; var y = k.getContext('2d'), RED = '#D3261C';
-  y.translate(m + cw / 2, m + ch / 2); y.rotate(-.045);
-  y.strokeStyle = RED; y.fillStyle = RED; y.lineJoin = 'round';
-  y.lineWidth = 6.5 * U; rr(y, -sw / 2 + 3.25 * U, -sh / 2 + 3.25 * U, sw - 6.5 * U, sh - 6.5 * U, 12 * U); y.stroke();
-  y.lineWidth = 1.7 * U; rr(y, -sw / 2 + 12 * U, -sh / 2 + 12 * U, sw - 24 * U, sh - 24 * U, 6 * U); y.stroke();
-  function word(o, cx, by, s) { y.save(); y.translate(cx - o.w * s / 200, by); y.scale(s / 100, s / 100); y.fill(new Path2D(o.d)); y.restore(); return o.w * s / 100; }
-  function star(cx, cy, r) { y.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; y.lineTo(cx + q * Math.cos(a), cy + q * Math.sin(a)); } y.closePath(); y.fill(); }
-  if (one) {
-    var s = 46 * U, gap = 15 * U, w1 = D.st1.w * s / 100, w2 = D.st2.w * s / 100, tot = w1 + gap + w2, by = -4 * U;
-    word(D.st1, -tot / 2 + w1 / 2, by, s); word(D.st2, tot / 2 - w2 / 2, by, s);
-    var sy = 24 * U; for (var i = 0; i < 5; i++) star((i - 2) * 17 * U, sy, 6.4 * U);
-    y.lineWidth = 1.7 * U; y.beginPath(); y.moveTo(-tot / 2, sy); y.lineTo(-52 * U, sy); y.moveTo(52 * U, sy); y.lineTo(tot / 2, sy); y.stroke();
-  } else {
-    var s2 = 60 * U, wA = word(D.st1, 0, -9 * U, s2 * .78), wB = word(D.st2, 0, 42 * U, s2);
-    y.lineWidth = 2 * U; var ry = -9 * U - .66 * s2 * .78 / 2; y.beginPath(); y.moveTo(-wB / 2, ry); y.lineTo(-wA / 2 - 9 * U, ry); y.moveTo(wA / 2 + 9 * U, ry); y.lineTo(wB / 2, ry); y.stroke();
-  }
-  // uneven pressure: soft lighter patches, a worn corner, a few specks
-  y.setTransform(1, 0, 0, 1, 0, 0); y.globalCompositeOperation = 'destination-out'; var r = rng(31), i2;
-  for (i2 = 0; i2 < 9; i2++) { var bx = m + r() * cw, byy = m + r() * ch, br = (18 + r() * 34) * U, g = y.createRadialGradient(bx, byy, 0, bx, byy, br); g.addColorStop(0, 'rgba(0,0,0,' + (.10 + r() * .16) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = g; y.fillRect(bx - br, byy - br, br * 2, br * 2); }
-  y.fillStyle = '#000'; for (i2 = 0; i2 < 150; i2++) { var e = Math.pow(r(), 2.2), px = m + cw - e * cw * .55 + (r() - .5) * 10 * U, py = m + ch - Math.pow(r(), 1.6) * ch * .7; y.globalAlpha = .35 + r() * .55; y.beginPath(); y.arc(px, py, (.25 + r() * .75) * U, 0, 6.2832); y.fill(); }
-  for (i2 = 0; i2 < 60; i2++) { y.globalAlpha = .3 + r() * .5; y.beginPath(); y.arc(m + r() * cw, m + r() * ch, (.2 + r() * .6) * U, 0, 6.2832); y.fill(); }
-  x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = .94; x.drawImage(k, 0, 0); x.restore();
-  return c;
-}
-
   function card(t, ax, ay) { // ax, ay: top of the pin on screen
     var inn = sg(t, T.card, T.card + .42), out = sg(t, T.back - .05, T.back + .3); if (inn <= 0 || out >= 1) return;
     var KU = U; U = U * 1.24; var cw = 372 * U, ch = 168 * U, sc = back(inn) * (1 - ei(out)), ox, oy, px, py;
@@ -302,12 +265,7 @@ var D={"W_text":442.5,"W_logo":449.52,"top":-72.2,"bot":6.0,"atelier":"M0.29 0 1
       if (f > 0) { var g = back(f); ctx.fillStyle = C.sun; rr(x + 22 * U * (1 - g), y + 12 * U * (1 - g), 44 * U * g, 24 * U * g, 8 * U * g); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 3.2 * U; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (f > .5) { ctx.beginPath(); ctx.moveTo(x + 14 * U, y + 12.5 * U); ctx.lineTo(x + 20 * U, y + 17.5 * U); ctx.lineTo(x + 30.5 * U, y + 7 * U); ctx.stroke(); } } }
     // the stamp
     var st = sg(t, T.stamp, T.stamp + .2);
-    if (st > 0) { var stc = apStampC(U), lw = 262 * U, lh = 162 * U, gap = 16 * U, cx, cy, PAL = [C.cream, C.sun, C.hot];
-      if (ox + cw + gap + lw <= W - 14 * U) { cx = ox + cw + gap + lw / 2; cy = oy + ch / 2 + 4 * U; } else { cx = ox + cw / 2; cy = oy - gap - lh / 2; }
-      var ct = t - T.stamp - .1; if (ct > 0 && ct < 1.5) for (i = 0; i < CONF_P.length; i++) { var p = CONF_P[i], vx = Math.cos(p.a) * p.v * U, vy = Math.sin(p.a) * p.v * U, dx = vx * ct * Math.exp(-ct * .9), dy = vy * ct * Math.exp(-ct * .9) + 900 * U * ct * ct; ctx.save(); ctx.translate(cx + dx, cy + dy); ctx.rotate(p.rot + p.w * ct); ctx.globalAlpha = cl(1.5 - ct, 0, 1) * (1 - out); ctx.fillStyle = PAL[i % 3]; rr(-p.s * U / 2, -p.s * U * .3, p.s * U, p.s * U * .6, 2 * U); ctx.fill(); ctx.restore(); }
-      var ss = lp(2.4, 1, eo(st)) * (1 + .035 * Math.sin(sg(t, T.stamp + .2, T.stamp + .5) * Math.PI));
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-.10 + (1 - eo(st)) * -.3); ctx.scale(ss, ss); ctx.globalAlpha *= cl(st * 3, 0, 1); ctx.drawImage(stc, -stc.width / 2, -stc.height / 2); ctx.restore();
-    }
+    if (st > 0) { }
     ctx.restore(); U = KU;
   }
 

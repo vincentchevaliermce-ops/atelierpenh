@@ -4,7 +4,7 @@
    could not see says so. Without a Worker address the check is off; "?audit=demo" plays sample data, labelled as such. */
 (function () {
   'use strict';
-  var ENDPOINT = '';   /* the Worker's address once it is deployed, e.g. 'https://ap-audit.<account>.workers.dev/audit' */
+  var ENDPOINT = 'https://ap-audit.vincent-chevalier-mce.workers.dev/audit';   /* the Worker (ap-audit), deployed on 15 Dec 2026 */
   var FR = /^fr/i.test(document.documentElement.lang || ''), DEMO = /[?&]audit=demo/.test(location.search);
   var T = FR ? {
     looking: 'Je vérifie…', err: 'Vérification interrompue', src: 'source', demo: 'Données d’exemple',

@@ -79,7 +79,7 @@
     function load(src, ok) { var s = document.createElement('script'); s.src = src; s.onload = ok; document.head.appendChild(s); }
     function boot3d() {
       if (g3 || l3) return; if (document.documentElement.classList.contains('intro')) { setTimeout(boot3d, 500); return; } l3 = 1;
-      var next = function () { load('/js/ap-cycle3d.js?v=2', function () { try { g3 = window.APCycle3D.create(st, wheel, N); box.classList.add('cz-3d'); cur = -1; measure(); frame(); } catch (e) { g3 = null; box.classList.remove('cz-3d'); var gl0 = st.querySelector('.cz-gl'); if (gl0) gl0.remove(); try { console.warn('cycle3d', e && e.message, e && e.stack); } catch (_) {} } }); };
+      var next = function () { load('/js/ap-cycle3d.js?v=3', function () { try { g3 = window.APCycle3D.create(st, wheel, N); box.classList.add('cz-3d'); cur = -1; measure(); frame(); } catch (e) { g3 = null; box.classList.remove('cz-3d'); var gl0 = st.querySelector('.cz-gl'); if (gl0) gl0.remove(); try { console.warn('cycle3d', e && e.message, e && e.stack); } catch (_) {} } }); };
       if (window.THREE) next(); else load('/js/three.min.js?v=1', next);
     }
     if (!/[?&]cz2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot3d, 200); else addEventListener('load', function () { setTimeout(boot3d, 200); }); }

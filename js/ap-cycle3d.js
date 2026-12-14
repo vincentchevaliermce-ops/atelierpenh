@@ -77,10 +77,10 @@
     var tilt = new THREE.Group(), spin = new THREE.Group(); scene.add(tilt); tilt.add(spin);
     function bandGeo(segs) { var PF = [[R1, -.55], [R1, -.08], [R1 + .08, 0], [R2 - .08, 0], [R2, -.08], [R2, -.55]], pos = [], nor = [], ab = [], idx = [], e, q, a, v = 0;
       for (e = 0; e < 5; e++) { var p0 = PF[e], p1 = PF[e + 1], dr = p1[0] - p0[0], dy = p1[1] - p0[1], ln = Math.hypot(dr, dy), top = e === 2; dr /= ln; dy /= ln;
-        for (q = 0; q <= segs; q++) { a = q / segs * TAU; var rx = -Math.sin(a), rz = Math.cos(a), nx = -dy * rx, ny = dr, nz = -dy * rz, t = q / segs;
+        for (q = 0; q <= segs; q++) { a = q / segs * TAU; var rx = Math.sin(a), rz = Math.cos(a), nx = -dy * rx, ny = dr, nz = -dy * rz, t = q / segs;
           pos.push(p0[0] * rx, p0[1], p0[0] * rz, p1[0] * rx, p1[1], p1[0] * rz); nor.push(nx, ny, nz, nx, ny, nz);
           var fz = top ? 0 : (e === 1 || e === 3 ? 1 : 2); ab.push(t, (p0[0] - R1) / (R2 - R1), fz, t, (p1[0] - R1) / (R2 - R1), fz); }
-        for (q = 0; q < segs; q++) { var b = v + q * 2; idx.push(b, b + 2, b + 1, b + 2, b + 3, b + 1); } v += (segs + 1) * 2; }
+        for (q = 0; q < segs; q++) { var b = v + q * 2; idx.push(b, b + 1, b + 2, b + 2, b + 1, b + 3); } v += (segs + 1) * 2; }
       var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(ab, 3)); g.setIndex(idx); return g; }
     var BU = { uArc: { value: 0 }, uGlow: { value: 0 }, uTime: { value: 0 }, uHead: { value: 0 }, uLap: { value: -1 } };
     var bandM = new THREE.MeshStandardMaterial({ color: C(0x0C1E1C), roughness: .24, metalness: .6, envMapIntensity: 1.0 });
@@ -222,10 +222,10 @@
     /* ---------- stations ---------- */
     var builders = [s1, s2, s3, s4, s5, s6, s7], DUR = [2.5, 2.7, 2.5, 2.5, 2.4, 2.7, 2.6], stations = [], numG = new THREE.PlaneGeometry(.95, 1.3), nOff = C(0x4F6661), nOn = new THREE.Color(1.9, .58, .08);
     function mkFx(sg) { return function (x, y, z, n, spd, col, size, life, up) { V3.set(x * PS, y * PS, z * PS); sg.updateMatrixWorld(true); V3.applyMatrix4(sg.matrixWorld); emit(V3.x, V3.y, V3.z, n, spd, col, size, life, up); }; }
-    for (j = 0; j < N; j++) { var a = j * TAU / N, sg = new THREE.Group(); sg.position.set(-RR * Math.sin(a), 0, RR * Math.cos(a)); sg.rotation.y = -a; spin.add(sg);
+    for (j = 0; j < N; j++) { var a = j * TAU / N, sg = new THREE.Group(); sg.position.set(RR * Math.sin(a), 0, RR * Math.cos(a)); sg.rotation.y = a; spin.add(sg);
       var props = new THREE.Group(); sg.add(props); curMats = []; var upd = builders[j](props, mkFx(sg));
       props.traverse(function (o) { if (o.isMesh && !o.userData.ns && !o.material.transparent) o.castShadow = true; });
-      var num = new THREE.Mesh(numG, new THREE.MeshBasicMaterial({ map: txTex(String(j + 1), 108), transparent: true, depthWrite: false, color: nOff.clone() })); num.rotation.x = -Math.PI / 2; num.position.set(-1.85, .02, 1.62); sg.add(num);
+      var num = new THREE.Mesh(numG, new THREE.MeshBasicMaterial({ map: txTex(String(j + 1), 108), transparent: true, depthWrite: false, color: nOff.clone() })); num.rotation.x = -Math.PI / 2; num.position.set(1.85, .02, 1.62); sg.add(num);
       stations.push({ a: a, g: sg, props: props, upd: upd, mats: curMats, num: num, u: 0, pu: 0 }); }
     curMats = null;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { redraws.forEach(function (f) { f(); }); if (FREEZE) render(2, 0); });
@@ -275,19 +275,19 @@
     function render(t, dt) {
       var si = advance(dt), q;
       var K = eio(cl(finK / .5, 0, 1)), arc = lp(cl(ang / TAU, 0, 1), 1, sm(finK, .02, .3)), speed = Math.min(1, Math.abs(om) * 1.6);
-      spin.rotation.y = ang + TAU * 1.25 * eio(cl(finK / .56, 0, 1)); tilt.rotation.x = Math.PI / 2 * K;
+      spin.rotation.y = -(ang + TAU * 1.25 * eio(cl(finK / .56, 0, 1))); tilt.rotation.x = Math.PI / 2 * K;
       var g = sm(finK, .25, .6), land = Math.sin(Math.PI * cl((finK - LAND) / .2, 0, 1));
-      BU.uArc.value = arc * 1.004; BU.uGlow.value = g * .55 + land * 1.2 + flash * .6; BU.uTime.value = t; BU.uHead.value = Math.max(speed, sm(finK, .02, .2) * (1 - sm(finK, .3, .5))); BU.uLap.value = lapT;
+      BU.uArc.value = arc * 1.004; BU.uGlow.value = g * .55 + land * 1.2 + flash * .6; BU.uTime.value = t; BU.uHead.value = Math.max(speed, sm(finK, .02, .2) * (1 - sm(finK, .3, .5))); BU.uLap.value = lapT >= 0 ? 1000 - lapT : -1;
       gridM.uniforms.uK.value = g;
-      var hide = 1 - eio(cl(finK / .32, 0, 1)), sway = cl(-om * .05, -.1, .1);
+      var hide = 1 - eio(cl(finK / .32, 0, 1)), sway = cl(om * .05, -.1, .1);
       for (q = 0; q < N; q++) { var st = stations[q], rel = Math.abs(((st.a - ang) % TAU + TAU + Math.PI) % TAU - Math.PI), foc = sm(rel, .75, .05), lit = q === 0 ? 1 : sm(arc * TAU - st.a, -.5, .02);
         var ps = PS * (.84 + .16 * foc) * hide; st.props.visible = ps > .004;
         if (st.props.visible) { st.props.scale.setScalar(ps); st.props.rotation.z = sway * (.4 + .6 * foc); st.upd(st.u, t + q * 1.7, st.pu); var L = .2 + .8 * lit, mm = st.mats, w, m0; for (w = 0; w < mm.length; w++) { m0 = mm[w]; m0.emissiveIntensity = (m0.userData.ei != null ? m0.userData.ei : m0.userData.ei0) * L * L; m0.envMapIntensity = m0.userData.env0 * (.3 + .7 * L); if (m0.userData.dyn) m0.color.multiplyScalar(L); else m0.color.copy(m0.userData.c0).multiplyScalar(L); } }
         st.num.visible = hide > .01; st.num.material.color.copy(nOff).lerp(nOn, lit); st.num.material.opacity = (.55 + .45 * lit) * hide; }
       /* camera: three-quarter view on the front station, a slow drift; crane back and level for the finale */
       var az = lp(wide ? .3 : .12, 0, K) + .035 * Math.sin(t * .23) * (1 - K), el = lp(wide ? .4 : .46, 0, K) + .012 * Math.sin(t * .31) * (1 - K), push = 1 - .05 * stations[si].u * (1 - speed), dist = lp(dStep * push, dFinal, K), ty = lp(1.95, 0, K), tz = lp(RR, 0, K);
-      camera.position.set(-dist * Math.sin(az) * Math.cos(el), ty + dist * Math.sin(el), tz + dist * Math.cos(az) * Math.cos(el)); camera.lookAt(0, ty, tz);
-      key.position.set(lp(-7, -10, K), 14, lp(RR + 8, 30, K)); key.target.position.set(0, 0, lp(RR, 0, K)); key.intensity = lp(1.25, 1.0, K);
+      camera.position.set(dist * Math.sin(az) * Math.cos(el), ty + dist * Math.sin(el), tz + dist * Math.cos(az) * Math.cos(el)); camera.lookAt(0, ty, tz);
+      key.position.set(lp(7, 10, K), 14, lp(RR + 8, 30, K)); key.target.position.set(0, 0, lp(RR, 0, K)); key.intensity = lp(1.25, 1.0, K);
       pool.position.set(0, 3.2, RR + 2.6); pool.intensity = (1.0 + 1.0 * stations[si].u) * (1 - speed) * hide;
       scene.fog.near = lp(dist + 3, 400, K); scene.fog.far = lp(dist + 2 * RR + 22, 900, K);
       /* the P falls, lands, squashes, settles; then it breathes */

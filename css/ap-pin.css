@@ -124,3 +124,38 @@ h2 em{color:inherit!important;opacity:.72}
 /* buttons that already start with their own icon keep it */
 #kWa.btn.solid::before{display:none}
 .uniq small{color:var(--muted,#56706A)}
+/* the ring turns to the right: the scene sits on the left, the words on the right, so the lit path stays in view */
+@media(min-width:901px){.cz.cz-3d .cz-st{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.cz.cz-3d .cz-wheel{order:-1}.cz.cz-3d .cz-st::after{inset:0 0 0 auto;width:40%;background:linear-gradient(270deg,#0B1A19 62%,rgba(11,26,25,0))}}
+/* the clients' map in real-time 3D */
+.hxm-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s}
+.hxm.is-3d{background:#0A1B19}
+.hxm.is-3d .hxm-gl{opacity:1}
+.hxm.is-3d svg{visibility:hidden}
+.hxm.is-3d .hxm-chip{animation:none;left:0!important;top:0!important;opacity:0;transition:opacity .45s,border-color .25s,background .25s;will-change:transform}
+.hxm.is-3d .hxm-chip.show{opacity:1}
+.hxm.is-3d .hxm-chip.on{border-color:#EE8A33;background:rgba(11,26,25,.96)}
+/* ---------- level-up pass (14 Dec, evening) ---------- */
+/* pages open through a circle, like the intro opens through the pin; the header stays put */
+@view-transition{navigation:auto}
+header.top{view-transition-name:ap-head}
+@media(prefers-reduced-motion:no-preference){
+::view-transition-old(root){animation:apVtOut .26s ease both}
+::view-transition-new(root){animation:apVtIn .75s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes apVtOut{to{opacity:0;transform:scale(.985)}}
+@keyframes apVtIn{from{clip-path:circle(0% at 50% 44%)}to{clip-path:circle(140% at 50% 44%)}}
+/* home: each section slides over the one before, with a soft rounded top */
+:where(.show ~ section){background:var(--paper,#EDF0EB)}
+.show ~ section + section{position:relative;z-index:1;border-radius:clamp(26px,3.4vw,48px) clamp(26px,3.4vw,48px) 0 0;margin-top:calc(-1*clamp(26px,3.4vw,48px));padding-top:clamp(26px,3.4vw,48px);box-shadow:0 -24px 60px -40px rgba(0,0,0,.55)}
+/* footer: the P of the big wordmark drops into place, the last beat of the page */
+.fwm .ap-p{transform-box:fill-box;transform-origin:50% 100%}
+.fwm.pin-w .ap-p{opacity:0}
+.fwm.pin-in .ap-p{animation:apFoot 1.1s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes apFoot{0%{opacity:0;transform:translateY(-140%)}30%{opacity:1}70%{transform:translateY(3%) scaleY(.9)}100%{opacity:1;transform:none}}
+/* cards lean towards the pointer and catch a little light */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .5s cubic-bezier(.2,.7,.2,1);position:relative;will-change:transform}
+.tilt.tilting{transition:transform .08s linear}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--gl,0);transition:opacity .35s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,226,184,.16),transparent 60%)}
+/* hero: the words drift up and fade as the page leaves, the map stays a beat longer */
+.hx-t{transform:translate3d(0,calc(var(--hs,0)*-46px),0);opacity:calc(1 - var(--hs,0)*1.15)}
+@media(prefers-reduced-motion:reduce){.fwm.pin-w .ap-p{opacity:1}.fwm.pin-in .ap-p{animation:none}.tilt{transform:none!important}.hx-t{transform:none;opacity:1}}

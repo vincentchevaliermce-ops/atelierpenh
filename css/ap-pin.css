@@ -21,7 +21,7 @@
 @keyframes hxmIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 .hxm-pin{transform-box:fill-box;transform-origin:50% 100%;animation:hxmDrop .9s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes hxmDrop{0%{opacity:0;transform:translateY(-70px)}35%{opacity:1}75%{transform:translateY(3px) scaleY(.9)}100%{opacity:1;transform:none}}
-.hxm-wave{fill:none;stroke:#EE8A33;stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0;animation:hxmWave 3.6s ease-out infinite}
+.hxm-wave{display:none}
 @keyframes hxmWave{0%{opacity:.8;transform:scale(.2)}70%,100%{opacity:0;transform:scale(1)}}
 .hxm-ring{fill:none;stroke:#FFC64F;stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;stroke-dasharray:0 100;animation:hxmFill 6s ease-in-out infinite}
 @keyframes hxmFill{0%,22%{stroke-dasharray:0 100;opacity:1}55%,88%{stroke-dasharray:100 0;opacity:1}100%{stroke-dasharray:100 0;opacity:0}}
@@ -96,3 +96,31 @@
 .cz-cta{align-self:flex-start;margin-top:10px;white-space:nowrap;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease-out,ease-out),visibility 0s .5s}
 .cz-cap.fin .cz-cta{visibility:visible;opacity:1;transform:none;transition-delay:.35s,.35s,0s}
 @media(max-width:900px){.cz-cta{align-self:center}}
+/* key actions: the pin sits in the button; it drops on hover and a ring spreads */
+.btn.solid{position:relative}
+.btn.solid:not(.wa)::before{content:"";flex:none;width:.7em;height:1.02em;background:currentColor;-webkit-mask:url(/img/pin.svg) center/contain no-repeat;mask:url(/img/pin.svg) center/contain no-repeat;transform-origin:50% 100%}
+.btn.solid:not(.wa)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid #EE8A33;opacity:0;pointer-events:none}
+.btn.solid:not(.wa):hover::before,.btn.solid:not(.wa):focus-visible::before{animation:apBtnDrop .7s cubic-bezier(.3,1.4,.5,1)}
+.btn.solid:not(.wa):hover::after,.btn.solid:not(.wa):focus-visible::after{animation:apBtnRing .9s .25s ease-out}
+.btn.solid:not(.wa):active{transform:translateY(1px) scale(.985)}
+@keyframes apBtnDrop{0%{transform:translateY(-1.3em);opacity:0}40%{opacity:1}72%{transform:translateY(.06em) scaleY(.86)}100%{transform:none}}
+@keyframes apBtnRing{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.14,1.55)}}
+@media(prefers-reduced-motion:reduce){.btn.solid::before,.btn.solid::after{animation:none!important}}
+/* RULE 1 · orange belongs to the pin, the key action and the results. One orange phrase per page: the headline. */
+h2 em{color:inherit!important;opacity:.72}
+.ticker span:nth-child(4n+1){color:#F4EEE6}
+.roi{background:var(--paper,#EDF0EB);color:var(--ink,#132A28)}
+.roi .label{color:var(--muted,#56706A);opacity:1}
+.roi-g div{border:1px solid rgba(233,239,234,.1)}
+.roi .btn.solid{background:var(--sun,#EE8A33);border-color:var(--sun,#EE8A33);color:#1A0E04}
+.bigstats{background:#0B1A19;color:#E8EFEC}
+.bigstats b{color:#EE8A33}
+.svl small,.svc small{color:var(--muted,#56706A)}
+.roi-g small,.chain li small,.ofr-n{color:var(--on-night-mute,#9DB4AE)}
+.hx-glow,.show::after{display:none}
+.scrollbar{background:#F4EEE6}
+.cs-stats div{border-top-color:var(--line,#D3DCD7)}
+.honest{border-left-color:var(--line,#D3DCD7)}
+/* buttons that already start with their own icon keep it */
+#kWa.btn.solid::before{display:none}
+.uniq small{color:var(--muted,#56706A)}

@@ -24,7 +24,7 @@
       '<div class="cz-core"></div><svg class="cz-pin" viewBox="0 0 520 520" aria-hidden="true"><circle class="cz-r1" cx="260" cy="300" r="90"/><circle class="cz-r2" cx="260" cy="300" r="90"/><use class="cz-p" href="#czp" x="205" y="195" width="110" height="172"/></svg></div></div>';
     lede.parentNode.insertBefore(box, ol); ol.classList.add('cz-ol'); sec.classList.add('cz-on');
     var core = box.querySelector('.cz-core'), arc = box.querySelector('.cz-arc'), spark = box.querySelector('.cz-spark'), wheel = box.querySelector('.cz-wheel'), st = box.querySelector('.cz-st');
-    var FR = /^fr/i.test(document.documentElement.lang || ''), cta = box.querySelector('.cz-cta'), heroBtn = document.querySelector('.hx .cta .btn.solid'); cta.href = heroBtn ? heroBtn.getAttribute('href') : (FR ? '/demarrer-un-projet' : '/start-a-project'); cta.textContent = FR ? 'Mettez votre commerce sur la carte' : 'Pin your business on the map';
+    var FR = /^fr/i.test(document.documentElement.lang || ''), cta = box.querySelector('.cz-cta'), heroBtn = document.querySelector('.hx .cta .btn.solid'); cta.href = heroBtn ? heroBtn.getAttribute('href') : (FR ? '/demarrer-un-projet' : '/start-a-project'); cta.textContent = FR ? 'Votre commerce sur la carte' : 'Pin your business on the map';
     var capK = box.querySelector('.cz-k'), capT = box.querySelector('.cz-t'), capD = box.querySelector('.cz-d'), cap = box.querySelector('.cz-cap'), pinS = box.querySelector('.cz-pin'), nodes = [].slice.call(box.querySelectorAll('.cz-n'));
 
     /* ---------- the seven little scenes (language free) ---------- */

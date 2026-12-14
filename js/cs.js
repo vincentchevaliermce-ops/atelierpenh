@@ -18,6 +18,24 @@
   }
 })();
 
+/* Accueil : le film Fully Booked dans l'en-tête. Il tourne sans le son tant qu'il est à l'écran (bloc ci-dessus) ;
+   ce bouton le relance depuis le début avec le son, et le lecteur reçoit ses commandes. À la fin, il reprend en boucle sans le son. */
+(function () {
+  var boxes = document.querySelectorAll('.hxf'); if (!boxes.length) return;
+  for (var i = 0; i < boxes.length; i++) (function (box) {
+    var b = box.querySelector('.fsnd'); if (!b) return;
+    function shown() { var vs = box.querySelectorAll('video'); for (var k = 0; k < vs.length; k++) if (vs[k].offsetParent !== null) return vs[k]; return vs[0]; }
+    function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () { }); }
+    b.addEventListener('click', function () {
+      var v = shown(); if (!v) return;
+      v.muted = false; v.loop = false; v.controls = true; v.dataset.user = '';
+      try { v.currentTime = 0; } catch (e) { }
+      box.classList.add('snd'); go(v);
+      v.addEventListener('ended', function back() { v.removeEventListener('ended', back); v.controls = false; v.muted = true; v.loop = true; box.classList.remove('snd'); go(v); });
+    });
+  })(boxes[i]);
+})();
+
 /* vignettes des vidéos chargées seulement à l'approche de l'écran */
 (function () {
   var vs = document.querySelectorAll('video[data-poster]'); if (!vs.length) return;

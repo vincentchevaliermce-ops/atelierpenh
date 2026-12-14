@@ -595,6 +595,19 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,inp
 .ofv-t p{max-width:46ch}
 .ofv-t .btn{margin-top:10px}
 @media(max-width:760px){.ofv{grid-template-columns:1fr}.ofv-f{width:min(78vw,330px);margin:0 auto}}
+/* the film, wide: 16:9 on a wide screen, the 9:16 cut on a phone */
+#film{scroll-margin-top:96px}
+.ofw-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(20px,3vw,34px)}
+.ofw-h h2{margin:0}
+.ofw-h p{margin:0;max-width:48ch}
+.ofw-f{margin:0;border-radius:22px;overflow:hidden;background:#0B1A19;box-shadow:0 40px 90px -40px rgba(11,26,25,.6)}
+.ofw-f video{display:block;width:100%;height:auto}
+.ofw-w{aspect-ratio:16/9}
+.ofw-t{display:none;aspect-ratio:9/16}
+.ofw>.btn{margin-top:clamp(18px,2.4vw,28px)}
+.ofw.hf{margin:clamp(22px,3vw,34px) 0 clamp(26px,3.4vw,40px)}
+.ofw.hf .ofv-l{margin-bottom:14px}
+@media(max-width:760px){.ofw-h{grid-template-columns:1fr;align-items:start}.ofw-f{width:min(82vw,340px);margin:0 auto;border-radius:28px}.ofw-w{display:none}.ofw-t{display:block}}
 
 .ab-hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
 .ab-ph{margin:0;position:relative}
@@ -1013,6 +1026,19 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,select:focus-visible,inp
 .ofv-t p{max-width:46ch}
 .ofv-t .btn{margin-top:10px}
 @media(max-width:760px){.ofv{grid-template-columns:1fr}.ofv-f{width:min(78vw,330px);margin:0 auto}}
+/* the film, wide: 16:9 on a wide screen, the 9:16 cut on a phone */
+#film{scroll-margin-top:96px}
+.ofw-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(20px,3vw,34px)}
+.ofw-h h2{margin:0}
+.ofw-h p{margin:0;max-width:48ch}
+.ofw-f{margin:0;border-radius:22px;overflow:hidden;background:#0B1A19;box-shadow:0 40px 90px -40px rgba(11,26,25,.6)}
+.ofw-f video{display:block;width:100%;height:auto}
+.ofw-f .ofw-w{aspect-ratio:16/9}
+.ofw-f .ofw-t{display:none;aspect-ratio:9/16}
+.ofw>.btn{margin-top:clamp(18px,2.4vw,28px)}
+.ofw.hf{margin:clamp(22px,3vw,34px) 0 clamp(26px,3.4vw,40px)}
+.ofw.hf .ofv-l{margin-bottom:14px}
+@media(max-width:760px){.ofw-h{grid-template-columns:1fr;align-items:start}.ofw-f{width:min(82vw,340px);margin:0 auto;border-radius:28px}.ofw-f .ofw-w{display:none}.ofw-f .ofw-t{display:block}}
 </style>
 
 </head>

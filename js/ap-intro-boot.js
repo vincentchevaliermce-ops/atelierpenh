@@ -3,6 +3,6 @@ var c=document.createElement('canvas'),gl=null;try{gl=c.getContext('webgl2')||c.
 if(!gl)return;
 function off(){h.classList.remove('intro','intro-out');var o=document.getElementById('apIntro'),g=document.getElementById('apIntroRing');if(o)o.remove();if(g)g.remove()}
 h.classList.add('intro');
-var L=['/js/three.min.js?v=1','/js/ap-intro-data.js?v=5','/js/ap-intro3d.js?v=7','/js/ap-intro-run.js?v=5'],i=0;if(window.THREE)i=1;
+var L=['/js/three.min.js?v=1','/js/ap-intro-data.js?v=5','/js/ap-intro3d.js?v=8','/js/ap-intro-run.js?v=5'],i=0;if(window.THREE)i=1;
 (function n(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i++];s.onload=n;s.onerror=off;document.head.appendChild(s)})();
 setTimeout(function(){if(h.classList.contains('intro')&&!h.classList.contains('intro-out'))off()},20000);}catch(e){}})();

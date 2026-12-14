@@ -57,8 +57,8 @@
   function inRiver(x, z, m) { for (var r = 0; r < RIV.length; r++) { var p = RIV[r].p, h = RIV[r].w / 2 + m; for (var i = 0; i < p.length - 1; i++) if (dseg(x, z, p[i], p[i + 1]) < h) return true; } return Math.hypot(x - CONF[0], z - CONF[1]) < 72 + m; }
 
   /* lights: the moon (shadows), the sky, and the pin's own warm light */
-  var hemi = new THREE.HemisphereLight(lin('#3f7a86'), lin('#03090a'), .75); scene.add(hemi);
-  var moon = new THREE.DirectionalLight(lin('#9fd0e6'), .8); moon.position.set(-260, 420, 180); moon.castShadow = true;
+  var hemi = new THREE.HemisphereLight(lin('#3f7a86'), lin('#03090a'), .42); scene.add(hemi);
+  var moon = new THREE.DirectionalLight(lin('#9fd0e6'), .55); moon.position.set(-260, 420, 180); moon.castShadow = true;
   var SM = mobile ? 1024 : 2048; moon.shadow.mapSize.set(SM, SM); var sc0 = moon.shadow.camera; sc0.left = -420; sc0.right = 420; sc0.top = 420; sc0.bottom = -420; sc0.near = 10; sc0.far = 1400; moon.shadow.bias = -.0006; moon.shadow.normalBias = .6;
   scene.add(moon); scene.add(moon.target);
   var pinLight = new THREE.PointLight(lin('#ff9a48'), 0, 520, 2); pinLight.position.set(0, 40, 0); scene.add(pinLight);
@@ -84,11 +84,11 @@
       '  vec3 warm=mix(vec3(1.0,0.45,0.14),vec3(1.0,0.72,0.4),apH(cell+7.1));',
       '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.015,0.04,0.05),win*0.9*near);',
       '  vec3 wl=mix(vec3(1.0,0.55,0.22)*0.04, warm*win*on, near);',
-      '  totalEmissiveRadiance+=wl*(0.12+lit*0.88*foc)*uLit;',
+      '  totalEmissiveRadiance+=wl*(0.07+lit*0.5*foc)*uLit;',
       '  float gb=exp(-clamp(v,0.0,400.0)/11.0);',
-      '  totalEmissiveRadiance+=vec3(1.0,0.36,0.08)*gb*(0.008+lit*0.09*foc)*uLit;',
+      '  totalEmissiveRadiance+=vec3(1.0,0.36,0.08)*gb*(0.005+lit*0.055*foc)*uLit;',
       '  float shop=(1.0-smoothstep(4.2,4.8,v))*step(0.9,v)*smoothstep(0.12,0.2,fract(u/8.0))*near;',
-      '  totalEmissiveRadiance+=vec3(1.0,0.58,0.24)*shop*(0.02+lit*1.1*foc)*uLit*(0.5+0.5*apH(floor(vec2(u/8.0,vSeed*13.0))));',
+      '  totalEmissiveRadiance+=vec3(1.0,0.58,0.24)*shop*(0.015+lit*0.7*foc)*uLit*(0.5+0.5*apH(floor(vec2(u/8.0,vSeed*13.0))));',
       '} else if(vWN.y>0.5){ totalEmissiveRadiance+=vec3(1.0,0.5,0.18)*front*0.3*uLit; }',
       'totalEmissiveRadiance+=vec3(1.0,0.6,0.25)*front*0.8*uLit*step(abs(vWN.y),0.5);'
     ].join('\n'));
@@ -148,7 +148,7 @@
       'vec3 orange=vec3(1.0,0.36,0.07);',
       'totalEmissiveRadiance+=vec3(0.12,0.42,0.42)*line*0.45*(1.0-lit)*uLit;',
       'float gf=mix(0.16,1.0,smoothstep(820.0,120.0,dP));',
-      'totalEmissiveRadiance+=orange*line*lit*gf*(0.8+0.2*sin(dP*0.05-uTime*3.0))*uLit; totalEmissiveRadiance+=orange*street*lit*0.03*gf*uLit;',
+      'totalEmissiveRadiance+=orange*line*lit*gf*(0.5+0.14*sin(dP*0.05-uTime*3.0))*uLit; totalEmissiveRadiance+=orange*street*lit*0.018*gf*uLit;',
       'totalEmissiveRadiance+=vec3(1.0,0.85,0.6)*(trafX+trafZ)*lit*0.8*gf*uLit;',
       'totalEmissiveRadiance+=vec3(1.0,0.7,0.4)*front*street*2.2*uLit;',
       'float pz=smoothstep(66.0,60.0,dP); float rb=(dP-62.0)/1.8; float band=exp(-rb*rb); float ang=atan(vW.z,vW.x)/6.2831853+0.5; float sgi=floor(ang*8.0); float sgf=fract(ang*8.0);',

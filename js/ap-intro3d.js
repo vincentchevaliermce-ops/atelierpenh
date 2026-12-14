@@ -86,7 +86,7 @@
       'totalEmissiveRadiance+=vec3(1.0,0.6,0.25)*front*0.8*uLit*step(abs(vWN.y),0.5);'
     ].join('\n'));
   };
-  var PLAZA = 64, SHOPX = 72, SHOPZ = 50, SHOPR = .524, R = rng(20261214), blocks = [];
+  var PLAZA = 64, SHOPX = 38, SHOPZ = 22, SHOPR = .5, R = rng(20261214), blocks = [];
   var NG = Math.ceil(RAD / S);
   for (var gi = -NG; gi <= NG; gi++) for (var gj = -NG; gj <= NG; gj++) {
     var gx = (gi + .5) * S, gz = (gj + .5) * S, w = toW(gx, gz), d = Math.hypot(w[0], w[1]);

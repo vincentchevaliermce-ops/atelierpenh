@@ -32,6 +32,13 @@
   var camera = new THREE.PerspectiveCamera(40, 16 / 9, 2, 6000);
 
   function lin(hex) { return new THREE.Color(hex).convertSRGBToLinear(); }
+  /* image-based light: a small studio rendered once, so the pin, the coins, the stars and the water catch reflections (same as the circle) */
+  (function () { var es = new THREE.Scene(), sgE = new THREE.SphereGeometry(60, 32, 16), col = [], p = sgE.attributes.position, q, y, k;
+    for (q = 0; q < p.count; q++) { y = p.getY(q) / 60; k = cl((y + .3) / 1.2, 0, 1); k = k * k * (3 - 2 * k); col.push(lp(.003, .016, k), lp(.007, .038, k), lp(.0065, .035, k)); }
+    sgE.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); es.add(new THREE.Mesh(sgE, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+    function panel(w, h, x, y2, z, r, g, b) { var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), side: THREE.DoubleSide })); m.position.set(x, y2, z); m.lookAt(0, 0, 0); es.add(m); }
+    panel(30, 18, -22, 34, 26, 4.2, 3.1, 2.0); panel(20, 30, 40, 12, -22, 1.2, 2.6, 2.8); panel(60, 4, 0, 5, 50, 1.6, .85, .35); panel(26, 12, -40, 4, -18, .5, 1.0, 1.0);
+    var pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, .035).texture; pm.dispose(); })();
 
   /* ---------- the city: a rotated grid of blocks, three rivers, the pin at the origin ---------- */
   var S = 46, STW = 9, ROT = -.085, CR = Math.cos(ROT), SR = Math.sin(ROT), RAD = mobile ? 1050 : 1350;
@@ -61,7 +68,7 @@
 
   /* buildings: one instanced box, windows drawn in the shader, lit by the wave */
   var bGeo = new THREE.BoxGeometry(1, 1, 1); bGeo.translate(0, .5, 0);
-  var bMat = new THREE.MeshStandardMaterial({ color: lin('#223b3b'), roughness: .78, metalness: .08 });
+  var bMat = new THREE.MeshStandardMaterial({ color: lin('#223b3b'), roughness: .66, metalness: .1, envMapIntensity: .14 });
   bMat.onBeforeCompile = function (sh) {
     sh.uniforms.uWave = U.uWave; sh.uniforms.uTime = U.uTime; sh.uniforms.uLit = U.uLit;
     sh.vertexShader = 'varying vec3 vW; varying vec3 vWN; varying float vSeed;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 apW=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\n apW=instanceMatrix*apW;\n#endif\n apW=modelMatrix*apW; vW=apW.xyz; vec3 apN=objectNormal;\n#ifdef USE_INSTANCING\n apN=mat3(instanceMatrix)*apN; vSeed=fract(instanceMatrix[3].x*0.0137+instanceMatrix[3].z*0.0291);\n#else\n vSeed=0.0;\n#endif\n vWN=normalize(mat3(modelMatrix)*apN);');
@@ -112,19 +119,19 @@
   // roof details (tanks, AC units)
   var rGeo = new THREE.BoxGeometry(1, 1, 1); rGeo.translate(0, .5, 0); var rl = [];
   bl.forEach(function (b) { if (R() < .45) rl.push({ b: b, ox: (R() - .5) * b.w * .5, oz: (R() - .5) * b.d * .5, s: 2 + R() * 3.5, h: 1.5 + R() * 3 }); });
-  var rMesh = new THREE.InstancedMesh(rGeo, new THREE.MeshStandardMaterial({ color: lin('#243836'), roughness: .9 }), rl.length); rMesh.castShadow = true;
+  var rMesh = new THREE.InstancedMesh(rGeo, new THREE.MeshStandardMaterial({ color: lin('#243836'), roughness: .85, envMapIntensity: .08 }), rl.length); rMesh.castShadow = true;
   function setR(i, r, k) { var p = [r.b.x + r.ox * CR - r.oz * SR, r.b.z + r.ox * SR + r.oz * CR]; V3.set(p[0], r.b.h * k, p[1]); SC.set(r.s, r.h * k + .01, r.s); M4.compose(V3, Q, SC); rMesh.setMatrixAt(i, M4); }
   rl.forEach(function (r, i) { setR(i, r, 1); }); scene.add(rMesh);
 
   var shop = new THREE.Group(); shop.position.set(SHOPX, 0, SHOPZ); shop.rotation.y = SHOPR; scene.add(shop);
-  var shopBody = new THREE.Mesh(new THREE.BoxGeometry(30, 20, 46), new THREE.MeshStandardMaterial({ color: lin('#27403f'), roughness: .8 })); shopBody.position.y = 10; shopBody.castShadow = true; shopBody.receiveShadow = true; shop.add(shopBody);
+  var shopBody = new THREE.Mesh(new THREE.BoxGeometry(30, 20, 46), new THREE.MeshStandardMaterial({ color: lin('#27403f'), roughness: .6, metalness: .1, envMapIntensity: .3 })); shopBody.position.y = 10; shopBody.castShadow = true; shopBody.receiveShadow = true; shop.add(shopBody);
   var frontMat = new THREE.MeshBasicMaterial({ color: 0x000000 }), signMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
   [-13, 0, 13].forEach(function (z) { var f = new THREE.Mesh(new THREE.PlaneGeometry(11, 9), frontMat); f.rotation.y = -Math.PI / 2; f.position.set(-15.15, 6, z); shop.add(f); });
-  var awnMat = new THREE.MeshStandardMaterial({ color: lin('#7a3f12'), emissive: lin('#EE8A33'), emissiveIntensity: 0, roughness: .6 }), awn = new THREE.Mesh(new THREE.BoxGeometry(7, 1.4, 42), awnMat); awn.position.set(-17.6, 12.4, 0); awn.rotation.z = -.12; awn.castShadow = true; shop.add(awn);
+  var awnMat = new THREE.MeshStandardMaterial({ color: lin('#7a3f12'), emissive: lin('#EE8A33'), emissiveIntensity: 0, roughness: .5, envMapIntensity: .5 }), awn = new THREE.Mesh(new THREE.BoxGeometry(7, 1.4, 42), awnMat); awn.position.set(-17.6, 12.4, 0); awn.rotation.z = -.12; awn.castShadow = true; shop.add(awn);
   var sign = new THREE.Mesh(new THREE.BoxGeometry(1, 3.6, 20), signMat); sign.position.set(-15.4, 16.6, 0); shop.add(sign);
 
   /* ground with streets: lit lines and moving traffic, drawn in the shader */
-  var gMat = new THREE.MeshStandardMaterial({ color: lin('#12262a'), roughness: .95 });
+  var gMat = new THREE.MeshStandardMaterial({ color: lin('#12262a'), roughness: .9, envMapIntensity: .04 });
   gMat.onBeforeCompile = function (sh) {
     sh.uniforms.uWave = U.uWave; sh.uniforms.uTime = U.uTime; sh.uniforms.uLit = U.uLit; sh.uniforms.uBook = U.uBook; sh.uniforms.uFull = U.uFull;
     sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vW=(modelMatrix*vec4(transformed,1.0)).xyz;');
@@ -154,7 +161,7 @@
   var ground = new THREE.Mesh(new THREE.PlaneGeometry(RAD * 3, RAD * 3), gMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   /* water: ribbons along the rivers, ripples and reflected city light */
-  var wMat = new THREE.MeshStandardMaterial({ color: lin('#0a2c36'), roughness: .25, metalness: .3, side: THREE.DoubleSide });
+  var wMat = new THREE.MeshStandardMaterial({ color: lin('#0a2c36'), roughness: .22, metalness: .35, envMapIntensity: .16, side: THREE.DoubleSide });
   wMat.onBeforeCompile = function (sh) {
     sh.uniforms.uTime = U.uTime; sh.uniforms.uWave = U.uWave; sh.uniforms.uLit = U.uLit;
     sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vW=(modelMatrix*vec4(transformed,1.0)).xyz;');
@@ -196,12 +203,12 @@
   var pinShape = new THREE.Shape(), TIPX = D.pin.tip[0], TIPY = D.pin.tip[1];
   D.PIN.forEach(function (q, i) { var x = (q[0] - TIPX), y = -(q[1] - TIPY); if (i) pinShape.lineTo(x, y); else pinShape.moveTo(x, y); });
   var hole = new THREE.Path(); D.PINh.forEach(function (q, i) { var x = (q[0] - TIPX), y = -(q[1] - TIPY); if (i) hole.lineTo(x, y); else hole.moveTo(x, y); }); pinShape.holes.push(hole);
-  var pinGeo = new THREE.ExtrudeGeometry(pinShape, { depth: 9, bevelEnabled: true, bevelThickness: 2.2, bevelSize: 1.6, bevelSegments: 4, curveSegments: 6 });
+  var pinGeo = new THREE.ExtrudeGeometry(pinShape, { depth: 8, bevelEnabled: true, bevelThickness: 2.6, bevelSize: 1.9, bevelSegments: 6, curveSegments: 8 });
   pinGeo.computeBoundingBox(); var bb = pinGeo.boundingBox; pinGeo.translate(-(bb.max.x + bb.min.x) / 2 + 0, 0, -(bb.max.z + bb.min.z) / 2);
   var PIN_CX = (TIPX - TIPX); // tip x at 0 after centring? keep tip: undo x centring
   pinGeo.translate((bb.max.x + bb.min.x) / 2, 0, 0); // tip stays at x=0
   var PIN_MIDX = (bb.max.x + bb.min.x) / 2, PIN_H = bb.max.y;
-  var pinMat = new THREE.MeshStandardMaterial({ color: lin('#B8500F'), emissive: lin('#F2701A'), emissiveIntensity: .78, roughness: .4, metalness: 0 });
+  var pinMat = new THREE.MeshStandardMaterial({ color: lin('#EE8A33'), emissive: lin('#EE8A33'), emissiveIntensity: .55, roughness: .28, metalness: .1, envMapIntensity: 1.15 });
   var pinMesh = new THREE.Mesh(pinGeo, pinMat); pinMesh.castShadow = true;
   var pinPivot = new THREE.Group(); pinPivot.add(pinMesh); pinMesh.position.x = -PIN_MIDX; // spin around the pin's own axis
   var pinG = new THREE.Group(); pinG.add(pinPivot); scene.add(pinG);
@@ -230,6 +237,19 @@
 
   (function () { var a = FLOW.g.attributes.aS.array; for (var i = 0; i < a.length; i++) a[i] = [1, .8, .62, .46, .32][i % TRF]; FLOW.g.attributes.aS.needsUpdate = true; })();
 
+  /* ---------- the rating in real 3D: five stars in a row above the pin, three lit, then four, then five ---------- */
+  function starShp(R0, k) { var s = new THREE.Shape(); for (var i = 0; i < 10; i++) { var a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? R0 * k : R0, x = q * Math.cos(a), y = q * Math.sin(a); if (i) s.lineTo(x, y); else s.moveTo(x, y); } s.closePath(); return s; }
+  var SGAP = 18.6, starGeo = new THREE.ExtrudeGeometry(starShp(6.4, .5), { depth: 1.4, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 1.4, bevelSegments: 5 }); starGeo.translate(0, 0, -.7);
+  var starsG = new THREE.Group(), stars3 = [], stOff = lin('#4d615c'), stOn = lin('#EE8A33'), seOff = new THREE.Color(.05, .075, .07), seOn = lin('#EE8A33'); scene.add(starsG);
+  for (var s3 = 0; s3 < 5; s3++) { var sm3 = new THREE.Mesh(starGeo, new THREE.MeshStandardMaterial({ color: stOff.clone(), emissive: seOff.clone(), emissiveIntensity: 1, roughness: .28, metalness: .2, envMapIntensity: 1.15 })); starsG.add(sm3); stars3.push(sm3); }
+  var SPK = dyn(56, '#ffd2a0', mobile ? 2300 : 2700), SPD = (function () { var r = rng(909), o = []; for (var i = 0; i < 56; i++) { var a = r() * 6.2832, b = Math.acos(2 * r() - 1); o.push([Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a), .5 + r() * .8, .6 + r() * .5]); } return o; })();
+  /* ---------- the money in real 3D: a gold coin flies from the pin into the shop for each customer ---------- */
+  var CT = (function () { var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d'), g = x.createRadialGradient(100, 90, 10, 128, 128, 128); g.addColorStop(0, '#FFE39A'); g.addColorStop(.55, '#FFC64F'); g.addColorStop(1, '#E7A52A'); x.fillStyle = g; x.beginPath(); x.arc(128, 128, 127, 0, 6.2832); x.fill();
+    x.strokeStyle = '#C9831A'; x.lineWidth = 10; x.beginPath(); x.arc(128, 128, 96, 0, 6.2832); x.stroke(); x.fillStyle = '#8A5206'; x.font = '800 150px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('$', 128, 138); var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; })();
+  var CRAD = 7.6, coinSide = new THREE.MeshStandardMaterial({ color: lin('#FFC24A'), metalness: 1, roughness: .24, envMapIntensity: 1.5, emissive: lin('#C47E00'), emissiveIntensity: .55 }), coinFace = new THREE.MeshStandardMaterial({ map: CT, emissive: new THREE.Color(1, 1, 1), emissiveMap: CT, emissiveIntensity: .6, metalness: .45, roughness: .35, envMapIntensity: 1.0 });
+  var coinBody = new THREE.CylinderGeometry(CRAD, CRAD, 1.3, 44); coinBody.rotateX(Math.PI / 2); var coinDisc = new THREE.CircleGeometry(CRAD * .96, 44), coins3 = [];
+  for (var c3 = 0; c3 < T.N; c3++) { var cg = new THREE.Group(); cg.add(new THREE.Mesh(coinBody, coinSide)); var cf1 = new THREE.Mesh(coinDisc, coinFace); cf1.position.z = .68; cg.add(cf1); var cf2 = new THREE.Mesh(coinDisc, coinFace); cf2.position.z = -.68; cf2.rotation.y = Math.PI; cg.add(cf2); cg.visible = false; scene.add(cg); coins3.push(cg); }
+
   /* ---------- post-processing: HDR scene, bloom, grade, grain ---------- */
   var HF = isGL2 || renderer.extensions.get('OES_texture_half_float') ? THREE.HalfFloatType : THREE.UnsignedByteType;
   var rtOpt = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, type: HF };
@@ -248,9 +268,9 @@
       'void main(){ vec2 d=vUv-0.5; float ca=0.0022*dot(d,d)*4.0; vec3 c;',
       ' c.r=texture2D(tS,vUv+d*ca).r; c.g=texture2D(tS,vUv).g; c.b=texture2D(tS,vUv-d*ca).b;',
       ' c+=texture2D(tB1,vUv).rgb*0.4+texture2D(tB2,vUv).rgb*0.7;',
-      ' c*=uExp; c=aces(c);',
-      ' c=pow(c,vec3(1.0/2.2));',
-      ' c=mix(c,c*vec3(0.92,1.0,1.04),0.35);',  // cool shadows
+      ' c=max(c*uExp*1.3,0.0); float m=max(c.r,max(c.g,c.b)); float tm=1.0-exp(-m*1.08); c=m>1e-5?c*(tm/m):vec3(0.0); c=mix(c,tm*vec3(1.0,0.88,0.66),smoothstep(3.2,14.0,m)*0.55);',  // hue-preserving: the brand orange stays the brand orange
+      ' c=pow(c,vec3(1.0/2.2)); c=mix(c,c*c*(3.0-2.0*c),0.42);',
+      ' float lm=max(c.r,max(c.g,c.b)); c=mix(c,c*vec3(0.92,1.0,1.04),0.35*(1.0-smoothstep(0.12,0.5,lm)));',  // cool shadows only
       ' float v=smoothstep(0.95,0.25,length(d*vec2(uRes.x/uRes.y,1.0)*0.9)); c*=mix(0.55,1.0,v);',
       ' vec2 dc=(vUv-uDimC)*vec2(uRes.x/uRes.y,1.0); c*=1.0-uDim*(0.35+0.6*smoothstep(0.75,0.0,length(dc*vec2(0.7,1.8))));',
       ' c+=(h(vUv*uRes+fract(uT)*91.0)-0.5)*0.045;',
@@ -318,7 +338,7 @@
 
   function overlay(t) {
     ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, ov.width, ov.height);
-    opening(t); hud(t); logo(t);
+    opening(t); logo(t);
   }
   function logo(t) {
     var wa = eo(sg(t, T.logo, T.logo + .5)); if (wa <= 0) return;
@@ -392,7 +412,7 @@
       var ps = lp(PIN_SC, 1, fly), ant = t < T.hit ? 1 + .12 * Math.sin(Math.PI * sg(t, T.lift, T.lift + .3)) : 1; pinPivot.scale.set(ps * ant, ps * ant, ps * ant);
     }
     pinG.visible = t >= T.lift && t < T.logo + .02;
-    pinMat.emissiveIntensity = .78 + .9 * Math.exp(-Math.max(0, t - T.hit) * 3) * (t > T.hit ? 1 : 0) + .5 * fly;
+    pinMat.emissiveIntensity = .55 + .9 * Math.exp(-Math.max(0, t - T.hit) * 3) * (t > T.hit ? 1 : 0) + .5 * fly;
     // light from the pin
     pinLight.intensity = t < T.hit ? 0 : (1.6 + 6 * Math.exp(-(t - T.hit) * 4)) * (1 - sg(t, T.rise, T.logo)); pinLight.position.set(0, 7, 0);
     moon.position.set(camera.position.x * .0 - 260, 420, 180); moon.target.position.set(0, 0, 0);
@@ -419,6 +439,26 @@
     // customers
     var cp = cuG.attributes.position.array; for (k = 0; k < T.N; k++) { var c = CUST[k], q = sg(t, c.t0, c.t1), vis = q > 0 && q < 1; for (var j = 0; j < TR; j++) { var o = (k * TR + j) * 3; if (!vis) { cp[o + 1] = -999; continue; } var s = eio(q) * c.len - j * 7, w = along(c, Math.max(0, s)); cp[o] = w[0]; cp[o + 1] = 3; cp[o + 2] = w[1]; } } cuG.attributes.position.needsUpdate = true;
     redPts.uniforms.uLit.value = (.5 + .5 * Math.sin(t * 6)) * (1 - sg(t, T.rise, T.logo)); window.__lampMat.uniforms.uLit.value = 1 - .8 * sg(t, T.rise, T.logo);
+    // the rating: five stars, three lit; the fourth and the fifth light up as customers come; the row always fits the screen
+    var sOn = t > T.star0 - .05 && t < T.rise + .35, gone = 1 - sg(t, T.rise - .1, T.rise + .25), fillT = [T.star0, T.star0, T.star0, T.star4, T.star5], fls = sg(t, T.full, T.full + .6), fitK = 1; starsG.visible = sOn;
+    if (sOn) { starsG.position.set(0, PIN_H * PIN_SC + 22, 0); starsG.quaternion.copy(camera.quaternion);
+      var sdist = camera.position.distanceTo(starsG.position), ppu = (H * DPR / 2) / Math.tan(camera.fov * Math.PI / 360) / sdist; fitK = Math.min(1, .86 * W * DPR / ((4 * SGAP + 16) * ppu)); starsG.scale.setScalar(fitK);
+      for (k = 0; k < 5; k++) { var su = sg(t, T.star0 + k * .07, T.star0 + k * .07 + .4), st3 = stars3[k]; st3.visible = su > 0; if (!(su > 0)) continue;
+        var wob = 0; for (var j2 = 0; j2 < T.N; j2++) { var uw = sg(t, arrT[j2] + k * .03, arrT[j2] + k * .03 + .3); if (uw > 0 && uw < 1) wob += Math.sin(uw * Math.PI); }
+        var fu = k < 3 ? 1 : sg(t, fillT[k], fillT[k] + .34), fpop = k < 3 ? 0 : Math.sin(Math.PI * sg(t, fillT[k], fillT[k] + .5)), shine = fls > 0 && fls < 1 ? Math.sin(Math.PI * cl(fls * 2 - k * .2, 0, 1)) : 0;
+        st3.position.set((k - 2) * SGAP, wob * 1.3, 0); st3.scale.setScalar(Math.max(.001, back(su) * (1 + .14 * shine + .32 * fpop) * gone));
+        st3.rotation.set(0, (k < 3 ? 0 : (1 - back(fu)) * -6.2832) + .14 * Math.sin(t * 1.4 + k), (1 - eo(su)) * -.9);
+        st3.material.color.copy(stOff).lerp(stOn, fu); st3.material.emissive.copy(seOff).lerp(seOn, fu); st3.material.emissiveIntensity = lp(1, .62 + 1.5 * shine + 2.0 * fpop, fu); } }
+    var spP = SPK.g.attributes.position.array, spA = SPK.g.attributes.aA.array, spS = SPK.g.attributes.aS.array;
+    for (k = 0; k < 56; k++) { var bi = k < 28 ? 3 : 4, age = (t - fillT[bi] - .04) / (.95 * SPD[k][4]); if (!sOn || age <= 0 || age >= 1) { spA[k] = 0; spP[k * 3 + 1] = -999; continue; }
+      V3.set((bi - 2) * SGAP * fitK, 0, 0).applyQuaternion(camera.quaternion).add(starsG.position); var rr2 = 36 * SPD[k][3] * (1 - Math.pow(1 - age, 2.2));
+      spP[k * 3] = V3.x + SPD[k][0] * rr2; spP[k * 3 + 1] = V3.y + SPD[k][1] * rr2 - 14 * age * age; spP[k * 3 + 2] = V3.z + SPD[k][2] * rr2; spA[k] = (1 - age) * (1 - age) * gone; spS[k] = .45 + .5 * SPD[k][3]; }
+    SPK.g.attributes.position.needsUpdate = SPK.g.attributes.aA.needsUpdate = SPK.g.attributes.aS.needsUpdate = true;
+    // the money: one gold coin per customer, from the pin into the shop
+    var c0y = PIN_H * PIN_SC * .74, c1x = SHOPX - 15 * Math.cos(SHOPR), c1z = SHOPZ + 15 * Math.sin(SHOPR);
+    for (k = 0; k < T.N; k++) { var cu2 = sg(t, arrT[k] + .1, arrT[k] + .72), cg2 = coins3[k]; cg2.visible = cu2 > 0 && cu2 < 1; if (!cg2.visible) continue; var ce = eio(cu2);
+      cg2.position.set(lp(0, c1x, ce), lp(c0y, 12, ce) + 36 * Math.sin(Math.PI * ce), lp(0, c1z, ce) + (k % 2 ? 12 : -12) * Math.sin(Math.PI * ce));
+      cg2.quaternion.copy(camera.quaternion); cg2.rotateY(cu2 * 9 + k); cg2.scale.setScalar(Math.max(.001, (1 - .3 * ce) * cl(cu2 * 8, 0, 1) * cl((1 - cu2) * 7, 0, 1) * gone)); }
     // render: scene -> bloom -> composite
     renderer.setRenderTarget(rtS); renderer.render(scene, camera);
     mBright.uniforms.t.value = rtS.texture; pass(mBright, rtA);

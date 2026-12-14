@@ -3,9 +3,11 @@
    lat / lng: right-click the place in Google Maps and copy the two numbers. rating / reviews: from the Google profile.
    url / urlFr (optional): the page a click on the pin opens. */
 window.AP_CLIENTS = [
-  { name: 'Han Mei Centre',   lat: 11.5850, lng: 104.9130, rating: 4.4, reviews: 38, url: '/case-study-han-mei', urlFr: '/etude-de-cas-han-mei' },
-  { name: 'Moana Beauty Spa', lat: 11.5518, lng: 104.9292, rating: 4.9, reviews: 95, url: '/case-study-moana',   urlFr: '/etude-de-cas-moana' }
+  { name: 'Han Mei Centre',   lat: 11.5763, lng: 104.9052, rating: 4.4, reviews: 38, url: '/case-study-han-mei', urlFr: '/etude-de-cas-han-mei', logo: '/img/pp/logo-han-mei.webp' },
+  { name: 'Moana Beauty Spa', lat: 11.5525, lng: 104.9309, rating: 4.9, reviews: 97, url: '/case-study-moana',   urlFr: '/etude-de-cas-moana', logo: '/img/pp/logo-moana.webp' }
 ];
+/* the studio itself: on the map too */
+window.AP_HOME = { name: 'Atelier Penh', lat: 11.5526, lng: 104.9308, note: 'The studio · Street 312', noteFr: 'L’atelier · rue 312' };
 /* where a client sits on the drawing (640 × 512): the rivers meet at (520, 215) = 11.5625 N, 104.9400 E; 1 km = 50 units */
 window.AP_XY = function (c) { return [520 + (c.lng - 104.94) * 107 * 50, 215 - (c.lat - 11.5625) * 110.6 * 50]; };
 (function () {

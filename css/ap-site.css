@@ -160,6 +160,22 @@ body.pp-body .chain{background:#0B1A19;z-index:1}
 .pp-links li.st-miss em{color:#C9D4D0}
 .pp-links li.st-na em{color:#7F908B}
 @keyframes ppLoad{0%,100%{box-shadow:0 0 0 0 rgba(238,138,51,.45)}50%{box-shadow:0 0 0 6px rgba(238,138,51,0)}}
+/* the Google rating, confirmed by the visitor; Google's own card sits in .pp-gcard when a key is set */
+.pp-g{margin:14px 0 6px;padding:16px 16px 14px;border-radius:16px;border:1px solid rgba(238,138,51,.35);background:rgba(238,138,51,.06);display:grid;gap:12px}
+.pp-g .label{margin:0}
+.pp-g-t{margin:0;font:500 14px/1.45 var(--f-display);color:#C9D4D0}
+.pp-g-row{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}
+.pp-g-row label{display:grid;gap:6px;font:600 12px/1.3 var(--f-display);color:#C9D4D0}
+.pp-g-row input[type=text]{width:100%;box-sizing:border-box;font:600 18px/1.2 var(--f-display);padding:11px 12px;border-radius:12px;border:1px solid rgba(233,239,234,.22);background:rgba(244,238,230,.06);color:#F4EEE6;outline:0}
+.pp-g-row input[type=text]:focus{border-color:#EE8A33;box-shadow:0 0 0 1px #EE8A33}
+.pp-g-row input::placeholder{color:#6F807B;font-weight:500}
+.pp-g-row .pp-g-ck{grid-column:1/-1;display:flex;align-items:center;gap:9px;font:500 14px/1.3 var(--f-display);color:#E9EFEA;cursor:pointer}
+.pp-g-ck input{width:18px;height:18px;accent-color:#EE8A33;margin:0}
+.pp-g-b{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pp-g-b .btn{font-size:.92rem;padding:.7em 1.2em}
+.pp-gcard{border-radius:12px;overflow:hidden;background:#fff;color-scheme:light;min-height:0}
+.pp-gcard.is-load{min-height:72px;background:rgba(244,238,230,.08)}
+.pp-gcard gmp-place-search,.pp-gcard gmp-place-details-compact{display:block;width:100%;border:0;margin:0;color-scheme:light}
 .pp-score{margin:6px 0 4px;padding:18px 0 4px;border-top:1px solid rgba(233,239,234,.12)}
 .pp-sc{display:flex;align-items:baseline;gap:8px;margin:0 0 6px!important}
 .pp-sc b{font:700 clamp(58px,6vw,78px)/.9 var(--f-display);color:#EE8A33;letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums}

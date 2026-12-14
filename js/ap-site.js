@@ -89,7 +89,7 @@
   function setLine(li, st, v, sub, src) { var d = li.querySelector('div'), t = d.querySelector('span'); d.innerHTML = ''; d.appendChild(t); li.className = st === 'load' ? 'load act' : 'st-' + st + (st === 'ok' || st === 'weak' ? ' on' : '');
     var a = document.createElement(st === 'ok' || st === 'weak' ? 'strong' : 'em'); a.textContent = v; d.appendChild(a);
     if (sub || src) { var sm = document.createElement('small'); if (sub) sm.appendChild(document.createTextNode(sub)); if (src) { if (sub) sm.appendChild(document.createTextNode(' · ')); var l = document.createElement('a'); l.href = src; l.target = '_blank'; l.rel = 'noopener nofollow'; l.textContent = AU.T.src; sm.appendChild(l); } d.appendChild(sm); } }
-  function resetCheck() { clearInterval(CHK.tm); CHK.on = false; CHK.got = {}; CHK.lines = {}; CHK.score = null; CHK.summary = ''; if (scoreEl) scoreEl.hidden = true; if (recoEl) recoEl.hidden = true; if (gl && gl.score) gl.score(null);
+  function resetCheck() { clearInterval(CHK.tm); CHK.on = false; CHK.got = {}; CHK.lines = {}; CHK.score = null; CHK.summary = ''; CHK.seg = null; CHK.gOn = false; if (gBox) gBox.hidden = true; if (scoreEl) scoreEl.hidden = true; if (recoEl) recoEl.hidden = true; if (gl && gl.score) gl.score(null);
     if (youStep) links(youStep).forEach(function (li) { var d = li.querySelector('div'), t = d.querySelector('span'), o = li.getAttribute('data-do'); li.className = ''; d.innerHTML = ''; d.appendChild(t); var e = document.createElement('em'); e.textContent = 'Off'; if (o) e.setAttribute('data-on', o); d.appendChild(e); }); }
   function check() { if (!gl || !AU || !AU.on || CHK.on || !YOU.pinned) return; var name = (bizIn && bizIn.value || '').trim(); if (name.length < 2) { say(L.needName, true); if (bizIn) bizIn.focus(); return; }
     CHK.on = true; if (ask) ask.hidden = true; say(L.checking); var ls = links(youStep), seg = [0, 0, 0, 0, 0, 0, 0], i = 1, t0 = Date.now(), fail = null;
@@ -103,13 +103,30 @@
         else if (!e) { seg[i - 1] = Math.min(.9, seg[i - 1] + .012); gl.wheel(YOU.k, { segs: seg.slice() }); } return; }
       if (CHK.score == null && now - t0 < 9000) return;
       clearInterval(CHK.tm); CHK.on = false; finish(seg); }, FREEZE ? 5 : 110); }
-  function finish(seg) { var sc = CHK.score, ls = links(youStep), todo = [], sumL = [];
+  /* The Google rating. The open web does not always show it, and the page never reads Google's own card: the visitor confirms what
+     their listing says, and that is what counts in the score (decision of 15 Dec 2026). */
+  var gBox = $('ppG'), gR = $('ppGR'), gN = $('ppGN'), gH = $('ppGH'), gOk = $('ppGOk'), gNo = $('ppGNo'), gT = $('ppGT'), gCard = $('ppGCard'),
+    LG = FR ? { has: 'Lu sur le web. Corrigez si votre fiche Google affiche autre chose : cela compte dans votre note.', none: 'Une recherche web n’a pas pu lire votre note Google. Tapez ce qu’affiche votre fiche : cela compte dans votre note.', pick: 'Touchez votre commerce dans la liste de Google, puis recopiez sa note.', badR: 'Une note Google est entre 1 et 5.', badN: 'Combien d’avis Google avez-vous ?', done: 'Pris en compte. Votre note est à jour.' }
+            : { has: 'Read on the web. Correct it if your Google listing shows something else: it counts in your score.', none: 'A web search could not read your Google rating. Type what your listing shows: it counts in your score.', pick: 'Tap your business in Google’s list, then copy its rating here.', badR: 'A Google rating is between 1 and 5.', badN: 'How many Google reviews do you have?', done: 'Counted. Your score is up to date.' };
+  function gShow() { if (!gBox || !AU || !AU.points12) return; var e2 = CHK.lines[2] && CHK.lines[2].e, e1 = CHK.lines[1] && CHK.lines[1].e, has = !!(e2 && !e2.error && e2.rating != null);
+    gBox.hidden = false; if (gR) gR.value = has ? (FR ? String(e2.rating).replace('.', ',') : String(e2.rating)) : ''; if (gN) gN.value = has && e2.reviews != null ? e2.reviews : ''; if (gH) gH.checked = !!(e1 && !e1.error && e1.hours);
+    var card = window.APGoogle && gCard && window.APGoogle.show(gCard, { name: (bizIn && bizIn.value || '').trim(), lat: YOU.lat, lng: YOU.lng });
+    if (gT) gT.textContent = card ? LG.pick : has ? LG.has : LG.none; }
+  function declare(on) { if (!CHK.seg || CHK.on || !AU.points12) return; var ls = links(youStep), r = null, n = null, name = (bizIn && bizIn.value || '').trim();
+    if (on) { r = parseFloat(String(gR.value).replace(',', '.')); n = parseInt(String(gN.value).replace(/[^\d]/g, ''), 10); if (!(r >= 1 && r <= 5)) { say(LG.badR, true); gR.focus(); return; } if (!(n >= 0)) { say(LG.badN, true); gN.focus(); return; } r = Math.round(r * 10) / 10; }
+    var pt = AU.points12(on, on && gH.checked, r, n);
+    [{ t: 'link', n: 1, declared: true, found: on, name: name, hours: on && gH.checked, p: pt[0], m: 10 }, { t: 'link', n: 2, declared: true, rating: r, reviews: n, p: pt[1], m: 25 }].forEach(function (e) {
+      var ln = AU.line(e); CHK.lines[e.n] = { e: e, ln: ln }; setLine(ls[e.n - 1], ln.st, ln.v, ln.sub, ln.src); CHK.seg[e.n - 1] = ln.st === 'ok' ? 1 : ln.st === 'weak' ? .5 : 0; });
+    CHK.score = null; finish(CHK.seg); say(LG.done); }
+  if (gOk) gOk.addEventListener('click', function () { declare(true); });
+  if (gNo) gNo.addEventListener('click', function () { declare(false); });
+  function finish(seg) { CHK.seg = seg; var sc = CHK.score, ls = links(youStep), todo = [], sumL = [];
     if (sc == null) { sc = 0; for (var n = 1; n <= 7; n++) if (CHK.lines[n]) sc += CHK.lines[n].e.p || 0; }
-    for (var k = 1; k <= 7; k++) { var x = CHK.lines[k]; if (!x) continue; sumL.push(ls[k - 1].querySelector('span').textContent + L.sep + x.ln.v); if (!x.ln.err && x.e.p < x.e.m) todo.push({ n: k, lost: x.e.m - x.e.p }); }
+    for (var k = 1; k <= 7; k++) { var x = CHK.lines[k]; if (!x) continue; sumL.push(ls[k - 1].querySelector('span').textContent + L.sep + x.ln.v + (x.e.declared ? ' (' + AU.T.mine + ')' : '')); if (!x.ln.err && x.e.p < x.e.m) todo.push({ n: k, lost: x.e.m - x.e.p }); }
     todo.sort(function (a, b) { return b.lost - a.lost; }); if (recoL) { recoL.innerHTML = ''; todo.slice(0, 4).forEach(function (t) { var li = document.createElement('li'), b = document.createElement('b'); b.textContent = '0' + t.n; li.appendChild(b); li.appendChild(document.createTextNode(AU.T.reco[t.n - 1])); recoL.appendChild(li); }); }
     if (scoreEl) { scoreEl.hidden = false; var t1 = Date.now(); (function up() { var u = Math.min(1, (Date.now() - t1) / 1100), v = Math.round(sc * (1 - Math.pow(1 - u, 3))); if (scoreN) scoreN.textContent = v; if (u < 1 && !FREEZE) requestAnimationFrame(up); else if (scoreN) scoreN.textContent = sc; })(); if (scoreT) scoreT.textContent = L.scoreT[sc < 30 ? 0 : sc < 55 ? 1 : sc < 80 ? 2 : 3]; }
     if (recoEl) recoEl.hidden = false; if (gl.score) gl.score(sc); gl.wheel(YOU.k, { act: false, call: '', glow: .35, segs: seg.slice() });
-    CHK.summary = L.sum + L.sep + sc + '/100' + (AU.demo ? ' (' + AU.T.demo + ')' : '') + '\n' + sumL.join('\n'); showForm(true); say(L.checked); upd(); }
+    CHK.summary = L.sum + L.sep + sc + '/100' + (AU.demo ? ' (' + AU.T.demo + ')' : '') + '\n' + sumL.join('\n'); showForm(true); say(L.checked); upd(); if (!CHK.gOn) { CHK.gOn = true; gShow(); } }
   if (runB) runB.addEventListener('click', check);
   if (lightB) lightB.addEventListener('click', light);
   var chg = $('ppChange'); if (chg) chg.addEventListener('click', unpin);

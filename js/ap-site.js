@@ -97,15 +97,15 @@
     function front(n) { var li = ls[n - 1]; if (!li) return; setLine(li, 'load', AU.T.looking); var t = li.querySelector('span'); gl.wheel(YOU.k, { act: n - 1, call: '<b>' + esc(t ? t.textContent : '') + '</b><i>' + esc(AU.T.looking) + '</i>', callOff: false, glow: .2 }); }
     front(1);
     CHK.tm = setInterval(function () { var now = Date.now();
-      if (fail && !CHK.got[i] && i <= 6) { clearInterval(CHK.tm); CHK.on = false; say(fail === 'limit' ? AU.T.limit : AU.T.off, true); gl.wheel(YOU.k, { act: false, call: '' }); ls.forEach(function (li, n) { if (li.classList.contains('load')) setLine(li, 'miss', AU.T.err); }); showForm(true); return; }
-      if (i <= 6) { var e = CHK.got[i]; if (e && now - t0 > (FREEZE ? 0 : 1500)) { var ln = AU.line(e); CHK.lines[i] = { e: e, ln: ln }; setLine(ls[i - 1], ln.st, ln.v, ln.sub, ln.src); seg[i - 1] = ln.st === 'ok' ? 1 : ln.st === 'weak' ? .5 : 0;
-          gl.wheel(YOU.k, { segs: seg.slice(), call: '<b>' + esc(ln.v) + '</b><i>' + esc(ls[i - 1].querySelector('span').textContent) + '</i>', callOff: ln.st === 'miss' }); i++; t0 = now; setTimeout(function () { if (CHK.on && i <= 6) front(i); else if (CHK.on) { setLine(ls[6], 'na', AU.T.rev); gl.wheel(YOU.k, { act: 6, call: '', callOff: true }); } }, FREEZE ? 0 : 900); }
+      if (fail && !CHK.got[i] && i <= 7) { clearInterval(CHK.tm); CHK.on = false; say(fail === 'limit' ? AU.T.limit : AU.T.off, true); gl.wheel(YOU.k, { act: false, call: '' }); ls.forEach(function (li, n) { if (li.classList.contains('load')) setLine(li, 'miss', AU.T.err); }); showForm(true); return; }
+      if (i <= 7) { var e = CHK.got[i]; if (e && now - t0 > (FREEZE ? 0 : 1500)) { var ln = AU.line(e); CHK.lines[i] = { e: e, ln: ln }; setLine(ls[i - 1], ln.st, ln.v, ln.sub, ln.src); seg[i - 1] = ln.st === 'ok' ? 1 : ln.st === 'weak' ? .5 : 0;
+          gl.wheel(YOU.k, { segs: seg.slice(), call: '<b>' + esc(ln.v) + '</b><i>' + esc(ls[i - 1].querySelector('span').textContent) + '</i>', callOff: ln.st === 'miss' }); i++; t0 = now; setTimeout(function () { if (CHK.on && i <= 7) front(i); }, FREEZE ? 0 : 900); }
         else if (!e) { seg[i - 1] = Math.min(.9, seg[i - 1] + .012); gl.wheel(YOU.k, { segs: seg.slice() }); } return; }
       if (CHK.score == null && now - t0 < 9000) return;
       clearInterval(CHK.tm); CHK.on = false; finish(seg); }, FREEZE ? 5 : 110); }
   function finish(seg) { var sc = CHK.score, ls = links(youStep), todo = [], sumL = [];
-    if (sc == null) { sc = 0; for (var n = 1; n <= 6; n++) if (CHK.lines[n]) sc += CHK.lines[n].e.p || 0; }
-    for (var k = 1; k <= 6; k++) { var x = CHK.lines[k]; if (!x) continue; sumL.push(ls[k - 1].querySelector('span').textContent + L.sep + x.ln.v); if (!x.ln.err && x.e.p < x.e.m) todo.push({ n: k, lost: x.e.m - x.e.p }); }
+    if (sc == null) { sc = 0; for (var n = 1; n <= 7; n++) if (CHK.lines[n]) sc += CHK.lines[n].e.p || 0; }
+    for (var k = 1; k <= 7; k++) { var x = CHK.lines[k]; if (!x) continue; sumL.push(ls[k - 1].querySelector('span').textContent + L.sep + x.ln.v); if (!x.ln.err && x.e.p < x.e.m) todo.push({ n: k, lost: x.e.m - x.e.p }); }
     todo.sort(function (a, b) { return b.lost - a.lost; }); if (recoL) { recoL.innerHTML = ''; todo.slice(0, 4).forEach(function (t) { var li = document.createElement('li'), b = document.createElement('b'); b.textContent = '0' + t.n; li.appendChild(b); li.appendChild(document.createTextNode(AU.T.reco[t.n - 1])); recoL.appendChild(li); }); }
     if (scoreEl) { scoreEl.hidden = false; var t1 = Date.now(); (function up() { var u = Math.min(1, (Date.now() - t1) / 1100), v = Math.round(sc * (1 - Math.pow(1 - u, 3))); if (scoreN) scoreN.textContent = v; if (u < 1 && !FREEZE) requestAnimationFrame(up); else if (scoreN) scoreN.textContent = sc; })(); if (scoreT) scoreT.textContent = L.scoreT[sc < 30 ? 0 : sc < 55 ? 1 : sc < 80 ? 2 : 3]; }
     if (recoEl) recoEl.hidden = false; if (gl.score) gl.score(sc); gl.wheel(YOU.k, { act: false, call: '', glow: .35, segs: seg.slice() });

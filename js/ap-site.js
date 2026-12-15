@@ -191,3 +191,9 @@
     var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=6', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();
+/* the film under the hero: fetched only when it comes on screen, the small file on a phone, then it plays without sound, in a loop */
+(function () { 'use strict'; try { var v = document.querySelector('.pp-film video'); if (!v) return; var b = v.parentNode.querySelector('.pp-play'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go() { if (!v.getAttribute('src')) v.src = v.getAttribute(innerWidth < 821 ? 'data-src-s' : 'data-src'); var p = v.play(); if (p && p.catch) p.catch(function () { if (b) b.hidden = false; }); }
+  if (b) b.addEventListener('click', function () { b.hidden = true; v.controls = true; go(); });
+  if (calm || !('IntersectionObserver' in window)) { if (b) b.hidden = false; return; }
+  new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else if (v.getAttribute('src')) v.pause(); }); }, { threshold: .35 }).observe(v); } catch (e) {} })();

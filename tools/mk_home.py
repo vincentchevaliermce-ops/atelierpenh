@@ -24,7 +24,7 @@ for a, b in [("script-src 'self';", "script-src 'self' https://maps.googleapis.c
              ("img-src 'self' data:;", "img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://*.ggpht.com;")]:
     assert s.count(a) == 1, a; s = s.replace(a, b, 1)
 m = re.search(r'<link rel="stylesheet" href="/css/ap-pin\.css\?v=\d+">', s); assert m
-s = s[:m.end()] + '<link rel="stylesheet" href="/css/ap-site.css?v=6">' + ''.join('<link rel="preload" as="script" href="/js/%s">' % u for u in ('three.min.js?v=1', 'ap-intro-data.js?v=5', 'ap-intro3d.js?v=9', 'ap-intro-run.js?v=6')) + s[m.end():]   # with the style sheet, the intro's files are fetched with the page: same addresses as in js/ap-intro-boot.js
+s = s[:m.end()] + '<link rel="stylesheet" href="/css/ap-site.css?v=7">' + ''.join('<link rel="preload" as="script" href="/js/%s">' % u for u in ('three.min.js?v=1', 'ap-intro-data.js?v=5', 'ap-intro3d.js?v=9', 'ap-intro-run.js?v=6')) + s[m.end():]   # with the style sheet, the intro's files are fetched with the page: same addresses as in js/ap-intro-boot.js
 s = re.sub(r'<body([^>]*)class="', r'<body\1class="pp-body ', s, count=1) if re.search(r'<body[^>]*class="', s) else s.replace('<body', '<body class="pp-body"', 1)
 
 # ---------- the old contact form: its fields and buttons are kept as they are ----------
@@ -115,6 +115,7 @@ FRD = [
  ('Screen recordings, no sound: the Han Mei Centre site and class app, the Moana Beauty Spa site and booking app, social videos made for Han Mei, then four concept sites.', 'Captures d’écran, sans le son : le site et l’appli de cours de Han Mei Centre, le site et l’appli de réservation de Moana Beauty Spa, des vidéos faites pour les réseaux de Han Mei, puis quatre sites concepts.'),
  ('>Play the film</button>', '>Lancer le film</button>'), ('Han Mei Centre and Moana Beauty Spa are delivered and live. The four sites at the end are concepts.', 'Han Mei Centre et Moana Beauty Spa sont livrés et en ligne. Les quatre sites de la fin sont des concepts.'), ('href="/work">All work and concepts', 'href="/travaux">Tous les travaux et concepts'),
  ('<figcaption>The site</figcaption>', '<figcaption>Le site</figcaption>'), ('<figcaption>The class app</figcaption>', '<figcaption>L’appli de cours</figcaption>'), ('<figcaption>The booking app</figcaption>', '<figcaption>L’appli de réservation</figcaption>'),
+ ('I reply myself within 24 hours, 7 days a week, in English or French. The preview is free: you pay nothing until you like it.', 'Je réponds moi-même sous 24 heures, 7 jours sur 7, en français ou en anglais. L’aperçu est gratuit : vous ne payez rien tant que ça ne vous plaît pas.'),
  ('>Off</em>', '>Éteint</em>'), ('Map data © OpenStreetMap', 'Données © OpenStreetMap'),
 ]
 def tr(x):
@@ -132,7 +133,7 @@ PP = '''<section class="ppmap" id="map" aria-label="Phnom Penh, the map"><div cl
 <article class="pp-step" data-ch="you" id="contact"><div class="pp-card pp-you"><p class="label">Your business</p><h3>Now find yours. <em>Your pin lands where you are.</em></h3>
 <form class="pp-find" id="ppFind" autocomplete="off" novalidate><label for="ppQ" class="sr">Your address or the name of your business</label><div class="pp-q"><input id="ppQ" name="q" type="search" placeholder="Street 240, or your business name" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn solid" type="submit">Drop my pin</button></div><ul class="pp-sug" id="ppSug" role="listbox" hidden></ul><p class="pp-hint" id="ppHint" aria-live="polite">Not listed? Tap the map where you are.</p></form>
 <div id="ppPinned" hidden><p class="pp-where"><b id="ppWhere"></b><button type="button" class="pp-chg" id="ppChange">Change</button></p>%(ask)s<ol class="pp-links pp-mine" id="ppMine">%(mine)s</ol>%(gconf)s%(score)s%(reco)s<button type="button" class="btn solid" id="ppLight">Light it up</button></div>
-%(form)s%(btns)s<p id="kNote" aria-live="polite"></p><div class="kprev" aria-hidden="true" hidden><small>Your message</small><div id="waPrev"></div></div>
+%(form)s%(btns)s<p class="pp-re">I reply myself within 24 hours, 7 days a week, in English or French. The preview is free: you pay nothing until you like it.</p><p id="kNote" aria-live="polite"></p><div class="kprev" aria-hidden="true" hidden><small>Your message</small><div id="waPrev"></div></div>
 <p class="pp-skip"><a href="/start-a-project">Not in Phnom Penh? Write to me directly.</a></p><p class="pp-src">Address search by Photon, on © OpenStreetMap data.</p></div></article>
 </div></section>''' % {'hm': ''.join(HM), 'mo': ''.join(MO), 'mine': ''.join(MINE), 'form': FORM, 'btns': BTNS, 'ask': ASK, 'score': SCORE, 'reco': RECO, 'gconf': GCONF}
 # the work, shown: a 20-second film right under the hero (15 Dec 2026). Delivered work first, concepts last, each named as such in the film.

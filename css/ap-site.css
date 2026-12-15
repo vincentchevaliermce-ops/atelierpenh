@@ -275,3 +275,5 @@ html.pp-night .pp-stage{background:#0A1B19 url(/img/pp/still-night-d.webp?v=1) c
 .pp-reel .btn{color:#F4EEE6;border-color:rgba(233,239,234,.35);background:rgba(10,27,25,.6)}
 .pp-reel .btn:hover{border-color:#EE8A33;color:#EE8A33}
 .pp-reel .pp-src{color:#93A29D}
+
+.pp-re{margin:12px 0 0;font-size:14px;line-height:1.45;color:#D5DEDA}

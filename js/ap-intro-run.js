@@ -1,6 +1,6 @@
 /* Atelier Penh · plays the 3D intro once, then opens the screen through the pin.
    About five seconds in all (15 Dec 2026, 11 h 28, Vincent: longer than the three-second cut, and the P goes back into the logo at the end):
-   the pin lands, five stars, the streets light up, the camera rises, the P returns into the logo with the line, then the page opens through the P. */
+   the pin lands, five stars, the streets light up, the camera rises, the P returns into the logo, the line "Get found. Get booked." holds, then the page opens through the P. */
 (function () {
   'use strict';
   var html0 = document.documentElement;
@@ -10,7 +10,8 @@
   var TRIAL = !!window.AP_TRIAL, kids = [document.getElementById('apIntroC'), document.getElementById('apIntroO')];
   A.fit(); window.addEventListener('resize', A.fit);
   var q = location.search.match(/[?&]introt=([\d.]+)/), FZ = q ? +q[1] : null;
-  var t0 = performance.now(), PLAY = 3.9, OPEN = 1, opening = false, tOpen = 0, done = false, ox = 0, oy = 0, guard = 0;
+  var t0 = performance.now(), PLAY = 4.8, OPEN = 1,   /* the film reaches its last picture at 3.9 s: the logo and the whole line then hold for 0.9 s (11 h 30: "avec la tagline") */
+      opening = false, tOpen = 0, done = false, ox = 0, oy = 0, guard = 0;
   /* seconds since the start -> time on the film's own clock: the landing almost at speed, the rise of the city fast, then it settles */
   function clock(el) { return el < .3 ? 1.95 + el / .3 * .5 : el < 2.2 ? 2.45 + (el - .3) / 1.9 * 4 : Math.min(A.END, 6.45 + (el - 2.2) / 1.7 * (A.END - 6.45)); }
   function finish() {

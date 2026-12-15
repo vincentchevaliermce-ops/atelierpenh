@@ -12,7 +12,7 @@ import sys, os, re, json, html
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 D = json.load(open(os.path.join(SITE, 'tools/km_strings.json'), encoding='utf-8'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ai_vis; D.update(ai_vis.km_pairs(D))   # the sentences that carry the AI-visibility figures of the week (tools/ai_visibility.json)
-KEEP = re.compile(r'^(Atelier Penh|Fully Booked\.?|Han Mei Centre\.?|Moana Beauty Spa\.?|Phnom Penh|WhatsApp|Telegram|E-mail|Google AI Mode|ChatGPT|Vincent Chevalier|Get found\.|Get booked\.|Instagram|Facebook|V and B Brétigny|Reel: ASMR Stop Scroll|moanabeautyspa-phnompenh\.com|[a-z ]+ in Phnom Penh|[A-Za-z ]+ Phnom Penh( City Center)?|where to [a-z ]+|Skip|EN|FR|KM)$')
+KEEP = re.compile(r'^(Atelier Penh|Fully On|Fully Back|.*bot ឆ្លើយតបស្វ័យប្រវត្តិ។|Fully Booked\.?|Han Mei Centre\.?|Moana Beauty Spa\.?|Phnom Penh|WhatsApp|Telegram|E-mail|Google AI Mode|ChatGPT|Vincent Chevalier|Get found\.|Get booked\.|Instagram|Facebook|V and B Brétigny|Reel: ASMR Stop Scroll|moanabeautyspa-phnompenh\.com|[a-z ]+ in Phnom Penh|[A-Za-z ]+ Phnom Penh( City Center)?|where to [a-z ]+|Skip|EN|FR|KM)$')
 WA, TG, MAIL = 'https://wa.me/33687723145', 'https://t.me/+33687723145', 'mailto:vincent@atelierpenh.com'
 URL = {'/': '/km/', '/fully-booked': '/km/fully-booked', '/start-a-project': '/km/contact', '/case-study-moana': '/km/case-study-moana', '/case-study-han-mei': '/km/case-study-han-mei'}
 CSS = '''<link rel="preload" href="/fonts/noto-sans-khmer-khmer-400-normal.woff2" as="font" type="font/woff2" crossorigin><style id="km-css">@font-face{font-family:"Noto Sans Khmer";src:url(/fonts/noto-sans-khmer-khmer-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -83,13 +83,20 @@ def write(path, s):
 
 # ---------- the home with the map ----------
 s = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
-s = re.sub(r'<div class="pp-then".*?</ul><a [^>]*>[^<]*</a></div>', '', s, count=1, flags=re.S)   # Fully On and Fully Back: not presented in Khmer yet
+m = re.search(r'<div class="pp-then".*?</ul><a [^>]*>[^<]*</a></div>', s, re.S); assert m   # Fully On, Fully Back and the 99 or 299 choice (Vincent, 16 Dec: in Khmer without proofreading)
+k = re.sub(r'<a [^>]*>[^<]*</a></div>$', '</div>', m.group(0))   # no link: the Khmer offer page has no three-step section
+for a, b in (('From year two, you choose: $99 a year for the site alone, $299 with the follow-up.', 'ចាប់ពីឆ្នាំទី 2 អ្នកជ្រើសរើស៖ $99 ក្នុងមួយឆ្នាំ សម្រាប់តែគេហទំព័រ ឬ $299 រួមទាំងសេវាតាមដាន។'),
+             ('Next, when you need it', 'ជំហានបន្ទាប់'), ('coming soon', 'ឆាប់ៗនេះ'), ('· later', '· ពេលក្រោយ'),
+             ('Your social media put in order, ads, and a bot that answers.', 'រៀបចំបណ្តាញសង្គមរបស់អ្នក ការផ្សាយពាណិជ្ជកម្ម និង bot ឆ្លើយតបស្វ័យប្រវត្តិ។'),
+             ('A loyalty card on your customers’ phones.', 'កាតសន្សំពិន្ទុនៅលើទូរសព្ទរបស់ភ្ញៀវអ្នក។')):
+    assert a in k, a; k = k.replace(a, b)
+s = s.replace(m.group(0), k)
 s = head(s, D['Atelier Penh · Advertising agency in Phnom Penh'], D['Atelier Penh, advertising agency in Phnom Penh: brand strategy, logo and guidelines, websites and apps, social media, Meta and Google ads.'], '/km/', '/', '/fr')
 i, j = main_of(s); m = s[i:j]
 a = m.index('<article class="pp-step" data-ch="you"'); b = m.index('<div class="pp-card pp-you">', a) + len('<div class="pp-card pp-you">'); c = m.index('</div></article>', b)
-YOU = ('<p class="label">អាជីវកម្មរបស់អ្នក</p><h3>ចង់ឱ្យភ្ញៀវរកអ្នកឃើញដែរទេ? <em>សរសេរមកខ្ញុំ។</em></h3><p class="km-lede">ប្រាប់ខ្ញុំឈ្មោះអាជីវកម្មរបស់អ្នក។ ខ្ញុំនឹងមើលថាអ្នកបង្ហាញខ្លួនយ៉ាងណាលើ Google លើ Maps និងក្នុង ChatGPT រួចបង្ហាញគំរូគេហទំព័រជូនអ្នកដោយឥតគិតថ្លៃ។</p>'
+YOU = ('<p class="label">អាជីវកម្មរបស់អ្នក</p><h3>ចង់ឱ្យភ្ញៀវរកអ្នកឃើញដែរទេ? <em>សរសេរមកខ្ញុំ។</em></h3><p class="km-lede">ប្រាប់ខ្ញុំឈ្មោះអាជីវកម្មរបស់អ្នក។ ខ្ញុំនឹងមើលថាអ្នកបង្ហាញខ្លួនយ៉ាងណាលើ Google លើ Maps និងក្នុង ChatGPT រួចផ្ញើរូបថតអេក្រង់ជូនអ្នកដោយឥតគិតថ្លៃ។</p>'
        '<div class="km-btns"><a class="btn solid" href="%s" target="_blank" rel="noopener">Telegram</a><a class="btn" href="%s" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="%s">អ៊ីមែល</a></div>'
-       '<p class="pp-re">អ្នកអាចសរសេរជាភាសាខ្មែរ អង់គ្លេស ឬបារាំង។ ខ្ញុំឆ្លើយតបដោយខ្លួនឯងក្នុង 24 ម៉ោង 7 ថ្ងៃក្នុងមួយសប្តាហ៍។ ការមើលគំរូគឺឥតគិតថ្លៃ៖ អ្នកមិនបង់ប្រាក់អ្វីទេ រហូតដល់អ្នកពេញចិត្ត។</p>' % (TG, WA, MAIL))
+       '<p class="pp-re">អ្នកអាចសរសេរជាភាសាខ្មែរ អង់គ្លេស ឬបារាំង។ ខ្ញុំឆ្លើយតបដោយខ្លួនឯងក្នុង 24 ម៉ោង 7 ថ្ងៃក្នុងមួយសប្តាហ៍។ ការពិនិត្យគឺឥតគិតថ្លៃ ហើយគ្មានកាតព្វកិច្ច។</p>' % (TG, WA, MAIL))
 keepJS = m[b:c]                                   # the pin search, the free check and the form: the scripts of the map need them in the page
 m = tr(m[:b], 'home') + YOU + '<div class="km-off" hidden aria-hidden="true">' + keepJS + '</div>' + tr(m[c:], 'home')
 s = chrome(s[:i] + links(m) + s[j:], '', '/', '/fr')
@@ -106,7 +113,7 @@ for name, fr in (('case-study-moana', '/etude-de-cas-moana'), ('case-study-han-m
 # ---------- contact: a short page of its own ----------
 s = open(os.path.join(SITE, 'km/contact.html'), encoding='utf-8').read()
 s = re.sub(r'<div class="kmnote">.*?</div>', '', s, flags=re.S)
-s = head(s, 'ទាក់ទង · Atelier Penh', 'ទាក់ទង Atelier Penh នៅភ្នំពេញ តាម Telegram, WhatsApp ឬអ៊ីមែល។ ឆ្លើយតបក្នុង 24 ម៉ោង 7 ថ្ងៃក្នុងមួយសប្តាហ៍។ មើលគំរូឥតគិតថ្លៃជាមុន។', '/km/contact', '/start-a-project', '/demarrer-un-projet')
+s = head(s, 'ទាក់ទង · Atelier Penh', 'ទាក់ទង Atelier Penh នៅភ្នំពេញ តាម Telegram, WhatsApp ឬអ៊ីមែល។ ឆ្លើយតបក្នុង 24 ម៉ោង 7 ថ្ងៃក្នុងមួយសប្តាហ៍។ ពិនិត្យឥតគិតថ្លៃជាមុន។', '/km/contact', '/start-a-project', '/demarrer-un-projet')
 i, j = main_of(s)
 MAIN = ('<main id="main">\n<section class="hero"><div class="wrap"><p class="crumbs"><a href="/km/">ទំព័រដើម</a> <span>/</span> <span>ទំនាក់ទំនង</span></p><p class="label" style="margin-top:18px">ទំនាក់ទំនង</p>'
         '<h1>ប្រាប់ខ្ញុំអំពីអាជីវកម្មរបស់អ្នក។ <em>ខ្ញុំឆ្លើយតបក្នុង 24 ម៉ោង។</em></h1><p class="lede">ផ្ញើសារមកខ្ញុំតាម Telegram ឬ WhatsApp ជាភាសាខ្មែរ អង់គ្លេស ឬបារាំង។ ខ្ញុំឈ្មោះ Vincent ហើយខ្ញុំឆ្លើយតបដោយខ្លួនឯង 7 ថ្ងៃក្នុងមួយសប្តាហ៍។</p>'

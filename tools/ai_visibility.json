@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-15",
+ "method": "Each question asked ONCE to each assistant: Google AI Mode signed out (hl=en, gl=kh), ChatGPT temporary chat, web search on, without memory. named = the business name is written in the answer. rank = its place in the list of businesses of the answer, when the answer is a list. of = how many businesses the list holds, when it says so.",
+ "clients": {
+  "moana": {
+   "questions": [
+    {
+     "q": "best spa in Phnom Penh",
+     "google": {
+      "named": false
+     },
+     "chatgpt": {
+      "named": false
+     }
+    },
+    {
+     "q": "best beauty spa in Tonle Bassac Phnom Penh",
+     "google": {
+      "named": true,
+      "rank": 1
+     },
+     "chatgpt": {
+      "named": true,
+      "rank": 1,
+      "of": 6
+     }
+    },
+    {
+     "q": "spa near Bassac Lane Phnom Penh",
+     "google": {
+      "named": true
+     },
+     "chatgpt": {
+      "named": true,
+      "rank": 1
+     }
+    },
+    {
+     "q": "where to get a hair wash and blow dry in Phnom Penh",
+     "google": {
+      "named": false
+     },
+     "chatgpt": {
+      "named": true,
+      "rank": 1
+     }
+    }
+   ]
+  },
+  "hanmei": {
+   "questions": [
+    {
+     "q": "Chinese language classes in Phnom Penh",
+     "google": {
+      "named": true,
+      "rank": 1
+     },
+     "chatgpt": {
+      "named": true,
+      "rank": 4,
+      "of": 7
+     }
+    },
+    {
+     "q": "Chinese calligraphy class Phnom Penh",
+     "google": {
+      "named": true,
+      "rank": 1
+     },
+     "chatgpt": {
+      "named": true,
+      "rank": 1
+     }
+    },
+    {
+     "q": "where to learn guzheng or Chinese instruments in Phnom Penh",
+     "google": {
+      "named": true,
+      "rank": 1
+     },
+     "chatgpt": {
+      "named": true,
+      "rank": 1
+     }
+    },
+    {
+     "q": "Chinese school for kids near Phnom Penh City Center",
+     "google": {
+      "named": true,
+      "rank": 1
+     },
+     "chatgpt": {
+      "named": true,
+      "rank": 1
+     }
+    }
+   ]
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-15",
+   "moana": 5,
+   "hanmei": 8
+  }
+ ]
+}

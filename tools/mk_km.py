@@ -11,6 +11,7 @@ the run lists every sentence left in English. Khmer written by Claude, not proof
 import sys, os, re, json, html
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 D = json.load(open(os.path.join(SITE, 'tools/km_strings.json'), encoding='utf-8'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ai_vis; D.update(ai_vis.km_pairs(D))   # the sentences that carry the AI-visibility figures of the week (tools/ai_visibility.json)
 KEEP = re.compile(r'^(Atelier Penh|Fully Booked\.?|Han Mei Centre\.?|Moana Beauty Spa\.?|Phnom Penh|WhatsApp|Telegram|E-mail|Google AI Mode|ChatGPT|Vincent Chevalier|Get found\.|Get booked\.|Instagram|Facebook|V and B Brétigny|Reel: ASMR Stop Scroll|moanabeautyspa-phnompenh\.com|[a-z ]+ in Phnom Penh|[A-Za-z ]+ Phnom Penh( City Center)?|where to [a-z ]+|Skip|EN|FR|KM)$')
 WA, TG, MAIL = 'https://wa.me/33687723145', 'https://t.me/+33687723145', 'mailto:vincent@atelierpenh.com'
 URL = {'/': '/km/', '/fully-booked': '/km/fully-booked', '/start-a-project': '/km/contact', '/case-study-moana': '/km/case-study-moana', '/case-study-han-mei': '/km/case-study-han-mei'}

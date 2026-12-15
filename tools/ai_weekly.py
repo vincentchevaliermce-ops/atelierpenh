@@ -26,6 +26,7 @@ for c, k in V.CL.items():
 run = lambda *a: subprocess.run([sys.executable, '-I', *a], cwd=SITE, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1]
 for mode in ('home', 'lab', 'fr'): print(run('tools/mk_home.py', '.', mode))
 print(run('tools/mk_km.py', '.'))
+print(run('tools/mk_launch.py', '.'))   # the launch counter, always last
 # what must now be on the pages
 rd = lambda f: open(os.path.join(SITE, f), encoding='utf-8').read()
 for c, k in V.CL.items():

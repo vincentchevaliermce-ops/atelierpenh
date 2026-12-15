@@ -2,6 +2,7 @@
 Same head, header, hero text and footer; the map of Phnom Penh behind everything; the old sections folded into the steps on the map.
 index.html and lab.html are generated: edit home-classic.html (head, header, hero, footer, shared scripts) or this file (the map steps), then run
     python3 tools/mk_home.py . home && python3 tools/mk_home.py . lab && python3 tools/mk_home.py . fr
+then python3 tools/mk_km.py . and python3 tools/mk_launch.py . (the launch counter, always last)
 lab.html differs only by its title and by not being indexed. fr.html is built the same way from fr-classic.html;
 the English copy of the map steps is turned into French by the FRD list at the end of this file."""
 import re, sys, os

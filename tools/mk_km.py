@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Atelier Penh · the Khmer pages (15 Dec 2026). Vincent, 11 h 27 and 11 h 42: Khmer goes public without a native proofreading,
 for the path that sells (home with the map, contact, the two case studies), no free check on the Khmer home, all four pages at once.
-Run from the site root, after tools/mk_home.py:   python3 tools/mk_km.py .
+Run from the site root, after tools/mk_home.py:   python3 tools/mk_km.py . Then run tools/mk_launch.py (launch counter).
   km/index.html and km.html          from index.html (the map home): the pin search, the free check and the form are kept in the page but hidden
   km/case-study-moana.html, km/case-study-han-mei.html   from the English case studies
   km/contact.html                    from its own short template below

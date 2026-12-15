@@ -110,7 +110,7 @@
 (function () {
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   var fr = document.documentElement.lang === 'fr';
-  var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = fr ? 'Voir le cas →' : 'View the case →'; document.body.appendChild(cur);
+  var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = document.documentElement.lang === 'km' ? 'មើលករណីសិក្សា →' : fr ? 'Voir le cas →' : 'View the case →'; document.body.appendChild(cur);
   var pv = document.createElement('div'); pv.className = 'wprev'; pv.setAttribute('aria-hidden', 'true'); pv.innerHTML = '<img alt="">'; document.body.appendChild(pv);
   var x = 0, y = 0, raf = 0;
   function draw() { raf = 0; cur.style.left = x + 'px'; cur.style.top = y + 'px'; pv.style.left = x + 'px'; pv.style.top = y + 'px'; }

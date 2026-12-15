@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var stage = document.querySelector('.pp-stage'), mapBox = stage && stage.querySelector('.pp-map'), sec = document.querySelector('.ppmap'); if (!stage || !mapBox || !sec) return;
-  var FR = /^fr/i.test(document.documentElement.lang || ''), FREEZE = /[?&]czfreeze/.test(location.search);
+  var FR = /^fr/i.test(document.documentElement.lang || ''), KM = /^km/i.test(document.documentElement.lang || ''), FREEZE = /[?&]czfreeze/.test(location.search);
   function qs(k) { var m = location.search.match(new RegExp('[?&]' + k + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : null; }
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -13,6 +13,7 @@
         brief0: 'Bonjour Vincent, j’aimerais parler d’un projet.', hi: 'Bonjour Vincent, je suis {n}', frm: ' de {b}', for_: 'Bonjour Vincent, je vous écris pour {b}', hello: 'Bonjour Vincent', ask: 'J’aimerais mettre mon commerce sur la carte.', proj: 'Projet', budg: 'Budget', time: 'Échéance', addr: 'Adresse', map: 'Carte', sep: ' : ', subj: 'Projet', copied: 'Message copié : collez-le dans Telegram.' }
              : { you: 'Your business', rev: ' reviews', near: 'Near ', tap: 'Position picked on the map', none: 'Not found. Tap the map where you are.', net: 'The search is not answering. Tap the map where you are.', water: 'That point is in the water. Tap the map a little further.', far: 'That is outside this map. Write to me directly: I travel.', hint: 'Not listed? Tap the map where you are.', landed: 'You are on the map. Nobody sees you yet.', needName: 'The name of your business, as your customers know it.', checking: 'Looking you up on the web, the way a customer would.', checked: 'Your check is ready. Send it to me: I reply the same day.', sum: 'Live check on atelierpenh.com', scoreT: ['Almost invisible. Everything is to build, and it goes fast.', 'Some basics, but customers struggle to find you.', 'Well started. A few links are costing you customers.', 'Solid. What is left is to connect it all.'], lit: 'This is what Fully Booked switches on around you.',
         brief0: 'Hello Vincent, I\'d like to talk about a project.', hi: 'Hello Vincent, I\'m {n}', frm: ' from {b}', for_: 'Hello Vincent, I\'m writing for {b}', hello: 'Hello Vincent', ask: 'I\'d like to put my business on the map.', proj: 'Project', budg: 'Budget', time: 'Timing', addr: 'Address', map: 'Map', sep: ': ', subj: 'Project', copied: 'Message copied: paste it in Telegram.' };
+  if (KM) { L.rev = ' ការវាយតម្លៃ'; L.you = 'អាជីវកម្មរបស់អ្នក'; }   /* the Khmer pages (tools/mk_km.py) have no pin search: only these two show */
   var steps = [].slice.call(sec.querySelectorAll('.pp-step')), hero = document.querySelector('.pp-hero'), chain = document.querySelector('.chain'), clients = window.AP_CLIENTS || [];
   var gl = null, cur = '', auto = 0, YOU = { k: -1, lat: null, lng: null, label: '', sub: '', pinned: false, lit: false };
   function wide() { return window.innerWidth > 820; }
@@ -177,7 +178,7 @@
   function chipFor(c, k) { var d = document.createElement('div'); d.className = 'pp-chip'; d.innerHTML = '<span><b>' + esc(c.name) + '</b>' + (c.rating ? '<i>★ ' + (FR ? String(c.rating).replace('.', ',') : c.rating) + (c.reviews ? ' · ' + c.reviews + L.rev : '') + '</i>' : '') + '</span>';
     d.addEventListener('click', function () { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: wide() ? 'center' : 'end' }); }); mapBox.appendChild(d); return d; }
   function start() { try { var W = window.AP_W, items = clients.map(function (c, k) { var w = W(c.lat, c.lng); return { c: c, x: w[0], z: w[1], chip: chipFor(c, k) }; }); items.push({ you: true, x: 0, z: 0, chip: youChip });
-      var HM = window.AP_HOME, marks = []; if (HM) { var hw = W(HM.lat, HM.lng), hd = document.createElement('div'); hd.className = 'pp-chip home'; hd.innerHTML = '<span><b>' + esc(HM.name) + '</b><i>' + esc(FR ? HM.noteFr : HM.note) + '</i></span>'; mapBox.appendChild(hd); marks.push({ x: hw[0], z: hw[1], el: hd }); }
+      var HM = window.AP_HOME, marks = []; if (HM) { var hw = W(HM.lat, HM.lng), hd = document.createElement('div'); hd.className = 'pp-chip home'; hd.innerHTML = '<span><b>' + esc(HM.name) + '</b><i>' + esc(KM ? 'ស្ទូឌីយោ · ផ្លូវ 312' : FR ? HM.noteFr : HM.note) + '</i></span>'; mapBox.appendChild(hd); marks.push({ x: hw[0], z: hw[1], el: hd }); }
       gl = window.APCity3D.create({ box: mapBox, items: items, marks: marks, mode: 'site', onReady: function () { stage.classList.add('is-on'); },
         onPin: function (k) { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: wide() ? 'center' : 'end' }); },
         onLand: function () { say(L.landed); } });
@@ -188,7 +189,7 @@
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   function boot() { if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 300); return; }
-    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=6', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
+    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=7', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();
 /* the film under the hero: fetched only when it comes on screen, the small file on a phone, then it plays without sound, in a loop */

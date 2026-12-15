@@ -175,3 +175,11 @@ html.copen.copen-out body>*:not(#apCase){visibility:visible}
 #apCase .hxm-chip b{font-size:clamp(15px,1.6vw,22px)}#apCase .hxm-chip i{font-size:clamp(12px,1.2vw,16px)}
 #apCaseSkip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:3;font:600 14px/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;color:#F4EEE6;background:rgba(244,238,230,.08);border:1px solid rgba(244,238,230,.32);border-radius:999px;padding:12px 18px;cursor:pointer}
 html.copen-out #apCaseSkip{visibility:hidden}
+/* a third language in the switch (the pages that have a Khmer twin, 15 Dec 2026): on a phone it lists only the other two, so the header keeps its single row */
+@font-face{font-family:"AP Km";src:url(/fonts/km-switch.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+1780-17FF}   /* the five glyphs of the word ខ្មែរ, 2 KB: the link reads the same on every device */
+.lang a[lang=km]{font-family:"AP Km","Noto Sans Khmer",sans-serif;letter-spacing:0}
+@media(max-width:760px){header nav .lang.l3 [aria-current]{display:none}header nav .lang.l3 a{padding-inline:5px}}
+@media(max-width:400px){header nav .lang.l3 + .btn.cta{padding:.45em .8em;font-size:.84rem}}
+/* phones 360 wide: the drawn logo (14 Dec) no longer shrank, so the button fell under it and the header took three rows */
+@media(max-width:400px){header.top .logo svg{height:19px}}
+@media(max-width:380px){header.top .logo svg{height:18px}header nav .opt{font-size:.8rem;white-space:nowrap;flex:1 1 auto}}

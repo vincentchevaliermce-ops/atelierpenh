@@ -15,7 +15,8 @@
 
   function create(O) {
     var THREE = window.THREE, PP = window.AP_PP; if (!THREE || !PP) throw new Error('no three / no map data');
-    var box = O.box, items = O.items, FREEZE = /[?&]czfreeze/.test(location.search), FR = /^fr/i.test(document.documentElement.lang || '');
+    var box = O.box, items = O.items, FREEZE = /[?&]czfreeze/.test(location.search), FR = /^fr/i.test(document.documentElement.lang || ''), KM = /^km/i.test(document.documentElement.lang || '');
+    var KMN = KM ? {'Tonle Sap': 'ទន្លេសាប', 'Mekong': 'ទន្លេមេគង្គ', 'Bassac': 'ទន្លេបាសាក់', 'Daun Penh': 'ដូនពេញ', 'BKK1': 'បឹងកេងកង 1', 'Tonle Bassac': 'សង្កាត់ទន្លេបាសាក់', 'Toul Kork': 'ទួលគោក', 'Chroy Changvar': 'ជ្រោយចង្វារ', 'Russian Market': 'ផ្សារទួលទំពូង', 'Koh Pich': 'កោះពេជ្រ', 'Boeung Kak': 'បឹងកក់', '7 Makara': '7 មករា', 'Chamkar Mon': 'ចំការមន', 'Sen Sok': 'សែនសុខ', 'Russey Keo': 'ឫស្សីកែវ', 'Mean Chey': 'មានជ័យ', 'Chbar Ampov': 'ច្បារអំពៅ', 'Pou Senchey': 'ពោធិ៍សែនជ័យ', 'Wat Phnom': 'វត្តភ្នំ', 'Central Market': 'ផ្សារធំថ្មី', 'Royal Palace': 'ព្រះបរមរាជវាំង', 'Independence Monument': 'វិមានឯករាជ្យ', 'Olympic Stadium': 'ពហុកីឡដ្ឋានអូឡាំពិក', 'Riverside': 'មាត់ទន្លេ', 'Airport': 'ព្រលានយន្តហោះ'} : null;   /* the names of the city on a Khmer page; a name that is not here stays as it is */
     var mobile = Math.min(window.innerWidth, window.innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);
     var cv = document.createElement('canvas'); cv.className = 'pp-gl'; cv.setAttribute('aria-hidden', 'true');
     var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' });
@@ -175,7 +176,7 @@
 
     /* ---------- the names of the city ---------- */
     var marks = O.marks || [];
-    var names = (PP.places || []).map(function (a) { var w = window.AP_W(a.lat, a.lng), t = FR ? a.fr : a.n; return { a: a, x: w[0], z: w[1], el: label('ppl ppl-' + a.k, a.k === 2 ? '<i></i><span></span>' : '<span></span>'), w: t.length * (a.k === 1 ? 8.6 : 7) + (a.k === 2 ? 16 : 0), on: false, t: t }; });
+    var names = (PP.places || []).map(function (a) { var w = window.AP_W(a.lat, a.lng), t = KMN ? KMN[a.n] || a.n : FR ? a.fr : a.n; return { a: a, x: w[0], z: w[1], el: label('ppl ppl-' + a.k, a.k === 2 ? '<i></i><span></span>' : '<span></span>'), w: t.length * (KMN ? 6 : a.k === 1 ? 8.6 : 7) + (a.k === 2 ? 16 : 0), on: false, t: t }; });
     var BX = [];   /* the boxes of the chips and call-outs on screen this frame: a place name never sits under one of them */
     names.forEach(function (n) { n.el.querySelector('span').textContent = n.t; }); names.sort(function (a, b) { return (a.a.k === 1 ? 0 : a.a.k === 0 ? 1 : 2) * 100 + a.a.r - ((b.a.k === 1 ? 0 : b.a.k === 0 ? 1 : 2) * 100 + b.a.r); });
 

@@ -149,7 +149,7 @@ m = re.search(r'<main[^>]*>', s); assert m; s = s[:m.end()] + tr(STAGE) + s[m.en
 if MODE == 'fr': assert s.count('<p class="pp-cue">Scroll</p>') == 1; s = s.replace('<p class="pp-cue">Scroll</p>', '<p class="pp-cue">Défiler</p>')
 
 # ---------- scripts ----------
-s = re.sub(r'<script src="/js/brief\.js[^"]*"[^>]*></script>', '<script src="/js/ap-gkey.js?v=1" defer></script><script src="/js/ap-google.js?v=1" defer></script><script src="/js/ap-audit.js?v=5" defer></script><script src="/js/ap-site.js?v=11" defer></script>', s, count=1)
+s = re.sub(r'<script src="/js/brief\.js[^"]*"[^>]*></script>', '<script src="/js/ap-gkey.js?v=1" defer></script><script src="/js/ap-google.js?v=1" defer></script><script src="/js/ap-audit.js?v=5" defer></script><script src="/js/ap-site.js?v=12" defer></script>', s, count=1)
 # 15 Dec 2026, 0 h 47, Vincent: "on va virer la roue du site". The wheel section and its script leave the page;
 # the 3D rings around each business stay for now (his "a voir").
 i, j = cut('<section class="chain">', '</section>'); s = s[:i] + s[j:]

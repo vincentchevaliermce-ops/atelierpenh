@@ -40,8 +40,7 @@ hero = hero.replace('</div></div></section>', '<p class="pp-cue">Scroll</p></div
 DEAL = ('/offre-fully-booked', '1 000 $ la première année', 'En ligne en 14 jours', 'Aperçu gratuit d’abord') if MODE == 'fr' else ('/fully-booked', '$1,000 the first year', 'Live in 14 days', 'Free preview first')
 assert hero.count('</h1>') == 1; hero = hero.replace('</h1>', '</h1><p class="pp-deal"><a href="%s"><b>Fully Booked</b><span>%s</span><span>%s</span><span>%s</span><i aria-hidden="true">→</i></a></p>' % DEAL, 1)
 hero, n = re.subn(r'<a class="btn" href="/(?:fully-booked|offre-fully-booked)">[^<]*</a>', '', hero); assert n == 1, n
-LX = 'Stratégie de marque, logo et charte, sites et applis, avis Google, réseaux sociaux et publicité.' if MODE == 'fr' else 'Brand strategy, logo and guidelines, websites and apps, Google reviews, social media and ads.'
-assert hero.count(LX) == 1; hero = hero.replace(LX, '<span class="pp-lx">' + LX + '</span>', 1)   # hidden on phones only: the title, the offer and the button must fit the first screen
+# 15 Dec 2026, 11 h 19, Vincent: the promise instead of the list of services (the sources carry it).
 s = s[:i] + hero + s[j:]
 i, j = cut('<section class="roi">', '</section>'); s = s[:i] + s[j:]
 

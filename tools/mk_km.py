@@ -83,6 +83,7 @@ def write(path, s):
 
 # ---------- the home with the map ----------
 s = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
+s = re.sub(r'<div class="pp-then".*?</ul><a [^>]*>[^<]*</a></div>', '', s, count=1, flags=re.S)   # Fully On and Fully Back: not presented in Khmer yet
 s = head(s, D['Atelier Penh · Advertising agency in Phnom Penh'], D['Atelier Penh, advertising agency in Phnom Penh: brand strategy, logo and guidelines, websites and apps, social media, Meta and Google ads.'], '/km/', '/', '/fr')
 i, j = main_of(s); m = s[i:j]
 a = m.index('<article class="pp-step" data-ch="you"'); b = m.index('<div class="pp-card pp-you">', a) + len('<div class="pp-card pp-you">'); c = m.index('</div></article>', b)

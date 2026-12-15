@@ -479,5 +479,7 @@
     camera.aspect = W / H; camera.fov = lp(62, 40, sg(W / H, .6, 1.25)); camera.updateProjectionMatrix(); mComp.uniforms.uRes.value.set(pw, ph); layout();
     var ps = ph / 900; [window.__lampMat, redPts, embM, cuM, PASS.m, FLOW.m].forEach(function (m) { if (m) m.uniforms.uScale.value = ps; });
   }
-  window.APIntro3D = { setLang: function () {}, frame: frame, fit: fit, DUR: T.DUR, END: T.end, pinXY: function () { return [(LX + D.pin.cx * LK) / DPR, (LY + D.pin.cy * LK) / DPR]; } };
+  window.APIntro3D = { setLang: function () {}, frame: frame, fit: fit, DUR: T.DUR, END: T.end, pinXY: function () { return [(LX + D.pin.cx * LK) / DPR, (LY + D.pin.cy * LK) / DPR]; },
+    /* where the eye of the 3D pin is on screen right now (CSS px): the short intro opens the page through it */
+    pin3dXY: function () { camera.updateMatrixWorld(); var p = proj(0, PIN_H * PIN_SC * .74, 0); return [p[0] / DPR, p[1] / DPR]; } };
 })();

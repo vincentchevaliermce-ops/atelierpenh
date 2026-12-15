@@ -1,4 +1,6 @@
-/* Atelier Penh · plays the 3D intro once, then opens the screen through the pin. */
+/* Atelier Penh · plays the 3D intro once, then opens the screen through the pin.
+   Short cut, 2.85 s in all (decision of 15 Dec 2026: three seconds at most, everywhere): the pin lands, five stars, the streets light up,
+   then the page opens through the eye of the pin. The logo and the line are not replayed: the page shows them right after. */
 (function () {
   'use strict';
   var html0 = document.documentElement;
@@ -8,7 +10,9 @@
   var TRIAL = !!window.AP_TRIAL, kids = [document.getElementById('apIntroC'), document.getElementById('apIntroO')];
   A.fit(); window.addEventListener('resize', A.fit);
   var q = location.search.match(/[?&]introt=([\d.]+)/), FZ = q ? +q[1] : null;
-  var t0 = performance.now(), END = A.END, OPEN = 1.1, opening = false, tOpen = 0, done = false, ox = 0, oy = 0, guard = 0;
+  var t0 = performance.now(), PLAY = 1.95, OPEN = .9, opening = false, tOpen = 0, done = false, ox = 0, oy = 0, guard = 0;
+  /* seconds since the start -> time on the film's own clock: the landing almost at speed, the rise of the city fast, then it settles */
+  function clock(el) { return el < .3 ? 1.95 + el / .3 * .5 : el < 1.75 ? 2.45 + (el - .3) / 1.45 * 4 : 6.45 + Math.min(1.4, el - 1.75) * .75; }
   function finish() {
     if (done) return; done = true; clearTimeout(guard);
     try { if (!TRIAL) sessionStorage.setItem('apIntro', '1'); } catch (e) {}
@@ -17,15 +21,15 @@
     ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, onAny, true); }); window.removeEventListener('resize', A.fit);
     if (ov) ov.remove(); if (ring) ring.remove();
   }
-  function open(now) { if (opening) return; opening = true; tOpen = now; var p = A.pinXY(); ox = p[0]; oy = p[1]; html.classList.add('intro-out'); }
-  function skip() { if (opening || done || FZ != null) return; var now = performance.now(); t0 = now - END * 1000; open(now); }
+  function open(now) { if (opening) return; opening = true; tOpen = now; var p = A.pin3dXY ? A.pin3dXY() : A.pinXY(); ox = isFinite(p[0]) ? Math.max(0, Math.min(innerWidth, p[0])) : innerWidth / 2; oy = isFinite(p[1]) ? Math.max(0, Math.min(innerHeight, p[1])) : innerHeight * .45; html.classList.add('intro-out'); }
+  function skip() { if (opening || done || FZ != null) return; var now = performance.now(); t0 = now - PLAY * 1000; try { A.frame(clock(PLAY)); } catch (e) {} open(now); }
   function onAny(e) { if (e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) return; skip(); }
   ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.addEventListener(ev, onAny, { capture: true, passive: true }); });
   ov.addEventListener('click', function (e) { if (e.target !== skipB) skip(); }); if (skipB) skipB.addEventListener('click', skip);
   function loop(now) {
     if (done) return;
-    var t = FZ != null ? FZ : (now - t0) / 1000;
-    if (!opening && FZ == null && t >= END) open(now);
+    var el = (now - t0) / 1000, t = FZ != null ? FZ : clock(el);
+    if (!opening && FZ == null && el >= PLAY) open(now);
     try { A.frame(Math.min(t, A.DUR)); } catch (e) { finish(); return; }
     if (opening) {
       var u = Math.min(1, (now - tOpen) / 1000 / OPEN), e = u * u * u * (u * (6 * u - 15) + 10);
@@ -40,8 +44,8 @@
   function start() {
     done = false; opening = false; t0 = performance.now(); html.classList.remove('intro-out'); html.classList.add('intro');
     ov.style.webkitMaskImage = ov.style.maskImage = ''; kids.forEach(function (k) { k.style.transform = ''; }); if (ring) ring.style.opacity = '0';
-    A.fit(); if (FZ == null) guard = setTimeout(finish, 20000); requestAnimationFrame(loop);
+    A.fit(); if (FZ == null) guard = setTimeout(finish, 6000); window.APIntroOn = 1; requestAnimationFrame(loop);
   }
-  window.APIntroReplay = start; start();
+  window.APIntroReplay = start; if (!html.classList.contains('intro') && !TRIAL) throw new Error('intro called off'); start();
   } catch (e) { html0.classList.remove('intro', 'intro-out'); var o = document.getElementById('apIntro'), g = document.getElementById('apIntroRing'); if (o) o.remove(); if (g) g.remove(); }
 })();

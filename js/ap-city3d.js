@@ -88,6 +88,7 @@
           'totalEmissiveRadiance += vec3(1., .7, .36) * wSide * wOn * wMask * (.5 + .7 * wr) + vec3(.855, .254, .033) * ppPool * .04;'].join('\n')); };
     var blocks = new THREE.InstancedMesh(bg, blockM, NB), D = new THREE.Object3D(), tc = new THREE.Color(), BM = [], ZERO = new THREE.Matrix4().makeScale(0, 0, 0), hidden = {};
     for (i = 0; i < NB; i++) { var o = i * 6; D.position.set(I16[o] / 400, 0, I16[o + 1] / 400); D.rotation.set(0, -I16[o + 5] / 10000, 0); D.scale.set(I16[o + 2] / 2000, I16[o + 4] / 4000, I16[o + 3] / 2000); D.updateMatrix(); BM.push(D.matrix.clone()); blocks.setMatrixAt(i, D.matrix); var g0 = .78 + R() * .5; tc.setRGB(g0, g0, g0); blocks.setColorAt(i, tc); }
+    if (mobile && PP.n0) blocks.count = Math.min(NB, PP.n0 + 2600);   /* the outer districts added by tools/pp_extend.py come nearest first: a phone draws half of them */
     blocks.castShadow = true; blocks.receiveShadow = true; scene.add(blocks);
     /* a pin keeps its foot and the track of its wheel free of buildings */
     function clear(id, x, z, r0, r1, r2) { var hd = hidden[id] || (hidden[id] = []), q; for (q = 0; q < hd.length; q++) blocks.setMatrixAt(hd[q], BM[hd[q]]); hd.length = 0;
@@ -115,7 +116,8 @@
     var MR = .8, MD = .15, PH = .86, MY = PH + MR + .3, PSC = PH / 75, ringG = new THREE.RingGeometry(.36, .41, 96), ringBaseM = new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, .09, .012), transparent: true, opacity: .9, depthWrite: false });
     var waveG = new THREE.RingGeometry(.93, 1, 96);
     /* the wheel: the same track of dark glass with two rails of light as the circle of the home page, in seven links */
-    var WR1 = 1.62, WR2 = 2.14, WRM = (WR1 + WR2) / 2, wheelG = (function (segs) { var PF = [[WR1, -.3], [WR1, -.035], [WR1 + .035, 0], [WR2 - .035, 0], [WR2, -.035], [WR2, -.3]], pos = [], nor = [], ab = [], idx = [], e, q, a, v = 0;
+    var WR1 = 1.22, WR2 = 1.62,   /* a quarter smaller on 15 Dec 2026: the circles around the pins were too wide */
+         WRM = (WR1 + WR2) / 2, wheelG = (function (segs) { var PF = [[WR1, -.3], [WR1, -.035], [WR1 + .035, 0], [WR2 - .035, 0], [WR2, -.035], [WR2, -.3]], pos = [], nor = [], ab = [], idx = [], e, q, a, v = 0;
       for (e = 0; e < 5; e++) { var p0 = PF[e], p1 = PF[e + 1], dr = p1[0] - p0[0], dy = p1[1] - p0[1], ln = Math.hypot(dr, dy), top = e === 2; dr /= ln; dy /= ln;
         for (q = 0; q <= segs; q++) { a = q / segs * TAU; var rx = Math.sin(a), rz = Math.cos(a), nx = -dy * rx, ny = dr, nz = -dy * rz, t = q / segs;
           pos.push(p0[0] * rx, p0[1], p0[0] * rz, p1[0] * rx, p1[1], p1[0] * rz); nor.push(nx, ny, nz, nx, ny, nz);
@@ -234,7 +236,7 @@
               if (!clear(0)) { var a0 = 0, a1 = 4; for (var it = 0; it < 10; it++) { var mid = (a0 + a1) / 2; if (clear(mid)) a1 = mid; else a0 = mid; } lift = Math.max(lift, a1); } } }
           p.lift = p.lift == null || FREEZE ? lift : p.lift + (lift - p.lift) * (1 - Math.exp(-dt * 6));
           p.med.position.y = MY + p.lift + .07 * Math.sin(t * 1.3 + k * 2.1); }
-        if (p.wave >= 0) { p.wave += dt / 1.1; if (p.wave >= 1) { p.wave = -1; p.wv.visible = false; } else { p.wv.visible = true; p.wv.scale.setScalar(.3 + 5.2 * (1 - Math.pow(1 - p.wave, 3))); p.wm.opacity = .9 * (1 - p.wave) * (1 - p.wave); } }
+        if (p.wave >= 0) { p.wave += dt / 1.1; if (p.wave >= 1) { p.wave = -1; p.wv.visible = false; } else { p.wv.visible = true; p.wv.scale.setScalar(.3 + 2.6 * (1 - Math.pow(1 - p.wave, 3)));   /* the wave of a landing pin stops just past its wheel (was twice as wide) */ p.wm.opacity = .9 * (1 - p.wave) * (1 - p.wave); } }
         /* the small ring under a pin, and the wheel that opens out of it when the pin is in focus */
         p.show += ((p.showT) - p.show) * (1 - Math.exp(-dt * 4.2)); if (FREEZE) p.show = p.showT; var sh = p.show, lit = 0;
         for (n = 0; n < 7; n++) { var sd = p.segT[n] - p.seg[n]; p.seg[n] += Math.sign(sd) * Math.min(Math.abs(sd), dt * (sd > 0 ? 1.5 : 4)); if (FREEZE) p.seg[n] = p.segT[n]; lit += p.seg[n]; }
@@ -243,7 +245,7 @@
           var want = cam.az - p.act / 7 * TAU, dr = want - p.rot; dr -= Math.round(dr / TAU) * TAU; p.rot += dr * (1 - Math.exp(-dt * 5)); if (FREEZE) p.rot = want; p.wh.rotation.y = p.rot;
           p.glow += ((p.glowT || 0) - p.glow) * Math.min(1, dt * 3); p.U.uGlow.value = p.glow + .5 * (p.flash || 0); p.U.uAct.value = p.actOn === false ? -9 : ((Math.round(p.act) % 7) + 7) % 7; }
         /* light spills on the streets around a pin, as far as its wheel is lit */
-        if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw, 3.0 + 1.2 * (p.flash || 0)); }
+        if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw, 2.3 + .9 * (p.flash || 0)); }
         /* the labels follow */
         var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .1 + (p.lift || 0) : PH + .22) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); var cxp = (V.x * .5 + .5) * W, cyp = (-V.y * .5 + .5) * H - 13; chip.style.transform = 'translate3d(' + cxp.toFixed(1) + 'px,' + cyp.toFixed(1) + 'px,0) translate(-50%,-100%)';
           chip.classList.toggle('is-v', a > .6 && V.z < 1 && !p.hideChip && p.dim < .5); chip.classList.toggle('mini', sh > .3 && !p.you && !p.med); if (p.med && sh > .3) chip.classList.remove('is-v'); chip.classList.toggle('on', hov === k);

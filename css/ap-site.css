@@ -234,3 +234,26 @@ body.pp-body .chain{background:#0B1A19;z-index:1}
 @media(prefers-reduced-motion:reduce){.pp-cue::before{animation:none}.pp-gl{transition:none}}
 
 .pp-src a{color:#C9D4D0;text-decoration:underline;text-underline-offset:2px}
+
+/* the offer in one line, under the title (15 Dec 2026) */
+.pp-deal{margin:20px 0 0}
+.pp-deal a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:11px 16px 11px 15px;border-radius:14px;border:1px solid rgba(238,138,51,.5);background:rgba(10,27,25,.66);color:#F4EEE6;text-decoration:none;font:600 15px/1.25 var(--f-display);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .25s var(--ease-out),background .25s var(--ease-out)}
+.pp-deal b{color:#EE8A33;font-weight:700}
+.pp-deal span{position:relative;padding-left:14px}
+.pp-deal span::before{content:"";position:absolute;left:0;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:rgba(233,239,234,.5)}
+.pp-deal i{font-style:normal;color:#EE8A33;transition:transform .25s var(--ease-out)}
+.pp-deal a:hover{border-color:#EE8A33;background:rgba(10,27,25,.86)}
+.pp-deal a:hover i{transform:translateX(3px)}
+.pp-hero .pp-deal+.lede{margin-top:18px}
+/* who is behind the map */
+.pp-city .pp-me{display:flex;gap:14px;align-items:center;margin:22px 0 0;max-width:470px;font-size:15px;line-height:1.45}
+.pp-me img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(238,138,51,.75);box-shadow:0 6px 22px rgba(0,0,0,.5)}
+.pp-me b{display:block;margin-bottom:2px;color:#F4EEE6;font:600 15px/1.35 var(--f-display)}
+.pp-me a{color:#EE8A33;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:820px){.pp-deal{margin-top:14px}.pp-deal a{font-size:14px;gap:4px 12px;padding:10px 13px}.pp-lx{display:none}.pp-city .pp-me{font-size:14.5px}}
+
+/* a still image of the map, shown at once behind the page; the live 3D map fades in over it when it is ready (15 Dec 2026).
+   Made by tools/mk_still.py: make it again when a client is added or the look of the map changes. */
+html.pp-day .pp-stage{background:#0A1B19 url(/img/pp/still-day-d.webp?v=1) center/cover no-repeat}
+html.pp-night .pp-stage{background:#0A1B19 url(/img/pp/still-night-d.webp?v=1) center/cover no-repeat}
+@media(max-width:820px){html.pp-day .pp-stage{background-image:url(/img/pp/still-day-m.webp?v=1)}html.pp-night .pp-stage{background-image:url(/img/pp/still-night-m.webp?v=1)}}

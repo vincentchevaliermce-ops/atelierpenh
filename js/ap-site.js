@@ -85,7 +85,7 @@
   function sync() { var b = $('f-biz'); if (b && bizIn) { b.value = bizIn.value; touched = true; upd(); } }
   if (bizIn) bizIn.addEventListener('input', sync);
   if (kinds) kinds.addEventListener('click', function (e) { var b = e.target.closest('[data-kind]'); if (!b) return; CHK.kind = b.getAttribute('data-kind'); CHK.kindLabel = b.textContent; [].slice.call(kinds.children).forEach(function (x) { x.classList.toggle('sel', x === b); }); });
-  if (demoEl && AU && AU.demo) demoEl.hidden = false;
+  if (demoEl && AU && AU.demo) { demoEl.textContent = demoEl.getAttribute('data-t') || ''; demoEl.hidden = false; }   /* the words are written only when the demo is on: a reader of the page source must not take the real check for a sample */
   function setLine(li, st, v, sub, src) { var d = li.querySelector('div'), t = d.querySelector('span'); d.innerHTML = ''; d.appendChild(t); li.className = st === 'load' ? 'load act' : 'st-' + st + (st === 'ok' || st === 'weak' ? ' on' : '');
     var a = document.createElement(st === 'ok' || st === 'weak' ? 'strong' : 'em'); a.textContent = v; d.appendChild(a);
     if (sub || src) { var sm = document.createElement('small'); if (sub) sm.appendChild(document.createTextNode(sub)); if (src) { if (sub) sm.appendChild(document.createTextNode(' · ')); var l = document.createElement('a'); l.href = src; l.target = '_blank'; l.rel = 'noopener nofollow'; l.textContent = AU.T.src; sm.appendChild(l); } d.appendChild(sm); } }
@@ -188,6 +188,6 @@
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   function boot() { if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 300); return; }
-    var go = function () { load('/js/ap-pp.js?v=1', function () { load('/js/ap-city3d.js?v=5', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
+    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=6', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();

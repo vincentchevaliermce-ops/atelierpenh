@@ -28,11 +28,11 @@
   function segs(step) { return links(step).map(function (li) { return li.classList.contains('on') ? 1 : 0; }); }
   function clientStep(k) { return steps.filter(function (s) { return s.getAttribute('data-ch') === 'client' && +s.getAttribute('data-k') === k; })[0]; }
   function shotFor(id) { var c = gl.city, w = wide();
-    if (id === 'hero') return w ? { x: c.x, z: c.z, y: .3, d: c.d, az: -.3, el: .62, ox: .23, oy: .03 } : { x: c.x, z: c.z, y: .3, d: c.d * .98, az: -.22, el: .7, ox: 0, oy: .02 };
-    if (id === 'city') return w ? { x: c.x, z: c.z, y: .3, d: c.d * .9, az: -.16, el: .88, ox: .17, oy: 0 } : { x: c.x, z: c.z, y: .3, d: c.d * .92, az: -.1, el: .92, ox: 0, oy: .02 };
-    if (id === 'offer') return w ? { x: c.x, z: c.z, y: .3, d: c.d * 1.12, az: .16, el: 1.0, ox: .17, oy: 0 } : { x: c.x, z: c.z, y: .3, d: c.d * 1.08, az: .14, el: 1.02, ox: 0, oy: .02 };
-    if (id === 'you') return YOU.pinned ? { k: YOU.k, d: w ? 13 : 11.5, az: -.3, el: .62, ox: w ? .17 : 0, oy: w ? 0 : .05, y: .7 } : { x: c.x + .6, z: c.z + .4, y: .3, d: c.d * (w ? .82 : .86), az: -.04, el: 1.12, ox: w ? .17 : 0, oy: 0 };
-    return { k: +id.slice(1), d: w ? 13 : 11.5, az: -.34, el: .6, ox: w ? .17 : 0, oy: w ? 0 : .05, y: .7 }; }
+    if (id === 'hero') return w ? { x: c.x - 1.5, z: c.z + 1, y: 0, d: 22, az: -.34, el: .46, ox: .13, oy: -.1 } : { x: c.x, z: c.z + 1, y: 0, d: window.innerWidth < 560 ? 58 : 42, az: -.34, el: .62, ox: 0, oy: -.17 };
+    if (id === 'city') return { x: c.x, z: c.z, y: 0, d: w ? 30 : 40, az: -.1, el: .8, ox: w ? .08 : 0, oy: -.14 };
+    if (id === 'offer') return { x: c.x + .5, z: c.z + 1, y: 0, d: w ? 25 : 34, az: .2, el: .44, ox: w ? .04 : 0, oy: -.1 };
+    if (id === 'you') return YOU.pinned ? { k: YOU.k, d: w ? 12.5 : 13, az: -.3, el: .55, ox: w ? .2 : 0, oy: w ? 0 : -.2, y: .8 } : { x: c.x, z: c.z, y: 0, d: w ? 26 : 34, az: -.06, el: 1.02, ox: w ? .16 : 0, oy: w ? 0 : -.2 };
+    return { k: +id.slice(1), d: w ? 10.5 : 12, az: id === 'c0' ? -.5 : .42, el: .36, ox: w ? .2 : 0, oy: w ? -.04 : -.14, y: .9 }; }
   function setAct(k, step, i, user) { var ls = links(step), li = ls[i]; if (!li) return; ls.forEach(function (x, n) { x.classList.toggle('act', n === i); });
     var on = li.classList.contains('on'), t = li.querySelector('span'), v = li.querySelector(on ? 'strong' : 'em');
     gl.wheel(k, { act: i, call: '<b>' + esc(v ? v.textContent : '') + '</b><i>' + esc(t ? t.textContent : '') + '</i>', callOff: !on });
@@ -40,21 +40,41 @@
   function play(k, step) { clearInterval(auto); var ls = links(step), i = Math.max(0, ls.findIndex(function (x) { return x.classList.contains('on'); })); setAct(k, step, i);
     if (!FREEZE) auto = setInterval(function () { i = (i + 1) % ls.length; setAct(k, step, i); }, 2600); }
   function enter(id) { if (!gl || id === cur) return; cur = id; clearInterval(auto); auto = 0;
-    gl.shot(shotFor(id));
-    clients.forEach(function (c, k) { var st = clientStep(k), mine = id === 'c' + k; gl.wheel(k, { show: mine || id === 'offer', segs: st ? segs(st) : [1, 1, 1, 1, 1, 1, 1], act: false, call: '', glow: id === 'offer' ? .5 : 0, nums: mine, dim: id === 'you' && YOU.pinned }); if (mine && st) play(k, st); });
+    gl.shot(shotFor(id)); gl.focus(id === 'you' && YOU.pinned ? YOU.k : /^c\d/.test(id) ? +id.slice(1) : -1); gl.torch(id === 'offer' || /^c\d/.test(id) || (id === 'you' && YOU.pinned) ? 0 : 1);
+    stage.classList.toggle('lx-names', id === 'you'); stage.classList.toggle('lx-quiet', id !== 'hero' && id !== 'you');
+    clients.forEach(function (c, k) { var st = clientStep(k), mine = id === 'c' + k; gl.wheel(k, { show: mine, segs: st ? segs(st) : [1, 1, 1, 1, 1, 1, 1], act: false, call: '', glow: id === 'offer' ? .5 : 0, nums: mine, dim: id === 'you' && YOU.pinned }); if (mine && st) play(k, st); });
     if (YOU.k >= 0) gl.wheel(YOU.k, { show: YOU.pinned && id === 'you' });
     gl.pick(id === 'you' ? tapped : null);
     steps.forEach(function (s) { s.classList.toggle('is-in', stepId(s) === id); }); }
   function stepId(s) { var ch = s.getAttribute('data-ch'); return ch === 'client' ? 'c' + s.getAttribute('data-k') : ch; }
   function card(s) { return s.querySelector('.pp-card') || s; }
-  function where() { var vh = window.innerHeight, w = wide(), y = vh * (w ? .64 : .74), r, i;
-    if (chain) { r = chain.getBoundingClientRect(); if (r.top < vh * (w ? .25 : .5) && r.bottom > vh * (w ? .9 : .56)) return 'off'; if (r.top >= vh * (w ? .25 : .5)) return 'hero'; }
-    else if (hero && hero.getBoundingClientRect().bottom > vh * .5) return 'hero';
-    r = card(steps[steps.length - 1]).getBoundingClientRect(); if (r.bottom < vh * (w ? .04 : .5)) return 'off';
-    for (i = steps.length - 1; i >= 0; i--) if (card(steps[i]).getBoundingClientRect().top <= y) return stepId(steps[i]);
-    return 'city'; }
+  /* ---------- lights on (16 Dec 2026): the city is dark, each client lights its district, then its pin opens on its own world;
+     the offer lights the whole city; the visitor lights theirs. Everything below follows the scroll, with or without the 3D map. */
+  var body = document.body, offerS = sec.querySelector('.lx-offer'), youS = sec.querySelector('[data-ch="you"]'), darkS = sec.querySelector('.lx-dark'), heroT = hero && hero.querySelector('.hx-t'), words = [], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, loopOn = 0;
+  (function split(n) { [].slice.call(n.childNodes).forEach(function (c) { if (c.nodeType === 1) return split(c); if (KM) { if (c.textContent.trim()) { var o = document.createElement('i'); o.className = 'lx-w'; o.textContent = c.textContent; words.push(o); n.replaceChild(o, c); } return; }
+    var f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function (t) { if (!t.trim()) { f.appendChild(document.createTextNode(t)); return; } var s = document.createElement('i'); s.className = 'lx-w'; s.textContent = t; words.push(s); f.appendChild(s); }); n.replaceChild(f, c); }); })(darkS.querySelector('h2'));
+  var WORLDS = [].slice.call(sec.querySelectorAll('.lx-client')).map(function (a) { return { a: a, k: +a.getAttribute('data-k'), pin: a.querySelector('.lx-pin'), w: a.querySelector('.lx-world'), wall: a.querySelector('.lx-wall'), intro: a.querySelector('.lx-intro'), vids: [].slice.call(a.querySelectorAll('video')), x: null }; });
+  WORLDS.forEach(function (o) { o.pin.addEventListener('focusin', function (e) { o.pin.scrollLeft = o.pin.scrollTop = 0; if (o.wall.contains(e.target)) { o.pin.scrollLeft = 0; var r = o.a.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top + (r.height - window.innerHeight) * .87); } }); });
+  function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function ez(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+  function lights() { var vh = window.innerHeight, vw = window.innerWidth, ink = false, full = false, cover = false, move = false, id = 'hero', i, r;
+    r = darkS.getBoundingClientRect(); var out = 1 - ez((vh * 1.02 - r.top) / (vh * .42)); if (heroT) { heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; } if (r.top < vh * .6) id = 'city';
+    var n = Math.round(cl((vh * .45 - r.top) / (r.height - vh * .9), 0, 1) * words.length); for (i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+    WORLDS.forEach(function (o) { var b = o.a.getBoundingClientRect(), vis = b.top < vh && b.bottom > 0; if (b.top < vh * .55) id = 'c' + o.k; var p = cl(-b.top / Math.max(1, b.height - vh), 0, 1), op = vis ? ez((p - .13) / .13) * (1 - ez((p - .9) / .1)) : 0;
+      var xy = gl ? gl.xy(o.k) : [vw * .7, vh * .45], x = cl(xy[0], 0, vw), y = cl(xy[1], 0, vh), R = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.02 * op;
+      o.w.style.visibility = op > 0 ? 'visible' : 'hidden'; o.w.style.clipPath = op >= 1 ? 'none' : 'circle(' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
+      o.intro.style.opacity = b.top > vh * .5 ? 0 : 1 - ez((p - .88) / .06);
+      if (vis) { var to = -(o.wall.scrollWidth - vw) * cl((p - .24) / .62, 0, 1); if (o.x == null || calm || FREEZE) o.x = to; else { o.x += (to - o.x) * .16; if (Math.abs(to - o.x) < .3) o.x = to; } o.wall.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px,0,0)'; move = true; } else o.x = null;
+      if (op > .985) cover = true; if (R > Math.hypot(vw * .93 - x, y - 36) && o.k === 0) { ink = true; full = R > Math.hypot(x - 40, y - 36); }
+      o.vids.forEach(function (v) { if (op > .2 && !calm) { if (!v.src) v.src = v.getAttribute('data-src'); if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } } else if (!v.paused) v.pause(); }); });
+    r = offerS.getBoundingClientRect(); if (r.top < vh * .5) id = 'offer'; var lit = id === 'offer' ? cl((vh * .5 - r.top) / (vh * 1.15), 0, 1) : 0; offerS.classList.toggle('lit', lit > .72 || !gl);
+    if (r.bottom < 0) cover = true; r = youS.getBoundingClientRect(); if (r.top < vh) cover = false; if (r.top < vh * .55) { id = 'you'; lit = 0; }
+    var bd = sec.querySelector('.lx-band'); if (bd) { var br = bd.getBoundingClientRect(); if (br.top < 44 && br.bottom > 44) ink = full = true; } body.classList.toggle('lx-ink', ink); body.classList.toggle('lx-full', full);
+    if (gl) { gl.wave(lit * 34); if (r.bottom < 0) gl.active(false); else { gl.active(!cover); enter(id); } }
+    if (move && !loopOn && !FREEZE) { loopOn = 1; requestAnimationFrame(function () { loopOn = 0; lights(); }); } }
   var ticking = false;
-  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; if (!gl) return; var w = where(); stage.classList.toggle('pp-away', w === 'off'); if (w === 'off') { gl.active(false); return; } gl.active(true); enter(w); }); }
+  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; lights(); }); }
+  window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
 
   /* ---------- the visitor's pin ---------- */
   var find = $('ppFind'), q = $('ppQ'), sug = $('ppSug'), hint = $('ppHint'), pinned = $('ppPinned'), whereEl = $('ppWhere'), mine = $('ppMine'), lightB = $('ppLight'), form = $('form'), btns = sec.querySelector('.kbtns'), prev = sec.querySelector('.kprev'), youStep = steps.filter(function (s) { return s.getAttribute('data-ch') === 'you'; })[0];
@@ -176,20 +196,20 @@
   function has3d() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   function load(src, ok) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { stage.classList.add('no-gl'); }; document.head.appendChild(s); }
   function chipFor(c, k) { var d = document.createElement('div'); d.className = 'pp-chip'; d.innerHTML = '<span><b>' + esc(c.name) + '</b>' + (c.rating ? '<i>★ ' + (FR ? String(c.rating).replace('.', ',') : c.rating) + (c.reviews ? ' · ' + c.reviews + L.rev : '') + '</i>' : '') + '</span>';
-    d.addEventListener('click', function () { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: wide() ? 'center' : 'end' }); }); mapBox.appendChild(d); return d; }
+    d.addEventListener('click', function () { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); mapBox.appendChild(d); return d; }
   function start() { try { var W = window.AP_W, items = clients.map(function (c, k) { var w = W(c.lat, c.lng); return { c: c, x: w[0], z: w[1], chip: chipFor(c, k) }; }); items.push({ you: true, x: 0, z: 0, chip: youChip });
       var HM = window.AP_HOME, marks = []; if (HM) { var hw = W(HM.lat, HM.lng), hd = document.createElement('div'); hd.className = 'pp-chip home'; hd.innerHTML = '<span><b>' + esc(HM.name) + '</b><i>' + esc(KM ? 'ស្ទូឌីយោ · ផ្លូវ 312' : FR ? HM.noteFr : HM.note) + '</i></span>'; mapBox.appendChild(hd); marks.push({ x: hw[0], z: hw[1], el: hd }); }
-      gl = window.APCity3D.create({ box: mapBox, items: items, marks: marks, mode: 'site', onReady: function () { stage.classList.add('is-on'); },
-        onPin: function (k) { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: wide() ? 'center' : 'end' }); },
+      gl = window.APCity3D.create({ box: mapBox, items: items, marks: marks, mode: 'site', dark: 1, hour: 21, onReady: function () { stage.classList.add('is-on'); },
+        onPin: function (k) { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
         onLand: function () { say(L.landed); } });
       YOU.k = items.length - 1; window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', function () { cur = ''; onScroll(); });
       /* test hooks: ?czfreeze&ch=hero|city|c0|c1|offer|you  &st=3 (link in front)  &pin=lat,lng  &lit */
       var ch = qs('ch'); if (ch) { var pin = qs('pin'); if (pin) { var a = pin.split(','); place(+a[0], +a[1], qs('pl') || 'Street 240', 'Daun Penh'); if (/[?&]lit\b/.test(location.search)) light(); if (/[?&]run\b/.test(location.search) && bizIn) { bizIn.value = qs('biz') || 'Demo Spa'; sync(); check(); } }
-        var tgt = ch === 'hero' ? null : steps.filter(function (s) { return stepId(s) === ch; })[0]; if (tgt) { tgt.classList.add('in'); (tgt.querySelector('.pp-card') || tgt).scrollIntoView({ block: wide() ? 'center' : 'end' }); }
+        var tgt = ch === 'hero' ? null : steps.filter(function (s) { return stepId(s) === ch; })[0]; if (tgt) { tgt.classList.add('in'); (tgt.querySelector('.pp-card') || tgt).scrollIntoView({ block: 'start' }); }
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   function boot() { if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 300); return; }
-    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=7', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
+    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=8', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();
 /* the film under the hero: fetched only when it comes on screen, the small file on a phone, then it plays without sound, in a loop */

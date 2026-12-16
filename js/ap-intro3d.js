@@ -8,7 +8,8 @@
   var root = document.getElementById('apIntro'), cv = document.getElementById('apIntroC'), ov = document.getElementById('apIntroO');
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
   /* ---------- time ---------- */
-  var T = { word: .15, morph: .65, lift: 1.2, hit: 2.3, star0: 2.95, star4: 4.3, star5: 5.3, arr0: 3.75, arrStep: .33, N: 8, full: 6.45, rise: 7.1, logo: 7.8, slo: 8.2, end: 8.85, DUR: 8.9 };
+  /* 16 Dec 2026, Vincent: the stars and the coins are gone, and it is shorter (the longest part was the rating) */
+  var T = { word: .1, morph: .4, lift: .75, hit: 1.5, star0: 2.1, arr0: 1.85, arrStep: .12, N: 8, full: 2.85, rise: 2.8, logo: 3.4, slo: 3.5, end: 4.15, DUR: 4.2 };
   function cl(x, a, b) { return x < a ? a : x > b ? b : x; }
   function sg(t, a, b) { return cl((t - a) / (b - a), 0, 1); }
   function lp(a, b, t) { return a + (b - a) * t; }
@@ -237,18 +238,6 @@
 
   (function () { var a = FLOW.g.attributes.aS.array; for (var i = 0; i < a.length; i++) a[i] = [1, .8, .62, .46, .32][i % TRF]; FLOW.g.attributes.aS.needsUpdate = true; })();
 
-  /* ---------- the rating in real 3D: five stars in a row above the pin, three lit, then four, then five ---------- */
-  function starShp(R0, k) { var s = new THREE.Shape(); for (var i = 0; i < 10; i++) { var a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? R0 * k : R0, x = q * Math.cos(a), y = q * Math.sin(a); if (i) s.lineTo(x, y); else s.moveTo(x, y); } s.closePath(); return s; }
-  var SGAP = 18.6, starGeo = new THREE.ExtrudeGeometry(starShp(6.4, .5), { depth: 1.4, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 1.4, bevelSegments: 5 }); starGeo.translate(0, 0, -.7);
-  var starsG = new THREE.Group(), stars3 = [], stOff = lin('#4d615c'), stOn = lin('#EE8A33'), seOff = new THREE.Color(.05, .075, .07), seOn = lin('#EE8A33'); scene.add(starsG);
-  for (var s3 = 0; s3 < 5; s3++) { var sm3 = new THREE.Mesh(starGeo, new THREE.MeshStandardMaterial({ color: stOff.clone(), emissive: seOff.clone(), emissiveIntensity: 1, roughness: .28, metalness: .2, envMapIntensity: 1.15 })); starsG.add(sm3); stars3.push(sm3); }
-  var SPK = dyn(56, '#ffd2a0', mobile ? 2300 : 2700), SPD = (function () { var r = rng(909), o = []; for (var i = 0; i < 56; i++) { var a = r() * 6.2832, b = Math.acos(2 * r() - 1); o.push([Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a), .5 + r() * .8, .6 + r() * .5]); } return o; })();
-  /* ---------- the money in real 3D: a gold coin flies from the pin into the shop for each customer ---------- */
-  var CT = (function () { var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d'), g = x.createRadialGradient(100, 90, 10, 128, 128, 128); g.addColorStop(0, '#FFE39A'); g.addColorStop(.55, '#FFC64F'); g.addColorStop(1, '#E7A52A'); x.fillStyle = g; x.beginPath(); x.arc(128, 128, 127, 0, 6.2832); x.fill();
-    x.strokeStyle = '#C9831A'; x.lineWidth = 10; x.beginPath(); x.arc(128, 128, 96, 0, 6.2832); x.stroke(); x.fillStyle = '#8A5206'; x.font = '800 150px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('$', 128, 138); var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; })();
-  var CRAD = 7.6, coinSide = new THREE.MeshStandardMaterial({ color: lin('#FFC24A'), metalness: 1, roughness: .24, envMapIntensity: 1.5, emissive: lin('#C47E00'), emissiveIntensity: .55 }), coinFace = new THREE.MeshStandardMaterial({ map: CT, emissive: new THREE.Color(1, 1, 1), emissiveMap: CT, emissiveIntensity: .6, metalness: .45, roughness: .35, envMapIntensity: 1.0 });
-  var coinBody = new THREE.CylinderGeometry(CRAD, CRAD, 1.3, 44); coinBody.rotateX(Math.PI / 2); var coinDisc = new THREE.CircleGeometry(CRAD * .96, 44), coins3 = [];
-  for (var c3 = 0; c3 < T.N; c3++) { var cg = new THREE.Group(); cg.add(new THREE.Mesh(coinBody, coinSide)); var cf1 = new THREE.Mesh(coinDisc, coinFace); cf1.position.z = .68; cg.add(cf1); var cf2 = new THREE.Mesh(coinDisc, coinFace); cf2.position.z = -.68; cf2.rotation.y = Math.PI; cg.add(cf2); cg.visible = false; scene.add(cg); coins3.push(cg); }
 
   /* ---------- post-processing: HDR scene, bloom, grade, grain ---------- */
   var HF = isGL2 || renderer.extensions.get('OES_texture_half_float') ? THREE.HalfFloatType : THREE.UnsignedByteType;
@@ -359,9 +348,9 @@
     [0.0, [0, 1250, 64], [0, 0, 0]],
     [T.lift, [0, 1180, 60], [0, 0, 0]],
     [T.hit, [-55, 150, 325], [20, 26, 8]],
-    [3.9, [-125, 116, 268], [24, 34, 10]],
-    [5.3, [-255, 128, 160], [24, 35, 10]],
-    [6.7, [-325, 150, 10], [22, 34, 8]],
+    [1.95, [-125, 116, 268], [24, 34, 10]],
+    [2.35, [-230, 128, 160], [24, 35, 10]],
+    [2.7, [-285, 150, 10], [22, 34, 8]],
     [T.rise + .2, [-250, 420, -60], [0, 20, 0]],
     [T.logo, [0, 1180, 60], [0, 0, 0]],
     [T.DUR, [0, 1260, 64], [0, 0, 0]]
@@ -439,26 +428,6 @@
     // customers
     var cp = cuG.attributes.position.array; for (k = 0; k < T.N; k++) { var c = CUST[k], q = sg(t, c.t0, c.t1), vis = q > 0 && q < 1; for (var j = 0; j < TR; j++) { var o = (k * TR + j) * 3; if (!vis) { cp[o + 1] = -999; continue; } var s = eio(q) * c.len - j * 7, w = along(c, Math.max(0, s)); cp[o] = w[0]; cp[o + 1] = 3; cp[o + 2] = w[1]; } } cuG.attributes.position.needsUpdate = true;
     redPts.uniforms.uLit.value = (.5 + .5 * Math.sin(t * 6)) * (1 - sg(t, T.rise, T.logo)); window.__lampMat.uniforms.uLit.value = 1 - .8 * sg(t, T.rise, T.logo);
-    // the rating: five stars, three lit; the fourth and the fifth light up as customers come; the row always fits the screen
-    var sOn = t > T.star0 - .05 && t < T.rise + .35, gone = 1 - sg(t, T.rise - .1, T.rise + .25), fillT = [T.star0, T.star0, T.star0, T.star4, T.star5], fls = sg(t, T.full, T.full + .6), fitK = 1; starsG.visible = sOn;
-    if (sOn) { starsG.position.set(0, PIN_H * PIN_SC + 22, 0); starsG.quaternion.copy(camera.quaternion);
-      var sdist = camera.position.distanceTo(starsG.position), ppu = (H * DPR / 2) / Math.tan(camera.fov * Math.PI / 360) / sdist; fitK = Math.min(1, .86 * W * DPR / ((4 * SGAP + 16) * ppu)); starsG.scale.setScalar(fitK);
-      for (k = 0; k < 5; k++) { var su = sg(t, T.star0 + k * .07, T.star0 + k * .07 + .4), st3 = stars3[k]; st3.visible = su > 0; if (!(su > 0)) continue;
-        var wob = 0; for (var j2 = 0; j2 < T.N; j2++) { var uw = sg(t, arrT[j2] + k * .03, arrT[j2] + k * .03 + .3); if (uw > 0 && uw < 1) wob += Math.sin(uw * Math.PI); }
-        var fu = k < 3 ? 1 : sg(t, fillT[k], fillT[k] + .34), fpop = k < 3 ? 0 : Math.sin(Math.PI * sg(t, fillT[k], fillT[k] + .5)), shine = fls > 0 && fls < 1 ? Math.sin(Math.PI * cl(fls * 2 - k * .2, 0, 1)) : 0;
-        st3.position.set((k - 2) * SGAP, wob * 1.3, 0); st3.scale.setScalar(Math.max(.001, back(su) * (1 + .14 * shine + .32 * fpop) * gone));
-        st3.rotation.set(0, (k < 3 ? 0 : (1 - back(fu)) * -6.2832) + .14 * Math.sin(t * 1.4 + k), (1 - eo(su)) * -.9);
-        st3.material.color.copy(stOff).lerp(stOn, fu); st3.material.emissive.copy(seOff).lerp(seOn, fu); st3.material.emissiveIntensity = lp(1, .62 + 1.5 * shine + 2.0 * fpop, fu); } }
-    var spP = SPK.g.attributes.position.array, spA = SPK.g.attributes.aA.array, spS = SPK.g.attributes.aS.array;
-    for (k = 0; k < 56; k++) { var bi = k < 28 ? 3 : 4, age = (t - fillT[bi] - .04) / (.95 * SPD[k][4]); if (!sOn || age <= 0 || age >= 1) { spA[k] = 0; spP[k * 3 + 1] = -999; continue; }
-      V3.set((bi - 2) * SGAP * fitK, 0, 0).applyQuaternion(camera.quaternion).add(starsG.position); var rr2 = 36 * SPD[k][3] * (1 - Math.pow(1 - age, 2.2));
-      spP[k * 3] = V3.x + SPD[k][0] * rr2; spP[k * 3 + 1] = V3.y + SPD[k][1] * rr2 - 14 * age * age; spP[k * 3 + 2] = V3.z + SPD[k][2] * rr2; spA[k] = (1 - age) * (1 - age) * gone; spS[k] = .45 + .5 * SPD[k][3]; }
-    SPK.g.attributes.position.needsUpdate = SPK.g.attributes.aA.needsUpdate = SPK.g.attributes.aS.needsUpdate = true;
-    // the money: one gold coin per customer, from the pin into the shop
-    var c0y = PIN_H * PIN_SC * .74, c1x = SHOPX - 15 * Math.cos(SHOPR), c1z = SHOPZ + 15 * Math.sin(SHOPR);
-    for (k = 0; k < T.N; k++) { var cu2 = sg(t, arrT[k] + .1, arrT[k] + .72), cg2 = coins3[k]; cg2.visible = cu2 > 0 && cu2 < 1; if (!cg2.visible) continue; var ce = eio(cu2);
-      cg2.position.set(lp(0, c1x, ce), lp(c0y, 12, ce) + 36 * Math.sin(Math.PI * ce), lp(0, c1z, ce) + (k % 2 ? 12 : -12) * Math.sin(Math.PI * ce));
-      cg2.quaternion.copy(camera.quaternion); cg2.rotateY(cu2 * 9 + k); cg2.scale.setScalar(Math.max(.001, (1 - .3 * ce) * cl(cu2 * 8, 0, 1) * cl((1 - cu2) * 7, 0, 1) * gone)); }
     // render: scene -> bloom -> composite
     renderer.setRenderTarget(rtS); renderer.render(scene, camera);
     mBright.uniforms.t.value = rtS.texture; pass(mBright, rtA);

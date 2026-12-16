@@ -37,7 +37,7 @@
     var key = new THREE.DirectionalLight(0xffe2c0, 1.35); key.castShadow = true; key.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048); key.shadow.bias = -.0005; key.shadow.normalBias = .02; key.shadow.radius = 3;
     var sc = key.shadow.camera; sc.left = -15; sc.right = 15; sc.top = 14; sc.bottom = -14; sc.near = 2; sc.far = 70; scene.add(key); scene.add(key.target);
     var bgNight = C(0x0A1B19), bgDay = C(0x15332F), fogC = new THREE.Color(); scene.background = fogC; scene.fog = new THREE.Fog(fogC, 30, 60);
-    var SKY = { day: 0, dir: new THREE.Vector3(-9, 15, 8), glow: 1 }, hourQ = qs('pph');
+    var SKY = { day: 0, dir: new THREE.Vector3(-9, 15, 8), glow: 1 }, hourQ = qs('pph') != null ? qs('pph') : O.hour;
     function sky() { /* the sun of Phnom Penh (UTC+7), kept low-key: the city stays dark glass, the light and the shadows turn with the day */
       var d = new Date(), h = hourQ != null ? +hourQ : (d.getUTCHours() + 7 + d.getUTCMinutes() / 60) % 24, ph = (h - 6) / 12 * Math.PI, up = Math.sin(ph);
       var day = sm(up, -.08, .22), gold = sm(up, -.1, .12) * (1 - sm(up, .25, .6));
@@ -55,12 +55,19 @@
     var SPOT = []; for (i = 0; i < 6; i++) SPOT.push(new THREE.Vector4(0, 0, 0, 3));
     var GU = { tSt: { value: tSt }, tWa: { value: tWa }, uSpot: { value: SPOT }, uTime: { value: 0 }, uGlow: { value: 1 }, uNight: { value: 1 } };
     var POOL = 'float ppPool = 0., ppRun = 0.; for (int i = 0; i < 6; i++) { float r = distance(vWp, uSpot[i].xy); float k = uSpot[i].z * exp(-r * r / (uSpot[i].w * uSpot[i].w)); ppPool += k; ppRun += k * pow(.5 + .5 * sin((r * .9 + uTime * .5) * 6.2832), 10.) * smoothstep(.4, 1.4, r); }';
+    GU.uDark = { value: O.dark || 0 }; GU.uTorch = { value: new THREE.Vector4(0, 0, 0, 3) }; GU.uWave = { value: new THREE.Vector4(0, 0, 0, 0) };
+    var LIT = ['uniform float uDark; uniform vec4 uTorch; uniform vec4 uWave;', 'float ppLit(vec2 p){ float m = 0.; for (int i = 0; i < 6; i++) { float r = distance(p, uSpot[i].xy) / (uSpot[i].w * 1.45); m += min(1.1, uSpot[i].z * 1.3) * exp(-r * r); }',
+      ' float t = distance(p, uTorch.xy) / uTorch.w; m += uTorch.z * exp(-t * t); m += 1. - smoothstep(uWave.z - 3., uWave.z, distance(p, uWave.xy) + .001); return clamp(m, 0., 1.2); }',
+      'float ppWv(vec2 p){ return (1. - smoothstep(uWave.z - 3., uWave.z, distance(p, uWave.xy) + .001)) * step(.2, uWave.z); }',
+      'float ppFront(vec2 p){ float d = distance(p, uWave.xy) - uWave.z + 1.; return exp(-d * d * .8) * uWave.w; }'].join('\n');
+    var OUT = 'gl_FragColor = vec4( outgoingLight, diffuseColor.a );';
+    function lights(sh) { sh.uniforms.uDark = GU.uDark; sh.uniforms.uTorch = GU.uTorch; sh.uniforms.uWave = GU.uWave; }
     var ground = new THREE.MeshStandardMaterial({ color: C(0x0A1B19), roughness: .55, metalness: .3, envMapIntensity: .55 }); ground.defines = { USE_UV: '' };
     ground.onBeforeCompile = function (sh) { for (var k in GU) sh.uniforms[k] = GU[k];
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vWp;').replace('#include <project_vertex>', '#include <project_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.)).xz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tSt; uniform sampler2D tWa; uniform vec4 uSpot[6]; uniform float uTime; uniform float uGlow; varying vec2 vWp; float ppWa; float ppSt;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tSt; uniform sampler2D tWa; uniform vec4 uSpot[6]; uniform float uTime; uniform float uGlow; varying vec2 vWp; float ppWa; float ppSt;\n' + LIT)
         .replace('#include <map_fragment>', '#include <map_fragment>\nppWa = texture2D(tWa, vUv).r; ppSt = texture2D(tSt, vUv).r * (1. - ppWa);\ndiffuseColor.rgb = mix(diffuseColor.rgb * (1. + ppSt * 1.3), vec3(.0045, .041, .055), ppWa);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .09, ppWa);')
+        .replace(OUT, 'outgoingLight *= mix(1., .03 + ppLit(vWp) * 1.5, uDark); outgoingLight += vec3(1., .36, .07) * ppSt * ppFront(vWp) * 1.6 * uDark; outgoingLight += vec3(1., .42, .1) * ppSt * ppWv(vWp) * uDark * .85;\n' + OUT).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .09, ppWa);')
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, .8, ppWa);')
         .replace('#include <emissivemap_fragment>', ['#include <emissivemap_fragment>', POOL,
           'float ppMaj = smoothstep(.5, .92, ppSt); vec3 ppSun = vec3(.855, .254, .033);',
@@ -76,15 +83,15 @@
     var bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, .5, 0);
     var blockM = new THREE.MeshStandardMaterial({ color: C(0x17302C), roughness: .45, metalness: .25, envMapIntensity: 1.0 });
     blockM.extensions = { derivatives: true };
-    blockM.onBeforeCompile = function (sh) { sh.uniforms.uSpot = GU.uSpot; sh.uniforms.uTime = GU.uTime; sh.uniforms.uNight = GU.uNight;
+    blockM.onBeforeCompile = function (sh) { sh.uniforms.uSpot = GU.uSpot; sh.uniforms.uTime = GU.uTime; sh.uniforms.uNight = GU.uNight; lights(sh);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vWp; varying vec3 vBp; varying vec3 vBs; varying vec3 vBn; varying float vBr;')
         .replace('#include <project_vertex>', '#include <project_vertex>\nvec4 ppW = vec4(transformed, 1.); vBp = position; vBn = normal; vBs = vec3(1.); vBr = 0.;\n#ifdef USE_INSTANCING\nppW = instanceMatrix * ppW; vBs = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); vBr = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);\n#endif\nvWp = (modelMatrix * ppW).xz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uSpot[6]; uniform float uTime; uniform float uNight; varying vec2 vWp; varying vec3 vBp; varying vec3 vBs; varying vec3 vBn; varying float vBr;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uSpot[6]; uniform float uTime; uniform float uNight; varying vec2 vWp; varying vec3 vBp; varying vec3 vBs; varying vec3 vBn; varying float vBr;\n' + LIT).replace(OUT, 'outgoingLight *= mix(1., .03 + ppLit(vWp) * 1.5, uDark); outgoingLight += vec3(1., .5, .16) * ppWv(vWp) * uDark * (.015 + .13 * step(.7, vBr));\n' + OUT)
         .replace('#include <emissivemap_fragment>', ['#include <emissivemap_fragment>', POOL,
           'float wSide = 1. - step(.5, abs(vBn.y)); float wX = step(.5, abs(vBn.x));',
           'vec2 wuv = vec2(mix(vBp.x * vBs.x, vBp.z * vBs.z, wX), vBp.y * vBs.y) / vec2(.036, .031); vec2 wc = floor(wuv), wf = fract(wuv);',
           'float wr = fract(sin(dot(wc + vBr * 57. + wX * 13., vec2(127.1, 311.7))) * 43758.5453);',
-          'float wOn = step(1. - (.07 + .42 * min(ppPool, 1.2)) * uNight, wr);',
+          'float wOn = step(1. - (.07 + .42 * min(ppPool, 1.2)) * uNight - .34 * uDark * ppLit(vWp), wr);',
           'float wMask = step(.2, wf.x) * step(wf.x, .8) * step(.24, wf.y) * step(wf.y, .82) * smoothstep(1.1, .3, max(fwidth(wuv.x), fwidth(wuv.y)));',
           'totalEmissiveRadiance += vec3(1., .7, .36) * wSide * wOn * wMask * (.5 + .7 * wr) + vec3(.855, .254, .033) * ppPool * .04;'].join('\n')); };
     var blocks = new THREE.InstancedMesh(bg, blockM, NB), D = new THREE.Object3D(), tc = new THREE.Color(), BM = [], ZERO = new THREE.Matrix4().makeScale(0, 0, 0), hidden = {};
@@ -99,8 +106,8 @@
     /* ---------- points of light: lamps along the real avenues, sparks when a pin lands ---------- */
     var NL = mobile ? 180 : 320, NSP = 70, NT = NL + NSP, pP = new Float32Array(NT * 3), pC = new Float32Array(NT * 3), pS = new Float32Array(NT), pPh = new Float32Array(NT), sparks = [];
     var ptG = new THREE.BufferGeometry(); ptG.setAttribute('position', new THREE.BufferAttribute(pP, 3)); ptG.setAttribute('aC', new THREE.BufferAttribute(pC, 3)); ptG.setAttribute('aS', new THREE.BufferAttribute(pS, 1)); ptG.setAttribute('aP', new THREE.BufferAttribute(pPh, 1));
-    var ptM = new THREE.ShaderMaterial({ uniforms: { uPx: { value: 600 }, uT: { value: 0 }, uGlow: GU.uGlow }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
-      vertexShader: 'attribute vec3 aC; attribute float aS; attribute float aP; varying vec3 vC; uniform float uPx; uniform float uT; uniform float uGlow; void main(){ vC = aC * (aP > 50. ? 1. : (.55 + .45 * sin(uT * 1.3 + aP)) * uGlow); vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = aS * uPx / max(.1, -mv.z); gl_Position = projectionMatrix * mv; }',
+    var ptM = new THREE.ShaderMaterial({ uniforms: { uPx: { value: 600 }, uT: { value: 0 }, uGlow: GU.uGlow, uSpot: GU.uSpot, uDark: GU.uDark, uTorch: GU.uTorch, uWave: GU.uWave }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+      vertexShader: 'uniform vec4 uSpot[6];' + LIT + 'attribute vec3 aC; attribute float aS; attribute float aP; varying vec3 vC; uniform float uPx; uniform float uT; uniform float uGlow; void main(){ vC = aC * (aP > 50. ? 1. : (.55 + .45 * sin(uT * 1.3 + aP)) * uGlow * mix(1., .06 + ppLit(position.xz) * 1.3, uDark)); vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = aS * uPx / max(.1, -mv.z); gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'varying vec3 vC; void main(){ float a = smoothstep(.5, .0, length(gl_PointCoord - .5)); gl_FragColor = vec4(vC * a * a, 0.); }' });
     var pts = new THREE.Points(ptG, ptM); pts.frustumCulled = false; scene.add(pts);
     for (i = 0; i < NSP; i++) { var s0 = NL + i; pPh[s0] = 99; pC[s0 * 3] = 3.2; pC[s0 * 3 + 1] = 1.7; pC[s0 * 3 + 2] = .7; sparks.push({ i: s0, life: 0 }); }
@@ -215,6 +222,17 @@
       if (cam.ox || cam.oy) camera.setViewOffset(W, H, -cam.ox * W, -cam.oy * H, W, H); else if (camera.view) camera.clearViewOffset();
       key.position.set(cam.x + SKY.dir.x * 1.6, SKY.dir.y * 1.6, cam.z + SKY.dir.z * 1.6); key.target.position.set(cam.x, 0, cam.z); scene.fog.near = d + 6; scene.fog.far = d + 42; return d; }
 
+    /* lights on (16 Dec 2026): the city is dark; a lamp follows the pointer, a client in focus lights its district (focus), the wave lights the whole city */
+    var DK = { d: O.dark || 0, dT: O.dark || 0, w: 0, wT: 0, tz: 0, on: 1, px: .62, py: .42, seen: false, fog: new THREE.Color(), x: 0, z: 0 };
+    window.addEventListener('pointermove', function (e) { DK.seen = e.pointerType !== 'touch'; DK.px = e.clientX / window.innerWidth; DK.py = e.clientY / window.innerHeight; }, { passive: true });
+    function step2(t, dt) { var f = FREEZE ? 1 : 1 - Math.exp(-dt * 3), q; DK.d += (DK.dT - DK.d) * f; DK.w += (DK.wT - DK.w) * (FREEZE ? 1 : 1 - Math.exp(-dt * 2.4)); GU.uDark.value = DK.d;
+      GU.uWave.value.set(CITY.x, CITY.z, DK.w, DK.w > .3 ? cl(1.4 - DK.w / 30, 0, 1) : 0);
+      for (q = 0; q < pins.length; q++) pins[q].foc = (pins[q].foc || 0) + ((pins[q].focT || 0) - (pins[q].foc || 0)) * (FREEZE ? 1 : 1 - Math.exp(-dt * 1.6));
+      if (!DK.seen) { DK.px = .5 + .3 * Math.sin(t * .37 + 1.2); DK.py = .5 + .2 * Math.sin(t * .53); }
+      ndc.set(DK.px * 2 - 1, -(DK.py * 2 - 1)); ray.setFromCamera(ndc, camera); var g = ray.ray.intersectPlane(plane, V); if (g && V.distanceTo(camera.position) < 60) { var e = FREEZE ? 1 : 1 - Math.exp(-dt * 7); DK.x += (V.x - DK.x) * e; DK.z += (V.z - DK.z) * e; }
+      DK.tz += (DK.on - DK.tz) * f; GU.uTorch.value.set(DK.x, DK.z, .62 * DK.tz, 2.1 + cam.d * .035);
+      var lum = 1 - DK.d * .8 * (1 - cl(DK.w / 24, 0, 1) * .7); DK.fog.copy(fogC).multiplyScalar(lum); scene.background = DK.fog; scene.fog.color.copy(DK.fog); }
+
     function render(t, dt) {
       if (T0 < 0) T0 = t; var tt = TT = FREEZE ? 9 : t - T0, k, n, nSpot = 0, d = place(t, dt);
       sxm += (mx - sxm) * Math.min(1, dt * 3.5); sym += (my - sym) * Math.min(1, dt * 3.5); GU.uTime.value = t; GU.uGlow.value = SKY.glow; GU.uNight.value = 1 - .9 * SKY.day;
@@ -246,7 +264,7 @@
           var want = cam.az - p.act / 7 * TAU, dr = want - p.rot; dr -= Math.round(dr / TAU) * TAU; p.rot += dr * (1 - Math.exp(-dt * 5)); if (FREEZE) p.rot = want; p.wh.rotation.y = p.rot;
           p.glow += ((p.glowT || 0) - p.glow) * Math.min(1, dt * 3); p.U.uGlow.value = p.glow + .5 * (p.flash || 0); p.U.uAct.value = p.actOn === false ? -9 : ((Math.round(p.act) % 7) + 7) % 7; }
         /* light spills on the streets around a pin, as far as its wheel is lit */
-        if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw, 2.3 + .9 * (p.flash || 0)); }
+        if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw * (1 + .5 * (p.foc || 0)), 2.3 + .9 * (p.flash || 0) + 2.1 * (p.foc || 0)); }
         /* the labels follow */
         var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .1 + (p.lift || 0) : PH + .22) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); var cxp = (V.x * .5 + .5) * W, cyp = (-V.y * .5 + .5) * H - 13; chip.style.transform = 'translate3d(' + cxp.toFixed(1) + 'px,' + cyp.toFixed(1) + 'px,0) translate(-50%,-100%)';
           chip.classList.toggle('is-v', a > .6 && V.z < 1 && !p.hideChip && p.dim < .5); chip.classList.toggle('mini', sh > .3 && !p.you && !p.med); if (p.med && sh > .3) chip.classList.remove('is-v'); chip.classList.toggle('on', hov === k);
@@ -255,7 +273,7 @@
         for (n = 0; n < 7; n++) { var el = p.nums[n], an = n / 7 * TAU + p.rot, vis = sh > .7 && p.numsOn !== false; if (vis) { V.set(p.x + Math.sin(an) * (WR2 + .42), .2, p.z + Math.cos(an) * (WR2 + .42)).project(camera); el.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H).toFixed(1) + 'px,0) translate(-50%,-50%)'; el.classList.toggle('lit', p.seg[n] > .97); el.classList.toggle('act', n === ai && p.actOn !== false); }
           el.classList.toggle('is-v', vis && V.z < 1); }
         var cs = sh > .7 && p.actOn !== false && !!p.callHtml; if (cs) { var aa = ai / 7 * TAU + p.rot; V.set(p.x + Math.sin(aa) * WRM, .42, p.z + Math.cos(aa) * WRM).project(camera); var kx = (V.x * .5 + .5) * W, ky = (-V.y * .5 + .5) * H, khh = p.call.offsetHeight || 60; p.call.style.transform = 'translate3d(' + kx.toFixed(1) + 'px,' + ky.toFixed(1) + 'px,0) translate(-50%,-100%)'; BX.push([kx, ky - khh / 2, p.call.offsetWidth || 180, khh]); } p.call.classList.toggle('is-v', cs); }
-      for (; nSpot < 6; nSpot++) SPOT[nSpot].z = 0;
+      for (; nSpot < 6; nSpot++) SPOT[nSpot].z = 0; step2(t, dt);
       for (k = 0; k < marks.length; k++) { var mk = marks[k], busy = false; for (n = 0; n < pins.length; n++) if (pins[n].show > .3 && (pins[n].you || Math.hypot(pins[n].x - mk.x, pins[n].z - mk.z) < WR2)) busy = true;
         V.set(mk.x, .05, mk.z).project(camera); var mok = ready && !busy && V.z < 1; if (mok) mk.el.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W - 16).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H + 8).toFixed(1) + 'px,0) translate(-100%,0)'; mk.el.classList.toggle('is-v', mok); if (mok) { var mw2 = mk.el.offsetWidth || 170, mh2 = mk.el.offsetHeight || 40; BX.push([(V.x * .5 + .5) * W - 16 - mw2 / 2, (-V.y * .5 + .5) * H + 8 + mh2 / 2, mw2, mh2]); } }
       /* names: the nearer the camera, the more of them; never two on top of each other */
@@ -316,6 +334,8 @@
         var tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4;
         if (!p.med) { p.medFace = new THREE.MeshStandardMaterial({ map: tx, emissive: new THREE.Color(1, 1, 1), emissiveMap: tx, emissiveIntensity: .7, roughness: .5, metalness: 0, envMapIntensity: .35 }); p.med = p.mkMed(p.medFace); } else { p.medFace.map = p.medFace.emissiveMap = tx; p.medFace.needsUpdate = true; }
         p.medOff = false; p.medT0 = FREEZE ? -9 : TT; if (FREEZE) render(2, 0); },
+      dark: function (v) { DK.dT = v; }, wave: function (v) { DK.wT = v; }, torch: function (v) { DK.on = v; }, focus: function (k) { pins.forEach(function (p, i) { p.focT = i === k ? 1 : 0; }); },
+      freeze: function (px, py) { DK.seen = true; DK.px = px; DK.py = py; render(2, 0); render(2, 0); },
       pick: function (cb) { picking = cb || null; cv.style.cursor = cb ? 'crosshair' : ''; },
       water: function (x, z) { return mask(waM, x, z) > .5; },
       xy: function (k) { var p = pins[k]; V.set(p.x, 1.0, p.z).project(camera); return [(V.x * .5 + .5) * W, (-V.y * .5 + .5) * H]; },

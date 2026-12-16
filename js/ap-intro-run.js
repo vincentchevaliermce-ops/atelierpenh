@@ -1,5 +1,5 @@
 /* Atelier Penh · plays the 3D intro once, then opens the screen through the pin.
-   The long version, whole (15 Dec 2026, 11 h 32, Vincent, after trying 3 s and 5 s cuts: "en fait j'aimais bien la longue intro"). Do not shorten it again without asking him. */
+   About five seconds, without the stars and the coins (16 Dec 2026, Vincent: "enleve les pieces et les etoiles et raccourcis"); the P still goes back into the logo, with the line. It opens on the dark city. */
 (function () {
   'use strict';
   var html0 = document.documentElement;
@@ -9,7 +9,7 @@
   var TRIAL = !!window.AP_TRIAL, kids = [document.getElementById('apIntroC'), document.getElementById('apIntroO')];
   A.fit(); window.addEventListener('resize', A.fit);
   var q = location.search.match(/[?&]introt=([\d.]+)/), FZ = q ? +q[1] : null;
-  var t0 = performance.now(), END = A.END, OPEN = 1.1, opening = false, tOpen = 0, done = false, ox = 0, oy = 0, guard = 0;
+  var t0 = performance.now(), END = A.END, OPEN = .9, opening = false, tOpen = 0, done = false, ox = 0, oy = 0, guard = 0;
   function finish() {
     if (done) return; done = true; clearTimeout(guard);
     try { if (!TRIAL) sessionStorage.setItem('apIntro', '1'); } catch (e) {}

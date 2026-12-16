@@ -11,7 +11,7 @@ main section.pp-hero.show.hx{height:128vh}
 .tl-t h2,.wd-n,.wd h3,.of-t .pp-price b{font-family:"AP F",var(--f-display);font-weight:800;font-variation-settings:"wdth" 75;letter-spacing:-.012em;margin:0}
 .tl-t h2{font-size:min(10vw,21vh);line-height:.88;color:#F4EEE6;text-wrap:initial}
 .tl-t h2 em{opacity:1!important;display:block;font:italic 400 1em/.95 var(--f-body);font-variation-settings:normal;letter-spacing:-.035em;color:#EE8A33!important;white-space:nowrap;padding-bottom:.08em}
-.tl-t p{margin:26px 0 0;font:500 clamp(19px,1.6vw,26px)/1.4 var(--f-display);color:#fff;max-width:24em;text-wrap:balance}
+.tl-t p{margin:26px 0 0;font:500 clamp(19px,1.6vw,26px)/1.4 var(--f-display);color:#fff;max-width:15em;text-wrap:balance}
 .tl-src{position:absolute;left:var(--g);bottom:14px;margin:0;max-width:calc(100% - 270px);font:500 12px/1.4 var(--f-display);color:#A9B8B3}
 .tl-ph{--H:min(82vh,110vw);position:absolute;right:15vw;top:50%;font-size:calc(var(--H)/84.4);height:84.4em;width:39em;margin-top:calc(var(--H)/-2 + 14px);transform-style:preserve-3d;transform:rotateY(-17deg) rotateX(5deg) rotateZ(2deg);transition:transform 1s cubic-bezier(.3,.7,.2,1)}
 .tl[data-b="1"] .tl-ph{transform:rotateY(-6deg) rotateX(2deg) rotateZ(0) scale(1.03)}.tl[data-b="2"] .tl-ph{transform:rotateY(13deg) rotateX(4deg) rotateZ(-2deg)}
@@ -66,7 +66,9 @@ main section.pp-hero.show.hx{height:128vh}
 /* ---------- Vincent, then the visitor ---------- */
 .lx-band{padding-block:clamp(34px,6vh,64px)}.lx-who{margin:0;padding:0;border:0}
 .pp-you h3 em{font-size:.56em}.pp-you .pp-skip{display:flex;flex-wrap:wrap;gap:4px 26px}
+html[lang=fr] .wd-n{font-size:min(5.9vw,15vh)}
 @media(max-width:820px){
+ html[lang=fr] .wd-n{font-size:min(10.6vw,8vh)!important}.tl-t p{max-width:none!important}
  .tl{height:430vh}.tl .lx-pin::before{inset:0 0 66%;background:linear-gradient(#050E0DF0 72%,#050E0D00)}
  .tl-t{top:104px;width:calc(100% - 2*var(--g))}.tl-t>div{translate:none}.tl-t h2{font-size:min(15.500vw,10.500vh)}.tl-t h2 em{display:inline}.tl-t p{font-size:18px;margin-top:10px}
  .tl[data-b="1"] .tl-t h2{font-size:min(14vw,10vh)}

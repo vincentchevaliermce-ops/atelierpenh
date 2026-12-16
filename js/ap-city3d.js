@@ -238,7 +238,7 @@
     /* lights on (16 Dec 2026): the city is dark; a lamp follows the pointer, a client in focus lights its district (focus), the wave lights the whole city */
     var DK = { d: O.dark || 0, dT: O.dark || 0, w: 0, wT: 0, tz: 0, on: 1, px: .62, py: .42, seen: false, fog: new THREE.Color(), x: 0, z: 0 };
     window.addEventListener('pointermove', function (e) { DK.seen = e.pointerType !== 'touch'; DK.px = e.clientX / window.innerWidth; DK.py = e.clientY / window.innerHeight; }, { passive: true });
-    function step2(t, dt) { var f = FREEZE ? 1 : 1 - Math.exp(-dt * 3), q; DK.d += (DK.dT - DK.d) * f; DK.w += (DK.wT - DK.w) * (FREEZE ? 1 : 1 - Math.exp(-dt * 2.4)); GU.uDark.value = DK.d;
+    function step2(t, dt) { var f = FREEZE ? 1 : 1 - Math.exp(-dt * 3), q; DK.d += (DK.dT - DK.d) * f; DK.w += ((FLR > 0 ? 46 : DK.wT) - DK.w) * (FREEZE ? 1 : 1 - Math.exp(-dt * 2.4)); if (FLR > 0) FLR -= dt; GU.uDark.value = DK.d;
       GU.uWave.value.set(DK.cx != null ? DK.cx : CITY.x, DK.cz != null ? DK.cz : CITY.z, DK.w, DK.w > .3 ? cl(1.4 - DK.w / 30, 0, 1) : 0);
       for (q = 0; q < pins.length; q++) pins[q].foc = (pins[q].foc || 0) + ((pins[q].focT || 0) - (pins[q].foc || 0)) * (FREEZE ? 1 : 1 - Math.exp(-dt * 1.6));
       if (!DK.seen) { DK.px = .5 + .3 * Math.sin(t * .37 + 1.2); DK.py = .5 + .2 * Math.sin(t * .53); }
@@ -246,11 +246,11 @@
       DK.tz += (DK.on - DK.tz) * f; GU.uTorch.value.set(DK.x, DK.z, .62 * DK.tz, 2.1 + cam.d * .035);
       var lum = 1 - DK.d * .8 * (1 - cl(DK.w / 24, 0, 1) * .7); DK.fog.copy(fogC).multiplyScalar(lum); scene.background = DK.fog; scene.fog.color.copy(DK.fog); }
 
-    var stage = null, DOF = 0, slow2 = 0, SC = { l: 0, b: 0, t: 0, lT: 0, bT: 0, tT: 0 }, SK = 0, FLS = 0, GONE = 0, WO = null, COV = false, WBG = new THREE.Color();
+    var stage = null, DOF = 0, slow2 = 0, SC = { l: 0, b: 0, t: 0, lT: 0, bT: 0, tT: 0 }, SK = 0, FLS = 0, GONE = 0, FLR = 0, LV = 0, WO = null, COV = false, WBG = new THREE.Color();
     function curve(h) { /* the colour the render needs so that the screen shows exactly this one */ var c = new THREE.Color(h), l = c.clone().convertSRGBToLinear(), m = Math.max(l.r, l.g, l.b, 1e-4), k = -Math.log(1 - Math.min(m, .965)) / 1.08 / m; return { s: new THREE.Vector3(c.r, c.g, c.b), h: l.multiplyScalar(k) }; }
     function render(t, dt) {
       if (T0 < 0) T0 = t; var tt = TT = FREEZE ? 9 : t - T0, k, n, nSpot = 0, d = place(t, dt);
-      sxm += (mx - sxm) * Math.min(1, dt * 3.5); sym += (my - sym) * Math.min(1, dt * 3.5); GU.uTime.value = t; GU.uGlow.value = SKY.glow; GU.uNight.value = 1 - .9 * SKY.day;
+      sxm += (mx - sxm) * Math.min(1, dt * 3.5); sym += (my - sym) * Math.min(1, dt * 3.5); GU.uTime.value = t; LV = window.APSnd && !FREEZE ? window.APSnd.lv || 0 : 0; GU.uGlow.value = SKY.glow * (1 + .8 * LV);   /* with the sound on, the lamps breathe with the low notes */ GU.uNight.value = 1 - .9 * SKY.day;
       for (k = 0; k < pins.length; k++) { var p = pins[k], a = cl((tt - p.t0) / (p.you ? 1.05 : .85), 0, 1), on = a > 0, b = bounce(a), sq = Math.sin(Math.PI * cl((a - .36) / .12, 0, 1));
         p.dim += ((p.dimT || 0) - p.dim) * Math.min(1, dt * 3); if (FREEZE) p.dim = p.dimT || 0; p.gone = FREEZE ? GONE : (p.gone || 0) + (GONE - (p.gone || 0)) * Math.min(1, dt * (GONE > (p.gone || 0) ? 9 : 5)); p.g.scale.setScalar((1 - .42 * p.dim) * Math.max(.001, 1 - p.gone));
         p.hover += ((hov === k ? 1 : 0) - p.hover) * Math.min(1, dt * 10); p.beat = Math.max(0, p.beat - dt * 2.6);
@@ -279,7 +279,7 @@
           var want = cam.az - p.act / 7 * TAU, dr = want - p.rot; dr -= Math.round(dr / TAU) * TAU; p.rot += dr * (1 - Math.exp(-dt * 5)); if (FREEZE) p.rot = want; p.wh.rotation.y = p.rot;
           p.glow += ((p.glowT || 0) - p.glow) * Math.min(1, dt * 3); p.U.uGlow.value = p.glow + .5 * (p.flash || 0); p.U.uAct.value = p.actOn === false ? -9 : ((Math.round(p.act) % 7) + 7) % 7; }
         /* light spills on the streets around a pin, as far as its wheel is lit */
-        if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw * (1 + .5 * (p.foc || 0)), 2.3 + .9 * (p.flash || 0) + 2.1 * (p.foc || 0)); }
+        if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw * (1 + .5 * (p.foc || 0)) * (1 + .4 * LV), 2.3 + .9 * (p.flash || 0) + 2.1 * (p.foc || 0)); }
         /* the labels follow */
         var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .1 + (p.lift || 0) : PH + .22) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); var cxp = (V.x * .5 + .5) * W, cyp = (-V.y * .5 + .5) * H - 13; chip.style.transform = 'translate3d(' + cxp.toFixed(1) + 'px,' + cyp.toFixed(1) + 'px,0) translate(-50%,-100%)';
           chip.classList.toggle('is-v', a > .6 && V.z < 1 && !p.hideChip && p.dim < .5); chip.classList.toggle('mini', sh > .3 && !p.you && !p.med); if (p.med && sh > .3) chip.classList.remove('is-v'); chip.classList.toggle('on', hov === k);
@@ -361,6 +361,8 @@
         p.medOff = false; p.medT0 = FREEZE ? -9 : TT; if (FREEZE) render(2, 0); },
       dark: function (v) { DK.dT = v; }, wave: function (v, k) { if (v > 0) { DK.cx = k != null ? pins[k].x : CITY.x; DK.cz = k != null ? pins[k].z : CITY.z; } DK.wT = v; }, torch: function (v) { DK.on = v; }, focus: function (k) { pins.forEach(function (p, i) { p.focT = i === k ? 1 : 0; }); },
       freeze: function (px, py) { DK.seen = true; DK.px = px; DK.py = py; render(2, 0); render(2, 0); },
+      /* a ring of light runs over the whole city and comes back: the answer to the sound that has just been turned on */
+      flare: function (x, z) { DK.cx = x; DK.cz = z; FLR = 1.9; },
       /* the pins melt with the ten cards: nothing stands behind the price */
       gone: function (v) { GONE = v; },
       pick: function (cb) { picking = cb || null; cv.style.cursor = cb ? 'crosshair' : ''; },

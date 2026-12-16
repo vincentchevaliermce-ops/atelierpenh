@@ -258,8 +258,13 @@
         var tgt = ch === 'hero' ? null : steps.filter(function (s) { return stepId(s) === ch; })[0]; if (tgt) { tgt.classList.add('in'); (tgt.querySelector('.pp-card') || tgt).scrollIntoView({ block: 'start' }); }
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
-  function boot() { if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 300); return; }
-    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-stage3d.js?v=13', function () { load('/js/ap-city3d.js?v=21', start); }); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
+  /* the first visit opens with a film of a few seconds: the city and the phone are fetched meanwhile, so that they are there when it ends */
+  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=13', '/js/ap-city3d.js?v=21'], ahead = false;
+  function fetchAhead() { if (ahead) return; ahead = true; var c = navigator.connection; if (c && c.saveData) return; setTimeout(function () { var m = Math.min(window.innerWidth, window.innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);   /* the same test as js/ap-city3d.js */
+    if (window.fetch) JSF.forEach(function (u) { fetch(u, { credentials: 'same-origin' }).catch(function () {}); });
+    [m ? 'pp/streets-2048' : 'pp/streets-4096', m ? 'pp/water-1024' : 'pp/water-2048'].concat(KM ? [] : ['mo-live-home', 'mo-live-book', 'mo-live-desk', 'mo-facade', 'mo-post-trio', 'hm-live-home', 'hm-live-desk', 'hm-post-bd']).forEach(function (n) { new Image().src = '/img/' + n + '.webp'; }); }, 900); }
+  function boot() { if (document.documentElement.classList.contains('intro')) { fetchAhead(); setTimeout(boot, 120); return; }
+    var go = function () { load(JSF[0], function () { load(JSF[1], function () { load(JSF[2], start); }); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();
 /* the film under the hero: fetched only when it comes on screen, the small file on a phone, then it plays without sound, in a loop */

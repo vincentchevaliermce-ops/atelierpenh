@@ -30,8 +30,7 @@ print(run('tools/mk_launch.py', '.'))   # the launch counter, always last
 # what must now be on the pages
 rd = lambda f: open(os.path.join(SITE, f), encoding='utf-8').read()
 for c, k in V.CL.items():
-    assert V.home_line(c, 'en') in rd('index.html') and V.home_line(c, 'fr') in rd('fr.html') and V.home_line(c, 'km') in rd('km/index.html'), c
+    # the home no longer carries these figures (16 Dec 2026): they show in the two case studies, in three languages
     assert V.para(c, 'en') in rd(k['en']) and V.para(c, 'fr') in rd(k['fr']) and V.para(c, 'km') in rd('km/' + k['en']), c
-assert rd('index.html').count('AI answers checked on ' + V.date('en')) == 2 and rd('km/index.html').count('ចម្លើយ AI ត្រូវបានពិនិត្យនៅ' + V.date('km')) == 2
 print('measure of %s published in the files: %s' % (D['date'], ', '.join('%s %d of %d' % (c, *V.count(c)) for c in V.CL)))
 print('history:', ' | '.join('%s moana %d, hanmei %d' % (h['date'], h['moana'], h['hanmei']) for h in H[-6:]))

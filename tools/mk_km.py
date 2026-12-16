@@ -83,14 +83,7 @@ def write(path, s):
 
 # ---------- the home with the map ----------
 s = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
-m = re.search(r'<div class="pp-then".*?</ul><a [^>]*>[^<]*</a></div>', s, re.S); assert m   # Fully On, Fully Back and the 99 or 299 choice (Vincent, 16 Dec: in Khmer without proofreading)
-k = re.sub(r'<a [^>]*>[^<]*</a></div>$', '</div>', m.group(0))   # no link: the Khmer offer page has no three-step section
-for a, b in (('From year two, you choose: $99 a year for the site alone, $299 with the follow-up.', 'ចាប់ពីឆ្នាំទី 2 អ្នកជ្រើសរើស៖ $99 ក្នុងមួយឆ្នាំ សម្រាប់តែគេហទំព័រ ឬ $299 រួមទាំងសេវាតាមដាន។'),
-             ('Next, when you need it', 'ជំហានបន្ទាប់'), ('coming soon', 'ឆាប់ៗនេះ'), ('· later', '· ពេលក្រោយ'),
-             ('Your social media put in order, ads, and a bot that answers.', 'រៀបចំបណ្តាញសង្គមរបស់អ្នក ការផ្សាយពាណិជ្ជកម្ម និង bot ឆ្លើយតបស្វ័យប្រវត្តិ។'),
-             ('A loyalty card on your customers’ phones.', 'កាតសន្សំពិន្ទុនៅលើទូរសព្ទរបស់ភ្ញៀវអ្នក។')):
-    assert a in k, a; k = k.replace(a, b)
-s = s.replace(m.group(0), k)
+# Fully On and Fully Back left the home on 16 Dec 2026 (22 h 17): they stay on the offer page
 s = head(s, D['Atelier Penh · Advertising agency in Phnom Penh'], D['Atelier Penh, advertising agency in Phnom Penh: brand strategy, logo and guidelines, websites and apps, social media, Meta and Google ads.'], '/km/', '/', '/fr')
 i, j = main_of(s); m = s[i:j]
 a = m.index('<article class="pp-step" data-ch="you"'); b = m.index('<div class="pp-card pp-you">', a) + len('<div class="pp-card pp-you">'); c = m.index('</div></article>', b)

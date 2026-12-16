@@ -80,7 +80,7 @@ FRD = [
  ('A new spa brand, booked direct from its own site and app.', 'Une nouvelle marque de spa, réservée en direct depuis son site et son appli.'),
  ('Counted in the spa’s booking app from 22 October to 14 December 2026; site visits to 8 November. AI answers checked on 15 December 2026 (4 searches in Google AI Mode signed out, 4 in ChatGPT without memory): they change with the person and the day. Figures shared by Moana Beauty Spa, my first client and a business close to me. Results vary.', 'Compté dans l’appli de réservation du spa du 22 octobre au 14 décembre 2026 ; visites du site jusqu’au 8 novembre. Réponses d’IA vérifiées le 15 décembre 2026 (4 recherches dans Google AI Mode sans compte, 4 dans ChatGPT sans mémoire) : elles changent selon la personne et le jour. Chiffres communiqués par Moana Beauty Spa, mon premier client et une entreprise qui m’est proche. Les résultats varient.'),
  ('href="/case-study-moana">View the case', 'href="/etude-de-cas-moana">Voir le cas'),
- ('· 38 Google reviews', '· 38 avis Google'), ('· 97 Google reviews', '· 97 avis Google'),
+ ('<b>★ 4.4</b>', '<b>★ 4,4</b>'), ('<b>★ 4.9</b>', '<b>★ 4,9</b>'), ('· 38 Google reviews', '· 38 avis Google'), ('· 97 Google reviews', '· 97 avis Google'),
  ('15 → 38 reviews, rated 3.8 → 4.4', '15 → 38 avis, note 3,8 → 4,4'), ('Site in 3 languages, speed 93/100 (was 73)', 'Site en 3 langues, vitesse 93/100 (73 avant)'), ('Class app in use every day', 'Appli de cours utilisée chaque jour'),
  ('33 → 97 reviews, rated 4.9', '33 → 97 avis, note 4,9'), ('×3.6 visits from Google and Maps', '×3,6 de visites venues de Google et Maps'), ('Named in 5 of 8 AI answers tested', 'Citée dans 5 réponses d’IA sur 8 testées'), ('Named in 8 of 8 AI answers tested', 'Cité dans 8 réponses d’IA sur 8 testées'), ('Top 2 on Google Maps for “Chinese calligraphy class”', 'Dans les 2 premiers sur Google Maps pour « Chinese calligraphy class »'), ('8 → 24 visits a day', '8 → 24 visites par jour'),
  ('Google reviews from 33 to 97, 240 bookings made online in 8 weeks, 3.6 times more visits from Google and Maps. Counted from 22 October to 14 December 2026. Results vary: I never promise a rank or a number of reviews.', 'Avis Google de 33 à 97, 240 réservations faites en ligne en 8 semaines, 3,6 fois plus de visites venues de Google et Maps. Compté du 22 octobre au 14 décembre 2026. Les résultats varient : je ne promets jamais un rang ni un nombre d’avis.'),
@@ -155,7 +155,7 @@ STAGE = '<div class="pp-stage" aria-hidden="true"><div class="pp-map"></div><div
 m = re.search(r'<main[^>]*>', s); assert m; s = s[:m.end()] + tr(STAGE) + s[m.end():]
 
 # ---------- scripts ----------
-s = re.sub(r'<script src="/js/brief\.js[^"]*"[^>]*></script>', '<script src="/js/ap-gkey.js?v=1" defer></script><script src="/js/ap-google.js?v=1" defer></script><script src="/js/ap-audit.js?v=5" defer></script><script src="/js/ap-site.js?v=13" defer></script>', s, count=1)
+s = re.sub(r'<script src="/js/brief\.js[^"]*"[^>]*></script>', '<script src="/js/ap-gkey.js?v=1" defer></script><script src="/js/ap-google.js?v=1" defer></script><script src="/js/ap-audit.js?v=5" defer></script><script src="/js/ap-site.js?v=14" defer></script>', s, count=1)
 # 15 Dec 2026, 0 h 47, Vincent: "on va virer la roue du site". The wheel section and its script leave the page;
 # the 3D rings around each business stay for now (his "a voir").
 i, j = cut('<section class="chain">', '</section>'); s = s[:i] + s[j:]

@@ -28,6 +28,7 @@
   function segs(step) { return links(step).map(function (li) { return li.classList.contains('on') ? 1 : 0; }); }
   function clientStep(k) { return steps.filter(function (s) { return s.getAttribute('data-ch') === 'client' && +s.getAttribute('data-k') === k; })[0]; }
   function shotFor(id) { var c = gl.city, w = wide();
+    if (id === 'hero' && FOR && YOU.pinned) return { k: YOU.k, d: w ? 11 : 13, az: -.42, el: .4, ox: w ? .2 : 0, oy: w ? -.02 : -.17, y: .8 };
     if (id === 'hero') return w ? { x: c.x - 1.5, z: c.z + 1, y: 0, d: 22, az: -.34, el: .46, ox: .13, oy: -.1 } : { x: c.x, z: c.z + 1, y: 0, d: window.innerWidth < 560 ? 58 : 42, az: -.34, el: .62, ox: 0, oy: -.17 };
     if (id === 'city') return { x: c.x, z: c.z, y: 0, d: w ? 30 : 40, az: -.1, el: .8, ox: w ? .08 : 0, oy: -.14 };
     if (id === 'offer') return { x: c.x + .5, z: c.z + 1, y: 0, d: w ? 25 : 34, az: .2, el: .44, ox: w ? .04 : 0, oy: -.1 };
@@ -40,9 +41,10 @@
   function play(k, step) { clearInterval(auto); var ls = links(step), i = Math.max(0, ls.findIndex(function (x) { return x.classList.contains('on'); })); setAct(k, step, i);
     if (!FREEZE) auto = setInterval(function () { i = (i + 1) % ls.length; setAct(k, step, i); }, 2600); }
   function enter(id) { if (!gl || id === cur) return; cur = id; clearInterval(auto); auto = 0;
-    gl.shot(shotFor(id)); gl.focus(id === 'you' && YOU.pinned ? YOU.k : /^c\d/.test(id) ? +id.slice(1) : -1); gl.torch(id === 'offer' || /^c\d/.test(id) || (id === 'you' && YOU.pinned) ? 0 : 1);
+    gl.shot(shotFor(id)); gl.focus(id === 'you' && YOU.pinned ? YOU.k : /^c\d/.test(id) ? +id.slice(1) : -1); gl.torch(id === 'offer' || (id === 'hero' && FOR) || /^c\d/.test(id) || (id === 'you' && YOU.pinned) ? 0 : 1);
     stage.classList.toggle('lx-names', id === 'you'); stage.classList.toggle('lx-quiet', id !== 'hero' && id !== 'you');
     clients.forEach(function (c, k) { var st = clientStep(k), mine = id === 'c' + k; gl.wheel(k, { show: mine, segs: st ? segs(st) : [1, 1, 1, 1, 1, 1, 1], act: false, call: '', glow: id === 'offer' ? .5 : 0, nums: mine, dim: id === 'you' && YOU.pinned }); if (mine && st) play(k, st); });
+    clients.forEach(function (c, k) { var away = !!FOR && YOU.pinned && (id === 'hero' || id === 'you'); gl.pins[k].medOff = away; gl.wheel(k, { hideChip: away, dim: away || (id === 'you' && YOU.pinned) }); });   /* on a personal link, nobody else's logo beside the visitor's pin */
     if (YOU.k >= 0) gl.wheel(YOU.k, { show: YOU.pinned && id === 'you' });
     gl.pick(id === 'you' ? tapped : null);
     steps.forEach(function (s) { s.classList.toggle('is-in', stepId(s) === id); }); }
@@ -55,6 +57,13 @@
     var f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function (t) { if (!t.trim()) { f.appendChild(document.createTextNode(t)); return; } var s = document.createElement('i'); s.className = 'lx-w'; s.textContent = t; words.push(s); f.appendChild(s); }); n.replaceChild(f, c); }); })(darkS.querySelector('h2'));
   var WORLDS = [].slice.call(sec.querySelectorAll('.lx-client')).map(function (a) { return { a: a, k: +a.getAttribute('data-k'), pin: a.querySelector('.lx-pin'), w: a.querySelector('.lx-world'), wall: a.querySelector('.lx-wall'), intro: a.querySelector('.lx-intro'), vids: [].slice.call(a.querySelectorAll('video')), x: null }; });
   WORLDS.forEach(function (o) { o.pin.addEventListener('focusin', function (e) { o.pin.scrollLeft = o.pin.scrollTop = 0; if (o.wall.contains(e.target)) { o.pin.scrollLeft = 0; var r = o.a.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top + (r.height - window.innerHeight) * .87); } }); });
+  /* the personal link (16 Dec 2026): /?for=Café Lotus&at=11.5625,104.9225 opens the page on that business, on its own street, in the dark.
+     The words ask a question, they claim nothing about the business. Text only, 40 characters at most; nothing is sent anywhere until the visitor runs the check. */
+  var FOR = null; (function () { var o = window.AP_FOR || { n: qs('for'), at: qs('at') }, m = String(o.at || '').match(/^(-?\d{1,2}\.\d+),\s*(-?\d{2,3}\.\d+)$/), n = String(o.n || '').replace(/\+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); if (!m || n.length < 2 || KM || !heroT) return;
+    FOR = { n: n, lat: +m[1], lng: +m[2] }; var h = heroT.querySelector('h1'), l = heroT.querySelector('.lede'), b = heroT.querySelector('.cta .btn'), em = document.createElement('em'); body.classList.add('lx-for');
+    h.textContent = ''; var a = document.createElement('span'); a.textContent = n + '.'; h.appendChild(a); h.appendChild(document.createTextNode(' ')); em.textContent = FR ? 'On vous trouve ?' : 'Can they find you?'; h.appendChild(em); h.style.setProperty('--n', Math.max(11, n.length + 1));
+    if (l) l.textContent = FR ? 'Voici votre rue, ce soir. Vos clients cherchent sur Google, sur Maps ou demandent à une IA. Regardez ce qu’ils trouvent.' : 'This is your street, tonight. Customers search on Google, on Maps, or ask an AI. See what they find.';
+    if (b && b.firstChild) { for (var i = 0; i < b.childNodes.length; i++) if (b.childNodes[i].nodeType === 3 && b.childNodes[i].textContent.trim()) { b.childNodes[i].textContent = FR ? 'Voir mon bilan gratuit' : 'See my free check'; break; } } })();
   function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function ez(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
   function lights() { var vh = window.innerHeight, vw = window.innerWidth, ink = false, full = false, cover = false, move = false, id = 'hero', i, r;
@@ -203,7 +212,7 @@
       gl = window.APCity3D.create({ box: mapBox, items: items, marks: marks, mode: 'site', dark: 1, hour: 21, onReady: function () { stage.classList.add('is-on'); },
         onPin: function (k) { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
         onLand: function () { say(L.landed); } });
-      YOU.k = items.length - 1; window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', function () { cur = ''; onScroll(); });
+      YOU.k = items.length - 1; if (FOR) { var near0 = near(FOR.lat, FOR.lng); if (bizIn) { bizIn.value = FOR.n; sync(); } if (place(FOR.lat, FOR.lng, FOR.n, near0, true)) { cur = ''; lights(); } } window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', function () { cur = ''; onScroll(); });
       /* test hooks: ?czfreeze&ch=hero|city|c0|c1|offer|you  &st=3 (link in front)  &pin=lat,lng  &lit */
       var ch = qs('ch'); if (ch) { var pin = qs('pin'); if (pin) { var a = pin.split(','); place(+a[0], +a[1], qs('pl') || 'Street 240', 'Daun Penh'); if (/[?&]lit\b/.test(location.search)) light(); if (/[?&]run\b/.test(location.search) && bizIn) { bizIn.value = qs('biz') || 'Demo Spa'; sync(); check(); } }
         var tgt = ch === 'hero' ? null : steps.filter(function (s) { return stepId(s) === ch; })[0]; if (tgt) { tgt.classList.add('in'); (tgt.querySelector('.pp-card') || tgt).scrollIntoView({ block: 'start' }); }

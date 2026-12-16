@@ -67,7 +67,7 @@
   function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function ez(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
   function lights() { var vh = window.innerHeight, vw = window.innerWidth, ink = false, full = false, cover = false, move = false, id = 'hero', i, r;
-    r = darkS.getBoundingClientRect(); var out = 1 - ez((vh * 1.02 - r.top) / (vh * .42)); if (heroT) { heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; } if (r.top < vh * .6) id = 'city';
+    r = darkS.getBoundingClientRect(); var out = hero ? 1 - ez((-hero.getBoundingClientRect().top / vh - .06) / .24) : 0; if (heroT) { heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; } if (r.top < vh * .6) id = 'city';
     var n = Math.round(cl((vh * .45 - r.top) / (r.height - vh * .9), 0, 1) * words.length); for (i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
     WORLDS.forEach(function (o) { var b = o.a.getBoundingClientRect(), vis = b.top < vh && b.bottom > 0; if (b.top < vh * .55) id = 'c' + o.k; var p = cl(-b.top / Math.max(1, b.height - vh), 0, 1), op = vis ? ez((p - .13) / .13) * (1 - ez((p - .9) / .1)) : 0;
       var xy = gl ? gl.xy(o.k) : [vw * .7, vh * .45], x = cl(xy[0], 0, vw), y = cl(xy[1], 0, vh), R = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.02 * op;

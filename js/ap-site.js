@@ -32,6 +32,7 @@
     if (id === 'hero') return w ? { x: c.x - 1.5, z: c.z + 1, y: 0, d: 22, az: -.34, el: .46, ox: .13, oy: -.1 } : { x: c.x, z: c.z + 1, y: 0, d: window.innerWidth < 560 ? 58 : 42, az: -.34, el: .62, ox: 0, oy: -.17 };
     if (id === 't0') return { k: 1, d: w ? 19 : 22, az: -.2, el: .5, ox: w ? .24 : .1, oy: w ? -.06 : -.2, y: .9 };
     if (id === 't1') return { k: 1, d: w ? 15 : 18, az: .35, el: .42, ox: w ? .4 : .3, oy: w ? -.1 : -.2, y: .9 };
+    if (id === 't3') return { k: 1, d: w ? 19 : 20, az: 1.15, el: .46, ox: w ? .36 : .3, oy: w ? -.12 : -.2, y: .9 };
     if (id === 't2') return { k: 1, d: w ? 12 : 13, az: .75, el: .36, ox: w ? .39 : .34, oy: w ? -.12 : -.2, y: .9 };
     if (id === 'offer') return { x: c.x + .5, z: c.z + 1, y: 0, d: w ? 25 : 34, az: .2, el: .44, ox: w ? .04 : 0, oy: -.1 };
     if (id === 'you') return YOU.pinned ? { k: YOU.k, d: w ? 12.5 : 13, az: -.3, el: .55, ox: w ? .2 : 0, oy: w ? 0 : -.2, y: .8 } : { x: c.x, z: c.z, y: 0, d: w ? 26 : 34, az: -.06, el: 1.02, ox: w ? .16 : 0, oy: w ? 0 : -.2 };
@@ -41,7 +42,7 @@
     gl.wheel(k, { act: i, call: '<b>' + esc(v ? v.textContent : '') + '</b><i>' + esc(t ? t.textContent : '') + '</i>', callOff: !on });
     if (user) { clearInterval(auto); auto = 0; } }
   function enter(id) { if (!gl || id === cur) return; cur = id; clearInterval(auto); auto = 0;
-    gl.shot(shotFor(id)); gl.focus(id === 'you' && YOU.pinned ? YOU.k : /^c\d/.test(id) ? +id.slice(1) : id === 't2' ? 1 : -1); gl.torch(id === 'offer' || (id === 'hero' && FOR) || /^c\d/.test(id) || id === 't2' || (id === 'you' && YOU.pinned) ? 0 : 1);
+    gl.shot(shotFor(id)); gl.focus(id === 'you' && YOU.pinned ? YOU.k : /^c\d/.test(id) ? +id.slice(1) : id === 't2' || id === 't3' ? 1 : -1); gl.torch(id === 'offer' || (id === 'hero' && FOR) || /^c\d/.test(id) || id === 't2' || id === 't3' || (id === 'you' && YOU.pinned) ? 0 : 1);
     stage.classList.toggle('lx-names', id === 'you'); stage.classList.toggle('lx-quiet', id !== 'hero' && id !== 'you');
     clients.forEach(function (c, k) { var st = clientStep(k), mine = id === 'c' + k; gl.wheel(k, { show: mine, segs: [1, 1, 1, 1, 1, 1, 1], act: false, call: '', glow: id === 'offer' ? .5 : 0, nums: false, dim: id === 'you' && YOU.pinned }); });
     clients.forEach(function (c, k) { var away = !!FOR && YOU.pinned && (id === 'hero' || id === 'you'); gl.pins[k].medOff = away; gl.wheel(k, { hideChip: away, dim: away || (id === 'you' && YOU.pinned) }); });   /* on a personal link, nobody else's logo beside the visitor's pin */
@@ -67,8 +68,8 @@
   function lights() { var vh = window.innerHeight, vw = window.innerWidth, ink = false, full = false, cover = false, move = false, id = 'hero', i, r;
     r = taleS.getBoundingClientRect(); var out = hero ? 1 - ez((-hero.getBoundingClientRect().top / vh - .06) / .24) : 0; if (heroT) { heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; } 
     /* the story: a customer searches, chooses, books. Three beats, one phone; the scroll types the words and moves from one beat to the next */
-    if (r.top < vh * .7) { var tp = cl(-r.top / Math.max(1, r.height - vh), 0, 1), bt = tp < .36 ? 0 : tp < .66 ? 1 : 2, Q = typeEl.getAttribute('data-q'), tn = Math.round(cl((vh * .35 - r.top) / (vh * .75), 0, 1) * Q.length);
-      id = 't' + bt; taleS.setAttribute('data-b', bt); if (typeEl.textContent.length !== tn) typeEl.textContent = Q.slice(0, tn); taleS.classList.toggle('typed', tn === Q.length); taleS.classList.toggle('tap', (tp > .28 && bt === 0) || (tp > .58 && bt === 1)); taleS.classList.toggle('done', tp > .74); if (phone) phone.set({ tp: tp, ty: tn }); }
+    if (r.top < vh * .7) { var tp = cl(-r.top / Math.max(1, r.height - vh), 0, 1), bt = tp < .3 ? 0 : tp < .54 ? 1 : tp < .775 ? 2 : 3, Q = typeEl.getAttribute('data-q'), tn = Math.round(cl((vh * .35 - r.top) / (vh * .75), 0, 1) * Q.length);
+      id = 't' + bt; taleS.setAttribute('data-b', bt); if (typeEl.textContent.length !== tn) typeEl.textContent = Q.slice(0, tn); taleS.classList.toggle('typed', tn === Q.length); taleS.classList.toggle('tap', (tp > .24 && bt === 0) || (tp > .5 && bt === 1)); taleS.classList.toggle('done', tp > .68); if (phone) phone.set({ tp: tp, ty: tn }); }
     if (phone) phone.set({ i: cl((vh * .85 - r.top) / (vh * .8), 0, 1), o: 1 - cl((WORLDS[0].a.getBoundingClientRect().top - vh * .12) / (vh * .42), 0, 1) }); if (phone && FREEZE) gl.redraw();
     var tf = cl((WORLDS[0].a.getBoundingClientRect().top - vh * .02) / (vh * .3), 0, 1); taleS.firstElementChild.style.opacity = tf;
     WORLDS.forEach(function (o) { var b = o.a.getBoundingClientRect(), vis = b.top < vh && b.bottom > 0; if (b.top < vh * .3) id = 'c' + o.k; var p = cl(-b.top / Math.max(1, b.height - vh), 0, 1), op = vis ? ez((p - .02) / .4) * (1 - ez((p - .86) / .14)) : 0;
@@ -80,10 +81,10 @@
       if (!o.eager && b.top < vh * 3.5) { o.eager = true; [].slice.call(o.wd.querySelectorAll('img')).forEach(function (m) { m.loading = 'eager'; }); }   /* the pictures are asked for before the circle opens: no empty frame when one scrolls fast */
       if (op > .985) cover = true; if (R > Math.hypot(vw * .93 - x, y - 36) && o.k === 0) { ink = true; full = R > Math.hypot(x - 40, y - 36); }
       o.wd.style.setProperty('--e', (1 - ez((p - .12) / .4)).toFixed(3)); });
-    r = offerS.getBoundingClientRect(); if (r.top < vh * .45) id = 'offer'; var lit = id === 'offer' ? cl((vh * .45 - r.top) / (vh * .75), 0, 1) : 0; offerS.classList.toggle('lit', lit > .5 || !gl);
+    r = offerS.getBoundingClientRect(); if (r.top < vh * .45) id = 'offer'; var lit = id === 'offer' ? cl((vh * .45 - r.top) / (vh * .75), 0, 1) : 0; offerS.classList.toggle('lit', lit > .5 || !gl); offerS.style.setProperty('--off', cl((r.bottom / vh - .72) / .22, 0, 1).toFixed(3));
     if (r.bottom < 0) cover = true; r = youS.getBoundingClientRect(); if (r.top < vh) cover = false; if (r.top < vh * .55) { id = 'you'; lit = 0; }
     var bd = sec.querySelector('.lx-band'); if (bd) { var br = bd.getBoundingClientRect(); if (br.top < 44 && br.bottom > 44) ink = full = true; } body.classList.toggle('lx-ink', ink); body.classList.toggle('lx-full', full);
-    if (gl) { gl.wave(lit * 34); if (r.bottom < 0) gl.active(false); else { gl.active(!cover); enter(id); } }
+    if (gl) { var spa = (id === 't2' && taleS.classList.contains('done')) || id === 't3' || id === 'c1'; gl.wave(spa ? 15 : lit * 34, spa ? 1 : null); if (r.bottom < 0) gl.active(false); else { gl.active(!cover); enter(id); } }
     if (move && !loopOn && !FREEZE) { loopOn = 1; requestAnimationFrame(function () { loopOn = 0; lights(); }); } }
   if (!calm) window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; sec.style.setProperty('--mx', (e.clientX / window.innerWidth * 2 - 1).toFixed(3)); sec.style.setProperty('--my', (e.clientY / window.innerHeight * 2 - 1).toFixed(3)); }, { passive: true });
   var ticking = false;
@@ -216,7 +217,7 @@
       gl = window.APCity3D.create({ box: mapBox, items: items, marks: marks, mode: 'site', dark: 1, hour: 21, onReady: function () { stage.classList.add('is-on'); },
         onPin: function (k) { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
         onLand: function () { say(L.landed); } });
-      phone = KM ? null : gl.phone(1, FR ? { q: typeEl.getAttribute('data-q'), photos: 'Vos photos', prices: 'Vos prix', yrev: 'Vos avis', reviews: 'Avis Google', kind: 'Spa de beauté · rue 312', site: 'Site web', dir: 'Itinéraire', nb: 'Nouvelle réservation', when: 'Demain, 9 h 00', ok: 'Réservé' } : { q: typeEl.getAttribute('data-q'), photos: 'Your photos', prices: 'Your prices', yrev: 'Your reviews', reviews: 'Google reviews', kind: 'Beauty spa · Street 312', site: 'Website', dir: 'Directions', nb: 'New booking', when: 'Tomorrow, 9:00 am', ok: 'Booked' }, function () { stage.classList.add('is-phone'); body.classList.add('lx-3d'); lights(); });
+      phone = KM ? null : gl.phone(1, FR ? { q: typeEl.getAttribute('data-q'), photos: 'Vos photos', prices: 'Vos prix', yrev: 'Vos avis', reviews: 'Avis Google', kind: 'Spa de beauté · rue 312', site: 'Site web', dir: 'Itinéraire', nb: 'Nouvelle réservation', when: 'Demain, 9 h 00', ok: 'Réservé', f1: 'Vos avis', f2: 'Votre site', f3: 'Le SEO', ask: 'Demander à l’IA', aiq: ['Un bon spa à Tonle', 'Bassac, Phnom Penh ?'], aia: 'Essayez Moana Beauty Spa.', mon: 'Votre mois', mon2: 'Dans votre appli', g1: 'Plus d’avis', g2: 'Plus de réservations', g3: 'Plus de revenus', r1: 'Nouvelles réservations', r2: 'Clientes qui reviennent' } : { q: typeEl.getAttribute('data-q'), photos: 'Your photos', prices: 'Your prices', yrev: 'Your reviews', reviews: 'Google reviews', kind: 'Beauty spa · Street 312', site: 'Website', dir: 'Directions', nb: 'New booking', when: 'Tomorrow, 9:00 am', ok: 'Booked', f1: 'Reviews', f2: 'Website', f3: 'SEO', ask: 'Ask an AI', aiq: ['Best beauty spa in Tonle', 'Bassac, Phnom Penh?'], aia: 'Try Moana Beauty Spa.', mon: 'Your month', mon2: 'In your app', g1: 'More reviews', g2: 'More bookings', g3: 'More revenue', r1: 'New bookings', r2: 'Clients who come back' }, function () { stage.classList.add('is-phone'); body.classList.add('lx-3d'); lights(); });
       YOU.k = items.length - 1; if (FOR) { var near0 = near(FOR.lat, FOR.lng); if (bizIn) { bizIn.value = FOR.n; sync(); } if (place(FOR.lat, FOR.lng, FOR.n, near0, true)) { cur = ''; lights(); } } window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', function () { cur = ''; onScroll(); });
       /* test hooks: ?czfreeze&ch=hero|city|c0|c1|offer|you  &st=3 (link in front)  &pin=lat,lng  &lit */
       var ch = qs('ch'); if (ch) { var pin = qs('pin'); if (pin) { var a = pin.split(','); place(+a[0], +a[1], qs('pl') || 'Street 240', 'Daun Penh'); if (/[?&]lit\b/.test(location.search)) light(); if (/[?&]run\b/.test(location.search) && bizIn) { bizIn.value = qs('biz') || 'Demo Spa'; sync(); check(); } }
@@ -224,7 +225,7 @@
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   function boot() { if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 300); return; }
-    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-phone3d.js?v=1', function () { load('/js/ap-city3d.js?v=11', start); }); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
+    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-phone3d.js?v=5', function () { load('/js/ap-city3d.js?v=16', start); }); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();
 /* the film under the hero: fetched only when it comes on screen, the small file on a phone, then it plays without sound, in a loop */

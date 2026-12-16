@@ -196,14 +196,17 @@
     function QM(u, fs) { var m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fs }); m.blending = THREE.NoBlending; m.depthTest = false; m.depthWrite = false; return m; }
     var mBright = QM({ t: { value: null }, th: { value: 1.6 } }, 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); float k = max(0., l - th) / max(l, 1e-4); gl_FragColor = vec4(min(c * k, vec3(24.)), 1.); }');
     var mBlur = QM({ t: { value: null }, dir: { value: new THREE.Vector2() } }, 'uniform sampler2D t; uniform vec2 dir; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * .227; c += texture2D(t, vUv + dir * 1.3846).rgb * .3162; c += texture2D(t, vUv - dir * 1.3846).rgb * .3162; c += texture2D(t, vUv + dir * 3.2308).rgb * .0703; c += texture2D(t, vUv - dir * 3.2308).rgb * .0703; gl_FragColor = vec4(c, 1.); }');
-    var mComp = QM({ tS: { value: null }, tB1: { value: null }, tB2: { value: null }, tB3: { value: null }, uT: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uVig: { value: O.mode === 'site' ? .3 : .55 } }, [
-      'uniform sampler2D tS; uniform sampler2D tB1; uniform sampler2D tB2; uniform sampler2D tB3; uniform float uT; uniform float uVig; uniform vec2 uRes; varying vec2 vUv;',
+    var mComp = QM({ tS: { value: null }, tB1: { value: null }, tB2: { value: null }, tB3: { value: null }, tF: { value: null }, uDof: { value: 0 }, uT: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uVig: { value: O.mode === 'site' ? .3 : .55 } }, [
+      'uniform sampler2D tS; uniform sampler2D tB1; uniform sampler2D tB2; uniform sampler2D tB3; uniform sampler2D tF; uniform float uDof; uniform float uT; uniform float uVig; uniform vec2 uRes; varying vec2 vUv;',
       'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
-      'void main(){ vec3 c = max(texture2D(tS, vUv).rgb + texture2D(tB1, vUv).rgb * .3 + texture2D(tB2, vUv).rgb * .32 + texture2D(tB3, vUv).rgb * .4, 0.);',
+      'void main(){ vec4 s0 = texture2D(tS, vUv); if (uDof > .01) s0.rgb = mix(s0.rgb, texture2D(tF, vUv).rgb * mix(1., .62, uDof), clamp(s0.a, 0., 1.) * smoothstep(.0, .35, uDof)); vec3 c = max(s0.rgb + texture2D(tB1, vUv).rgb * .3 + texture2D(tB2, vUv).rgb * .32 + texture2D(tB3, vUv).rgb * .4, 0.);',
       ' float m = max(c.r, max(c.g, c.b)); float tm = 1. - exp(-m * 1.08); c = m > 1e-5 ? c * (tm / m) : vec3(0.); c = mix(c, tm * vec3(1., .88, .66), smoothstep(3.2, 14., m) * .55);',
       ' c = mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(vec3(.0031308), c));',
       ' vec2 d = vUv - .5; c *= 1. - uVig * smoothstep(.35, .85, length(d * vec2(1., 1.15)));',
       ' c += (h(vUv * uRes + fract(uT) * 91.) - .5) * .024; gl_FragColor = vec4(max(c, 0.), 1.); }'].join('\n'));
+    /* depth of field: what is marked with alpha 0 (the phone and its cards) stays sharp, the city behind turns into discs of light */
+    var rtF = new THREE.WebGLRenderTarget(4, 4, rtOpt), TAPS = mobile ? 18 : 44;
+    var mDof = QM({ t: { value: null }, r: { value: new THREE.Vector2() } }, 'uniform sampler2D t; uniform vec2 r; varying vec2 vUv; void main(){ vec3 c = vec3(0.); float w = 1e-4; for (int i = 0; i < ' + TAPS + '; i++) { float f = float(i), a = f * 2.39996, q = sqrt((f + .5) / ' + TAPS + '.); vec4 s = texture2D(t, vUv + vec2(cos(a), sin(a)) * q * r); vec3 k = min(max(s.rgb, 0.), vec3(9.)); float m = smoothstep(.9, .99, s.a) * (1. + 1.1 * min(4., max(k.r, max(k.g, k.b)))); c += k * m; w += m; } gl_FragColor = vec4(c / w, 1.); }');
     function pass(mat, target) { quad.material = mat; renderer.setRenderTarget(target); renderer.render(qScene, qCam); }
     function blur(src, tmp, dst, s) { mBlur.uniforms.t.value = src.texture; mBlur.uniforms.dir.value.set(s / tmp.width, 0); pass(mBlur, tmp); mBlur.uniforms.t.value = tmp.texture; mBlur.uniforms.dir.value.set(0, s / dst.height); pass(mBlur, dst); }
 
@@ -226,14 +229,14 @@
     var DK = { d: O.dark || 0, dT: O.dark || 0, w: 0, wT: 0, tz: 0, on: 1, px: .62, py: .42, seen: false, fog: new THREE.Color(), x: 0, z: 0 };
     window.addEventListener('pointermove', function (e) { DK.seen = e.pointerType !== 'touch'; DK.px = e.clientX / window.innerWidth; DK.py = e.clientY / window.innerHeight; }, { passive: true });
     function step2(t, dt) { var f = FREEZE ? 1 : 1 - Math.exp(-dt * 3), q; DK.d += (DK.dT - DK.d) * f; DK.w += (DK.wT - DK.w) * (FREEZE ? 1 : 1 - Math.exp(-dt * 2.4)); GU.uDark.value = DK.d;
-      GU.uWave.value.set(CITY.x, CITY.z, DK.w, DK.w > .3 ? cl(1.4 - DK.w / 30, 0, 1) : 0);
+      GU.uWave.value.set(DK.cx != null ? DK.cx : CITY.x, DK.cz != null ? DK.cz : CITY.z, DK.w, DK.w > .3 ? cl(1.4 - DK.w / 30, 0, 1) : 0);
       for (q = 0; q < pins.length; q++) pins[q].foc = (pins[q].foc || 0) + ((pins[q].focT || 0) - (pins[q].foc || 0)) * (FREEZE ? 1 : 1 - Math.exp(-dt * 1.6));
       if (!DK.seen) { DK.px = .5 + .3 * Math.sin(t * .37 + 1.2); DK.py = .5 + .2 * Math.sin(t * .53); }
       ndc.set(DK.px * 2 - 1, -(DK.py * 2 - 1)); ray.setFromCamera(ndc, camera); var g = ray.ray.intersectPlane(plane, V); if (g && V.distanceTo(camera.position) < 60) { var e = FREEZE ? 1 : 1 - Math.exp(-dt * 7); DK.x += (V.x - DK.x) * e; DK.z += (V.z - DK.z) * e; }
       DK.tz += (DK.on - DK.tz) * f; GU.uTorch.value.set(DK.x, DK.z, .62 * DK.tz, 2.1 + cam.d * .035);
       var lum = 1 - DK.d * .8 * (1 - cl(DK.w / 24, 0, 1) * .7); DK.fog.copy(fogC).multiplyScalar(lum); scene.background = DK.fog; scene.fog.color.copy(DK.fog); }
 
-    var phone = null;
+    var phone = null, DOF = 0, slow2 = 0;
     function render(t, dt) {
       if (T0 < 0) T0 = t; var tt = TT = FREEZE ? 9 : t - T0, k, n, nSpot = 0, d = place(t, dt);
       sxm += (mx - sxm) * Math.min(1, dt * 3.5); sym += (my - sym) * Math.min(1, dt * 3.5); GU.uTime.value = t; GU.uGlow.value = SKY.glow; GU.uNight.value = 1 - .9 * SKY.day;
@@ -287,14 +290,15 @@
           if (ok) { placed.push([sx, sy, nm.w]); nm.el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,-50%)'; } }
         if (ok !== nm.on) { nm.on = ok; nm.el.classList.toggle('is-v', ok); } }
       BX.length = 0;
-      if (phone) phone.frame(t, dt, W, H, sxm, sym);
+      var dof = phone ? phone.frame(t, dt, W, H, sxm, sym) || 0 : 0;
       if (!FREEZE) stepSparks(dt); ptM.uniforms.uT.value = t;
       renderer.setRenderTarget(rtS); renderer.render(scene, camera);
+      DOF = dof; if (dof > .01) { mDof.uniforms.t.value = rtS.texture; mDof.uniforms.r.value.set(.019 * dof * H / W, .019 * dof); pass(mDof, rtF); blur(rtF, rtB, rtF, .9); }
       mBright.uniforms.t.value = rtS.texture; pass(mBright, rtA); blur(rtA, rtB, rtA, 1); blur(rtA, rtB, rtC, 2.2); blur(rtC, rtD, rtE, 2.4);
-      var mc = mComp.uniforms; mc.tS.value = rtS.texture; mc.tB1.value = rtA.texture; mc.tB2.value = rtC.texture; mc.tB3.value = rtE.texture; mc.uT.value = t; pass(mComp, null);
+      var mc = mComp.uniforms; mc.tS.value = rtS.texture; mc.tB1.value = rtA.texture; mc.tB2.value = rtC.texture; mc.tB3.value = rtE.texture; mc.uT.value = t; mc.tF.value = rtF.texture; mc.uDof.value = dof; pass(mComp, null);
     }
     function fit() { W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; renderer.setPixelRatio(DPR = Math.min(window.devicePixelRatio || 1, 2, DPRMAX)); renderer.setSize(W, H, false);
-      var pw = Math.round(W * DPR), ph = Math.round(H * DPR); rtS.setSize(pw, ph); rtA.setSize(pw >> 1, ph >> 1); rtB.setSize(pw >> 1, ph >> 1); rtC.setSize(pw >> 2, ph >> 2); rtD.setSize(pw >> 3, ph >> 3); rtE.setSize(pw >> 3, ph >> 3); mComp.uniforms.uRes.value.set(pw, ph);
+      var pw = Math.round(W * DPR), ph = Math.round(H * DPR); rtS.setSize(pw, ph); rtF.setSize(pw >> 1, ph >> 1); rtA.setSize(pw >> 1, ph >> 1); rtB.setSize(pw >> 1, ph >> 1); rtC.setSize(pw >> 2, ph >> 2); rtD.setSize(pw >> 3, ph >> 3); rtE.setSize(pw >> 3, ph >> 3); mComp.uniforms.uRes.value.set(pw, ph);
       camera.aspect = W / H; camera.updateProjectionMatrix(); ptM.uniforms.uPx.value = ph / (2 * Math.tan(FOV / 2 * Math.PI / 180)); if (FREEZE) render(2, 0); }
     function loaded() { /* the two images are in: read them once on the CPU (where is a street, where is water), light the lamps */
       try { var c = document.createElement('canvas'); c.width = c.height = MS; var x = c.getContext('2d'), q, dta; x.drawImage(tSt.image, 0, 0, MS, MS); dta = x.getImageData(0, 0, MS, MS).data; stM = new Uint8Array(MS * MS); for (q = 0; q < MS * MS; q++) stM[q] = dta[q * 4];
@@ -316,6 +320,7 @@
     var raf = 0, last = 0, T = 0, vis = false, slow = 0, frames = 0;
     function tick(now) { raf = 0; if (!vis) return; var raw = (now - last) / 1000 || 0, dt = Math.min(.05, raw); last = now; T += dt;
       if (ready && frames++ > 20 && frames < 260) { slow += raw > .034 ? 1 : -.5; if (slow > 30) { slow = -1e9; renderer.shadowMap.enabled = false; key.castShadow = false; ground.needsUpdate = true; blockM.needsUpdate = true; pins.forEach(function (p) { p.wh.material.needsUpdate = true; }); DPRMAX = Math.max(1, DPR * .7); fit(); } }
+      if (DOF > .01 && raw < .25) { slow2 = Math.max(0, slow2 + (raw > .03 ? 1 : -.4)); if (slow2 > 24 && DPR > .8) { slow2 = 0; DPRMAX = Math.max(.75, DPR * .75); fit(); } }   /* the phone costs more than the city: a device that struggles gets a lighter picture, not a jerky one */
       render(T, dt); raf = requestAnimationFrame(tick); }
     function wake() { if (!raf && vis && !FREEZE) { last = performance.now(); raf = requestAnimationFrame(tick); } }
     if (O.mode !== 'site' && 'IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; wake(); }).observe(box); } else { vis = true; wake(); }
@@ -336,7 +341,7 @@
         var tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4;
         if (!p.med) { p.medFace = new THREE.MeshStandardMaterial({ map: tx, emissive: new THREE.Color(1, 1, 1), emissiveMap: tx, emissiveIntensity: .7, roughness: .5, metalness: 0, envMapIntensity: .35 }); p.med = p.mkMed(p.medFace); } else { p.medFace.map = p.medFace.emissiveMap = tx; p.medFace.needsUpdate = true; }
         p.medOff = false; p.medT0 = FREEZE ? -9 : TT; if (FREEZE) render(2, 0); },
-      dark: function (v) { DK.dT = v; }, wave: function (v) { DK.wT = v; }, torch: function (v) { DK.on = v; }, focus: function (k) { pins.forEach(function (p, i) { p.focT = i === k ? 1 : 0; }); },
+      dark: function (v) { DK.dT = v; }, wave: function (v, k) { if (v > 0) { DK.cx = k != null ? pins[k].x : CITY.x; DK.cz = k != null ? pins[k].z : CITY.z; } DK.wT = v; }, torch: function (v) { DK.on = v; }, focus: function (k) { pins.forEach(function (p, i) { p.focT = i === k ? 1 : 0; }); },
       freeze: function (px, py) { DK.seen = true; DK.px = px; DK.py = py; render(2, 0); render(2, 0); },
       pick: function (cb) { picking = cb || null; cv.style.cursor = cb ? 'crosshair' : ''; },
       water: function (x, z) { return mask(waM, x, z) > .5; },
@@ -345,7 +350,7 @@
       logo: function (k) { var p = pins[k]; if (!p.med || !p.med.visible) return null; var g = p.g.scale.x, r = MR * p.med.scale.x * g, y = p.med.position.y * g; V.set(p.x, y, p.z).project(camera); var x0 = (V.x * .5 + .5) * W, y0 = (-V.y * .5 + .5) * H; V.set(p.x + Math.cos(cam.az) * r, y, p.z - Math.sin(cam.az) * r).project(camera); return [x0, y0, Math.hypot((V.x * .5 + .5) * W - x0, (-V.y * .5 + .5) * H - y0)]; },
       face: function (k, v) { if (pins[k]) pins[k].facT = v ? 1 : 0; },
       /* the phone of the story (js/ap-phone3d.js), in the same scene and the same light. k: the pin it comes from */
-      phone: function (k, text, onReady) { if (phone || !window.APPhone3D) return phone; var p = pins[k]; phone = window.APPhone3D.create({ THREE: THREE, scene: scene, camera: camera, mobile: mobile, freeze: FREEZE, text: text, pinG: pinG, gl2: isGL2, aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onReady: function () { if (FREEZE) render(2, 0); if (onReady) onReady(); },
+      phone: function (k, text, onReady) { if (phone || !window.APPhone3D) return phone; var p = pins[k]; phone = window.APPhone3D.create({ THREE: THREE, renderer: renderer, scene: scene, camera: camera, mobile: mobile, freeze: FREEZE, text: text, pinG: pinG, gl2: isGL2, aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onReady: function () { if (FREEZE) render(2, 0); if (onReady) onReady(); },
         logo: function (v) { return v.set(p.x, (p.med ? p.med.position.y : MY) * p.g.scale.x, p.z); }, hit: function () { p.wave = 0; p.beat = 1; burst(p.x, p.z, 14); } }); return phone; },
       dispose: function () { vis = false; try { window.removeEventListener('resize', fit); renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch (e) {} }
     };

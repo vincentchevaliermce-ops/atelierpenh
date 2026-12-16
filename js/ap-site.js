@@ -70,7 +70,10 @@
     r = darkS.getBoundingClientRect(); var out = hero ? 1 - ez((-hero.getBoundingClientRect().top / vh - .06) / .24) : 0; if (heroT) { heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; } if (r.top < vh * .6) id = 'city';
     var n = Math.round(cl((vh * .45 - r.top) / (r.height - vh * .9), 0, 1) * words.length); for (i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
     WORLDS.forEach(function (o) { var b = o.a.getBoundingClientRect(), vis = b.top < vh && b.bottom > 0; if (b.top < vh * .55) id = 'c' + o.k; var p = cl(-b.top / Math.max(1, b.height - vh), 0, 1), op = vis ? ez((p - .13) / .13) * (1 - ez((p - .9) / .1)) : 0;
-      var xy = gl ? gl.xy(o.k) : [vw * .7, vh * .45], x = cl(xy[0], 0, vw), y = cl(xy[1], 0, vh), R = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.02 * op;
+      var lg = gl && gl.logo(o.k), xy = lg || (gl ? gl.xy(o.k) : [vw * .7, vh * .45]), r0 = lg ? lg[2] : 0, x = cl(xy[0], 0, vw), y = cl(xy[1], 0, vh), R = op > 0 ? r0 + (Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.02 - r0) * op : 0;
+      if (gl) gl.face(o.k, vis && b.top < vh * .3);   /* 16 Dec 2026, Vincent: the circle starts from the logo. The logo faces the visitor, then opens: same centre, same size, it fades into the client's colours */
+      if (!o.logo && clients[o.k] && clients[o.k].logo) { o.logo = document.createElement('img'); o.logo.className = 'lx-logo'; o.logo.alt = ''; o.logo.src = clients[o.k].logo; o.pin.appendChild(o.logo); }
+      if (o.logo) { var la = lg && op > 0 ? 1 - ez((R / r0 - 1.15) / 1.5) : 0; o.logo.style.visibility = la > 0 ? 'visible' : 'hidden'; o.logo.style.opacity = la; if (la > 0) { o.logo.style.width = o.logo.style.height = (2 * R).toFixed(1) + 'px'; o.logo.style.borderWidth = (R * .1).toFixed(1) + 'px'; o.logo.style.transform = 'translate(' + (x - R).toFixed(1) + 'px,' + (y - R).toFixed(1) + 'px)'; } }
       o.w.style.visibility = op > 0 ? 'visible' : 'hidden'; o.w.style.clipPath = op >= 1 ? 'none' : 'circle(' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
       o.intro.style.opacity = b.top > vh * .5 ? 0 : 1 - ez((p - .88) / .06);
       if (vis) { var to = -(o.wall.scrollWidth - vw) * cl((p - .24) / .62, 0, 1); if (o.x == null || calm || FREEZE) o.x = to; else { o.x += (to - o.x) * .16; if (Math.abs(to - o.x) < .3) o.x = to; } o.wall.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px,0,0)'; move = true; } else o.x = null;
@@ -219,7 +222,7 @@
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   function boot() { if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 300); return; }
-    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=9', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
+    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=10', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();
 /* the film under the hero: fetched only when it comes on screen, the small file on a phone, then it plays without sound, in a loop */

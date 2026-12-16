@@ -140,3 +140,6 @@ body.pp-body footer{background:#0B1A19}
 html:has(body.pp-body){scroll-padding-top:0}   /* the menu floats: a link to a step lands on the step itself */
 /* the offer title keeps its edge on the lit city */
 .lx-offer h2{text-shadow:0 0 .22em #050E0D,0 0 .08em #050E0DCC}
+
+/* the logo that opens on the client's world */
+.lx-logo{position:absolute;left:0;top:0;z-index:3;box-sizing:border-box;border:0 solid #EE8A33;border-radius:50%;object-fit:cover;visibility:hidden;pointer-events:none;max-width:none}

@@ -244,7 +244,7 @@
         var s = PSC * (1 + .16 * p.hover + .09 * Math.sin(Math.PI * p.beat)); p.m.position.y = (1 - b) * (p.you ? 13 : 8) + .05 + .05 * Math.sin(t * 1.5 + k * 2) * (a >= 1 ? 1 : 0); p.m.scale.set(s * (1 + .14 * sq), s * (1 - .17 * sq), s); p.m.rotation.y = -.26 + .16 * Math.sin(t * .7 + k * 1.7) + sxm * .3 + (1 - a) * 2.2 * (p.you ? 1 : 0);
         p.flash = Math.max(0, (p.flash || 0) - dt * 1.4); p.m.material.emissiveIntensity = .9 + .5 * p.hover + .9 * Math.sin(Math.PI * p.beat) + 1.2 * sq + 1.5 * p.flash;
         if (p.med) { var ma = p.medOff ? 0 : cl((tt - (p.medT0 != null ? p.medT0 : p.t0 + .6)) / .75, 0, 1), mb = ma - 1, msc = ma <= 0 ? 0 : 1 + 2.70158 * mb * mb * mb + 1.70158 * mb * mb, mw = t * .7 + k * 1.3; p.med.visible = ma > 0; p.med.scale.setScalar(Math.max(.001, msc) * (1 + .08 * p.hover) * (1 - .1 * p.dim));
-          p.med.rotation.y = cam.az + (FREEZE ? .32 : mw - .37 * Math.sin(2 * mw) + (1 - ma) * 7); /* the score never sits on a business's logo. Measured on screen, where it matters: if the two discs overlap, the score climbs
+          var mr = FREEZE ? .32 : mw - .37 * Math.sin(2 * mw) + (1 - ma) * 7; p.fac = (p.fac || 0) + ((p.facT || 0) - (p.fac || 0)) * (FREEZE ? 1 : 1 - Math.exp(-dt * 7)); mr += (Math.round(mr / Math.PI) * Math.PI - mr) * p.fac; p.med.rotation.y = cam.az + mr; /* the score never sits on a business's logo. Measured on screen, where it matters: if the two discs overlap, the score climbs
              just far enough for its lower edge to clear the top of the logo */
           var lift = 0; if (p.you && ma > 0) { var gs = p.g.scale.x, rs = MR * p.med.scale.x * gs, rx = Math.cos(cam.az), rz = -Math.sin(cam.az),
               px = function (x, y, z) { V.set(x, y, z).project(camera); return [(V.x * .5 + .5) * W, (-V.y * .5 + .5) * H]; };
@@ -339,6 +339,9 @@
       pick: function (cb) { picking = cb || null; cv.style.cursor = cb ? 'crosshair' : ''; },
       water: function (x, z) { return mask(waM, x, z) > .5; },
       xy: function (k) { var p = pins[k]; V.set(p.x, 1.0, p.z).project(camera); return [(V.x * .5 + .5) * W, (-V.y * .5 + .5) * H]; },
+      /* the logo above a pin: centre and radius on the screen, and a way to make it face the visitor before it opens */
+      logo: function (k) { var p = pins[k]; if (!p.med || !p.med.visible) return null; var g = p.g.scale.x, r = MR * p.med.scale.x * g, y = p.med.position.y * g; V.set(p.x, y, p.z).project(camera); var x0 = (V.x * .5 + .5) * W, y0 = (-V.y * .5 + .5) * H; V.set(p.x + Math.cos(cam.az) * r, y, p.z - Math.sin(cam.az) * r).project(camera); return [x0, y0, Math.hypot((V.x * .5 + .5) * W - x0, (-V.y * .5 + .5) * H - y0)]; },
+      face: function (k, v) { if (pins[k]) pins[k].facT = v ? 1 : 0; },
       dispose: function () { vis = false; try { window.removeEventListener('resize', fit); renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch (e) {} }
     };
   }

@@ -94,7 +94,7 @@
       'totalEmissiveRadiance+=vec3(1.0,0.6,0.25)*front*0.8*uLit*step(abs(vWN.y),0.5);'
     ].join('\n'));
   };
-  var PLAZA = 64, SHOPX = 38, SHOPZ = 22, SHOPR = .5, R = rng(20261214), blocks = [];
+  var PLAZA = 64, R = rng(20261214), blocks = [];
   var NG = Math.ceil(RAD / S);
   for (var gi = -NG; gi <= NG; gi++) for (var gj = -NG; gj <= NG; gj++) {
     var gx = (gi + .5) * S, gz = (gj + .5) * S, w = toW(gx, gz), d = Math.hypot(w[0], w[1]);
@@ -109,7 +109,7 @@
     for (k = 0; k < subs.length; k++) {
       var s = subs[k], r0 = R(), h = b.d < 150 ? 7 + R() * 12 : (r0 < tall ? 85 + Math.pow(R(), 1.5) * 130 : (r0 < tall + mid ? 34 + R() * 40 : 10 + R() * 20));
       var sw = s[2] * (.82 + R() * .16), sd = s[3] * (.82 + R() * .16), p = toW(b.gx + s[0], b.gz + s[1]);
-      var pd = Math.hypot(p[0], p[1]); if (pd < PLAZA + 14 || Math.hypot(p[0] - SHOPX, p[1] - SHOPZ) < 40) continue; if (pd < PLAZA + 70) h = Math.min(h, 6 + (pd - PLAZA) * .16); else if (pd < 380) h = Math.min(h, 13 + pd * .04);
+      var pd = Math.hypot(p[0], p[1]); if (pd < PLAZA + 14) continue; if (pd < PLAZA + 70) h = Math.min(h, 6 + (pd - PLAZA) * .16); else if (pd < 380) h = Math.min(h, 13 + pd * .04);
       bl.push({ x: p[0], z: p[1], w: sw, d: sd, h: h, dist: pd });
     }
   });
@@ -124,12 +124,6 @@
   function setR(i, r, k) { var p = [r.b.x + r.ox * CR - r.oz * SR, r.b.z + r.ox * SR + r.oz * CR]; V3.set(p[0], r.b.h * k, p[1]); SC.set(r.s, r.h * k + .01, r.s); M4.compose(V3, Q, SC); rMesh.setMatrixAt(i, M4); }
   rl.forEach(function (r, i) { setR(i, r, 1); }); scene.add(rMesh);
 
-  var shop = new THREE.Group(); shop.position.set(SHOPX, 0, SHOPZ); shop.rotation.y = SHOPR; scene.add(shop);
-  var shopBody = new THREE.Mesh(new THREE.BoxGeometry(30, 20, 46), new THREE.MeshStandardMaterial({ color: lin('#27403f'), roughness: .6, metalness: .1, envMapIntensity: .3 })); shopBody.position.y = 10; shopBody.castShadow = true; shopBody.receiveShadow = true; shop.add(shopBody);
-  var frontMat = new THREE.MeshBasicMaterial({ color: 0x000000 }), signMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
-  [-13, 0, 13].forEach(function (z) { var f = new THREE.Mesh(new THREE.PlaneGeometry(11, 9), frontMat); f.rotation.y = -Math.PI / 2; f.position.set(-15.15, 6, z); shop.add(f); });
-  var awnMat = new THREE.MeshStandardMaterial({ color: lin('#7a3f12'), emissive: lin('#EE8A33'), emissiveIntensity: 0, roughness: .5, envMapIntensity: .5 }), awn = new THREE.Mesh(new THREE.BoxGeometry(7, 1.4, 42), awnMat); awn.position.set(-17.6, 12.4, 0); awn.rotation.z = -.12; awn.castShadow = true; shop.add(awn);
-  var sign = new THREE.Mesh(new THREE.BoxGeometry(1, 3.6, 20), signMat); sign.position.set(-15.4, 16.6, 0); shop.add(sign);
 
   /* ground with streets: lit lines and moving traffic, drawn in the shader */
   var gMat = new THREE.MeshStandardMaterial({ color: lin('#12262a'), roughness: .9, envMapIntensity: .04 });
@@ -276,7 +270,6 @@
   var FONT = '"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
   function layout() { ASP = W / H; UU = (ASP >= 1.2 ? H / 900 : Math.min(W / 430, H / 800)) * DPR; if (ASP >= 1.2) UU = Math.min(UU, W / 1440 * DPR * 1.15); LW = W * DPR * (ASP >= 1.5 ? .42 : ASP >= .8 ? .62 : .80); LK = LW / D.W_logo; LX = (W * DPR - LW) / 2; LY = H * DPR * (ASP >= .8 ? .44 : .42) + 33 * LK; }
   function rr(x, y, w, h, r) { ox.beginPath(); ox.moveTo(x + r, y); ox.arcTo(x + w, y, x + w, y + h, r); ox.arcTo(x + w, y + h, x, y + h, r); ox.arcTo(x, y + h, x, y, r); ox.arcTo(x, y, x + w, y, r); ox.closePath(); }
-  function star(x, y, r, fill) { ox.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; ox.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } ox.closePath(); ox.fillStyle = 'rgba(11,26,25,.14)'; ox.fill(); if (fill > 0) { ox.save(); ox.clip(); ox.fillStyle = '#EE8A33'; ox.fillRect(x - r, y - r, 2 * r * fill, 2 * r); ox.restore(); } }
   function font(w, px) { ox.font = w + ' ' + px + 'px ' + FONT; }
   function txt(o, x, y, size, col) { ox.save(); ox.translate(x, y); ox.scale(size / 100, size / 100); ox.fillStyle = col; ox.fill(o.path); ox.restore(); }
   var PV = new THREE.Vector3();
@@ -292,37 +285,6 @@
     if (t < T.lift) { var pIn = eo(sg(t, T.word + .05, T.word + .47)), col = mixc('#F4EEE6', '#EE8A33', eio(sg(t, T.morph - .1, T.morph + .14)));
       var pulse = 1 + .16 * Math.sin(Math.PI * sg(t, T.morph - .08, T.morph + .14)) + .08 * Math.sin(Math.PI * sg(t, T.morph + .4, T.morph + .56));
       ox.save(); ox.globalAlpha = pIn; ox.translate(LX, LY + (1 - pIn) * 20 * LK); ox.scale(LK, LK); ox.translate(D.pin.cx, -33); ox.scale(pulse, pulse); ox.translate(-D.pin.cx, 33); ox.fillStyle = col; ox.fill(pinMorph(m), 'evenodd'); ox.restore(); }
-  }
-
-  function starShape(x, y, r, rot) { ox.beginPath(); for (var i = 0; i < 10; i++) { var a = rot - Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .47 : r; ox.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } ox.closePath(); }
-  function hud(t) { // five stars above the pin, then a coin into the shop for each person who comes
-    if (t < T.star0 - .05 || t > T.rise + .35) return;
-    var gone = 1 - sg(t, T.rise - .1, T.rise + .25), base = proj(0, 0, 0), top = proj(0, PIN_H * PIN_SC, 0), hp = Math.max(40 * DPR, base[1] - top[1]);
-    var r = cl(hp * .15, 9 * DPR, 40 * DPR), gapx = r * 2.25, cx = cl(top[0], 2 * gapx + r * 1.6, W * DPR - 2 * gapx - r * 1.6), cy = Math.max(r * 2.2, top[1] - r * 2.4), i, j, u;
-    /* the rating: five places, three stars at first; the fourth and the fifth come with the customers */
-    var fillT = [T.star0, T.star0, T.star0, T.star4, T.star5];
-    ox.save(); ox.lineJoin = 'round';
-    for (i = 0; i < 5; i++) { u = sg(t, T.star0 + i * .07, T.star0 + i * .07 + .4); if (u <= 0) continue;
-      var dx = (i - 2) * gapx, dy = 0, wob = 0, sx0 = cx + dx, sy0 = cy + dy;
-      for (j = 0; j < T.N; j++) { var uu = sg(t, arrT[j] + i * .03, arrT[j] + i * .03 + .3); if (uu > 0 && uu < 1) wob += Math.sin(uu * Math.PI); }
-      sy0 -= wob * r * .14;
-      var fu = i < 3 ? 1 : sg(t, fillT[i], fillT[i] + .34), fpop = i < 3 ? 0 : Math.sin(Math.PI * sg(t, fillT[i], fillT[i] + .5));
-      var fl = sg(t, T.full, T.full + .6), shine = fl > 0 && fl < 1 ? Math.sin(Math.PI * cl(fl * 2 - i * .2, 0, 1)) : 0, a = gone * cl(u * 3, 0, 1), rot = (1 - eo(u)) * -.9, rs = r * back(u);
-      if (fu < 1) { ox.globalAlpha = a * (1 - fu); ox.shadowBlur = 0; ox.shadowColor = 'transparent'; starShape(sx0, sy0, rs * .92, rot); ox.fillStyle = 'rgba(244,238,230,.26)'; ox.fill(); }
-      if (fu > 0) { ox.globalAlpha = a * cl(fu * 2.5, 0, 1); ox.shadowColor = 'rgba(238,138,51,.9)'; ox.shadowBlur = r * (1 + 1.4 * shine + 1.6 * fpop);
-        ox.fillStyle = shine > .01 || fpop > .01 ? mixc('#EE8A33', '#FFE2B8', Math.max(shine, fpop * .8)) : '#EE8A33';
-        starShape(sx0, sy0, rs * (i < 3 ? 1 : back(fu)) * (1 + .16 * shine + .22 * fpop), rot); ox.fill(); }
-      if (i >= 3) { var bu = sg(t, fillT[i] + .04, fillT[i] + .6); if (bu > 0 && bu < 1) { ox.globalAlpha = a * (1 - bu) * (1 - bu); ox.shadowBlur = 0; ox.shadowColor = 'transparent'; ox.strokeStyle = '#FFD7A6'; ox.lineWidth = Math.max(1, r * .16 * (1 - bu)); ox.beginPath(); ox.arc(sx0, sy0, r * (1 + 2.1 * eo(bu)), 0, 6.2832); ox.stroke(); } } }
-    ox.restore();
-    var c0 = [0, PIN_H * PIN_SC * .74, 0], c1 = [SHOPX - 15 * Math.cos(SHOPR), 12, SHOPZ + 15 * Math.sin(SHOPR)], cr0 = cl(hp * .11, 8 * DPR, 26 * DPR);
-    for (i = 0; i < T.N; i++) { u = sg(t, arrT[i] + .1, arrT[i] + .72); if (u <= 0 || u >= 1) continue;
-      var e = eio(u), p = proj(lp(c0[0], c1[0], e), lp(c0[1], c1[1], e) + 36 * Math.sin(Math.PI * e), lp(c0[2], c1[2], e) + (i % 2 ? 12 : -12) * Math.sin(Math.PI * e));
-      var cr = cr0 * (1 - .3 * e), flip = Math.abs(Math.cos(u * 9 + i));
-      ox.save(); ox.globalAlpha = gone * cl(u * 8, 0, 1) * cl((1 - u) * 7, 0, 1); ox.translate(p[0], p[1]); ox.scale(.22 + .78 * flip, 1);
-      ox.shadowColor = 'rgba(255,196,84,.95)'; ox.shadowBlur = cr * 1.3; ox.fillStyle = '#FFC64F'; ox.beginPath(); ox.arc(0, 0, cr, 0, 6.2832); ox.fill(); ox.shadowColor = 'transparent'; ox.shadowBlur = 0;
-      ox.strokeStyle = '#C9831A'; ox.lineWidth = Math.max(1, cr * .14); ox.beginPath(); ox.arc(0, 0, cr * .72, 0, 6.2832); ox.stroke();
-      if (flip > .45) { ox.fillStyle = '#8A5206'; ox.textAlign = 'center'; ox.textBaseline = 'middle'; font(800, cr * 1.15); ox.fillText('$', 0, cr * .06); }
-      ox.restore(); }
   }
 
   function overlay(t) {
@@ -409,11 +371,9 @@
     for (k = 0; k < 3; k++) { var ru = sg(t, T.hit + k * .12, T.hit + 1.3 + k * .12); rings[k].visible = ru > 0 && ru < 1; var rs = 10 + 520 * (1 - Math.pow(1 - ru, 2.4)); rings[k].scale.set(rs, rs, rs); rings[k].material.opacity = Math.pow(1 - ru, 2) * (1 - k * .25); }
     var b0 = sg(t, T.hit - .02, T.hit + .25), b1 = 1 - sg(t, T.rise - .3, T.rise + .2), fl = Math.exp(-Math.max(0, t - T.hit) * 3.5); beamMat.uniforms.uA.value = (t < T.hit ? 0 : (.1 + .9 * fl) * eo(b0) * b1 * (1 - sg(t, T.star0 - .45, T.star0 + .1))); beam.scale.set(1 + 1.5 * fl, 1, 1 + 1.5 * fl); beam.position.y = y + PIN_H * PIN_SC + 4; beam.visible = beamMat.uniforms.uA.value > .001;
     var ep = embG.attributes.position.array, ek = t > T.hit ? 1 - sg(t, T.rise, T.rise + .4) : 0; for (k = 0; k < EMB; k++) { var e = embD[k], age = ((t - T.hit) * .45 + e[3]) % 1, rad = e[2] * (.4 + age); ep[k * 3] = Math.cos(e[0] + age * 2) * rad; ep[k * 3 + 1] = 4 + age * e[1] * 2.2; ep[k * 3 + 2] = Math.sin(e[0] + age * 2) * rad; } embG.attributes.position.needsUpdate = true; embM.uniforms.uLit.value = ek;
-    // the place: dark, then it turns on like a neon when the pin lands; it glows a little more with each coin
-    var nb = t - T.hit, neon = nb < .05 ? 0 : nb < .11 ? 1 : nb < .19 ? .12 : nb < .27 ? .9 : nb < .33 ? .4 : 1, coinP = 0, booked = 0;
-    for (k = 0; k < T.N; k++) { var cu = sg(t, arrT[k] + .62, arrT[k] + 1.0); if (cu > 0 && cu < 1) coinP += Math.sin(cu * Math.PI); booked += eo(sg(t, arrT[k], arrT[k] + .3)); }
-    var SI = (t < T.hit ? 0 : neon * (1.25 + .12 * Math.sin(t * 3.1)) + .9 * coinP) * (1 - .6 * sg(t, T.rise, T.logo));
-    frontMat.color.setRGB(1.0 * SI, .62 * SI, .3 * SI); signMat.color.setRGB(1.6 * SI, .7 * SI, .2 * SI); awnMat.emissiveIntensity = .55 * SI;
+    // the ring on the ground fills as people arrive (the little shop beside the pin left on 16 Dec 2026)
+    var booked = 0;
+    for (k = 0; k < T.N; k++) { booked += eo(sg(t, arrT[k], arrT[k] + .3)); }
     U.uBook.value = booked; U.uFull.value = t > T.full ? .3 + 1.1 * Math.exp(-(t - T.full) * 3.2) : 0;
     // people: passers-by before (the wave of light takes them), then the flow towards the pin
     var pa = PASS.g.attributes.position.array, paA = PASS.g.attributes.aA.array, wr = U.uWave.value;

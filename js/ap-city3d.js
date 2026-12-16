@@ -168,7 +168,7 @@
       p.U = { uSeg: { value: p.seg }, uGlow: { value: 0 }, uTime: GU.uTime, uAct: { value: -9 } };
       p.wh = new THREE.Mesh(wheelG, wheelMat(p.U)); p.wh.position.y = .17; p.wh.receiveShadow = true; p.wh.visible = false; p.g.add(p.wh);
       p.disc = new THREE.Mesh(new THREE.CircleGeometry(WR1, 72), new THREE.MeshBasicMaterial({ color: new THREE.Color(.012, .03, .028), transparent: true, opacity: 0, depthWrite: false })); p.disc.rotation.x = -Math.PI / 2; p.disc.position.y = .02; p.disc.visible = false; p.g.add(p.disc);
-      if (it.c && it.c.logo) { var mt = TL.load(it.c.logo, function () { if (FREEZE && ready) render(2, 0); }); mt.encoding = THREE.sRGBEncoding; mt.anisotropy = 4;
+      if (it.c && it.c.logo) { var mt = TL.load(it.c.logo, function () { if (FREEZE && ready) render(2, 0); }); mt.encoding = THREE.sRGBEncoding; mt.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
         var rimM = new THREE.MeshStandardMaterial({ color: C(SUN), emissive: C(SUN), emissiveIntensity: .75, roughness: .28, metalness: .3, envMapIntensity: 1.2 }), faceM = new THREE.MeshStandardMaterial({ map: mt, emissive: new THREE.Color(1, 1, 1), emissiveMap: mt, emissiveIntensity: .62, roughness: .5, metalness: 0, envMapIntensity: .35 });
         p.med = new THREE.Group(); var rim = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, MD, 64, 1, true), rimM); rim.rotation.x = Math.PI / 2; p.med.add(rim);
         [1, -1].forEach(function (sd) { var f = new THREE.Mesh(new THREE.CircleGeometry(MR - .07, 64), faceM), bz = new THREE.Mesh(new THREE.RingGeometry(MR - .075, MR, 64), rimM); f.position.z = bz.position.z = sd * MD / 2; if (sd < 0) { f.rotation.y = Math.PI; bz.rotation.y = Math.PI; } p.med.add(f); p.med.add(bz); });

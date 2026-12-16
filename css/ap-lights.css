@@ -3,6 +3,8 @@
 body.pp-body{background:#050E0D;overflow-x:clip;--g:clamp(20px,3.6vw,64px)}
 .pp-stage,html.pp-day .pp-stage,html.pp-night .pp-stage{background:#050E0D;background-image:none;inset:0;height:auto;box-shadow:none;z-index:0}
 .pp-stage::after{display:none}
+/* the same city as a still (tools/poster.py): what one sees before the 3D is there, and where there is no 3D at all */
+.pp-stage::before{content:"";position:absolute;inset:0;background:url(/img/city-hero.webp) 64% 42%/cover no-repeat}.pp-stage.is-on::before{opacity:0;transition:opacity .9s 1.1s}body.pp-body .pp-stage.no-gl{position:fixed;height:auto}.pp-stage.no-gl::before{opacity:.8}
 .pp-stage.pp-kb{height:auto}
 .pp-hud{left:auto;right:var(--g);bottom:8px}.pp-osm{font:500 12px/1 var(--f-display);letter-spacing:0;text-transform:none;color:#A9B8B3}
 .ppl{visibility:hidden}.lx-names .ppl{visibility:visible}

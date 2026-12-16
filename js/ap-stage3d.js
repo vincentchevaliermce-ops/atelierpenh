@@ -23,7 +23,7 @@
   var IK = '#132A28', CR = '#F4EEE6', OR = '#EE8A33', DG = '#0E2422', INK = '#1A0E04', ST = '#C9630F';
 
   window.APStage3D = { create: function (X) {
-    var THREE = X.THREE, mob = X.mobile, FZ = X.freeze, L = FZ ? 0 : 1, TX = X.text, K = mob ? .75 : 1, SW = 780, SH = 1688, SB = 92, FD = '"Bricolage Grotesque", "Noto Sans Khmer", system-ui, sans-serif';
+    var THREE = X.THREE, mob = X.mobile, TX = X.text, FZ = X.freeze || TX.still, L = FZ ? 0 : 1, K = mob ? .75 : 1, SW = 780, SH = 1688, SB = 92, FD = '"Bricolage Grotesque", "Noto Sans Khmer", system-ui, sans-serif';
     var cs = new THREE.Group(); X.scene.add(cs);
     function C(h) { return new THREE.Color(h).convertSRGBToLinear(); }
 
@@ -121,7 +121,7 @@
     function chip(label, bg, fg, deco) { return pcard(.86, .25, .075, function (x, w, h) { fill(x, w, h, bg); deco(x, h); T(x, label, '800 ' + (label.length > 12 ? 78 : 104) + 'px', fg, 'left', 236, h / 2 + 37, w - 270); }); }
     var feed = [chip(TX.f1, DG, CR, function (x, h) { T(x, '★', '800 150px', OR, 'center', 126, h / 2 + 52); }),
       chip(TX.f2, CR, IK, function (x, h) { x.strokeStyle = IK; x.lineWidth = 12; rr(x, 62, h / 2 - 52, 128, 104, 18); x.stroke(); x.fillStyle = OR; x.fillRect(68, h / 2 - 46, 116, 26); }),
-      chip(TX.f3, OR, INK, function (x, h) { lens(x, 116, h / 2 - 8, 42, INK, 17); })], FP = [[-.82, .52, .5], [.82, .12, .62], [-.78, -.42, .7]], HITS = [.26, .38, .5];
+      chip(TX.f3, OR, INK, function (x, h) { lens(x, 116, h / 2 - 8, 42, INK, 17); })], FP = [[-.78, .52, .5], [.82, .12, .62], [-.7, -.5, .7]], HITS = [.26, .38, .5];
     /* beat 4: the month grows out of the app */
     var bars = [.2, .27, .25, .42, .58, .84].map(function (h, i) { var g = new THREE.BoxGeometry(.098, 1, .12); g.translate(0, .5, 0); var m = new THREE.Mesh(g, barM()); m.position.set(-.29 + i * .122, -.5, PD / 2 + .065); m.visible = false; m.hh = h; body.add(m); return m; });
     function barM() { return barM.m || (barM.m = std({ color: C(0xEE8A33), emissive: C(0xEE8A33), emissiveIntensity: .55, roughness: .22, metalness: .35, envMapIntensity: 1.1 })); }
@@ -268,11 +268,11 @@
     function away(u) { var a = Math.abs(u); return a < .2 ? 0 : Math.pow((a - .2) / .8, 1.35); }
     function offer(t, dt, mx, my) { var f = FZ ? 1 : 1 - Math.exp(-dt * 8), on = ready && Q.v > 0; E.q = on ? E.q + (Q.q - E.q) * (E.on ? f : 1) : Q.q; E.on = on; if (!on) { DK.forEach(function (c) { c.visible = false; }); price.visible = false; E.fall = -1; return 0; }
       var wide = vw.wide, q = E.q, p = q / .64 * 10 - .55, D0 = 4.6, hh = vw.ta * D0, hw = hh * vw.as, x0 = wide ? .4 * hw : 0, y0 = wide ? -.03 * hh : -.3 * hh, s0 = wide ? Math.min(1.3 * hh / DH, .98 * hw / DW) : Math.min(1.7 * hw / DW, 1.12 * hh / DH);
-      var up = sm(q, .8, .88), kt = !wide && Q.r && Q.r.k > 100 ? Q.r.k : 0, uk = wide ? lp(1, .84, up) : lp(1, kt ? cl((kt - 100) / (.3 * vw.W), .4, 1) : .9, up), cw = (wide ? Math.min(1.72 * hw, 3.3 * hh) : 1.86 * hw) / 5 * uk, sw = cw * .9 / DW, rowH = cw * .9 * DH / DW * 1.12, drew = 0;
+      var up = sm(q, .8, .88), kt = Q.r && Q.r.k > 100 ? Q.r.k : 0, rp = (wide ? Math.min(1.72 * vw.as, 3.3) : 1.86 * vw.as) / 5 * .403 * vw.H, uk = lp(1, kt ? cl((kt - 104) / (2 * rp), .4, wide ? .84 : 1) : .84, up), cw = (wide ? Math.min(1.72 * hw, 3.3 * hh) : 1.86 * hw) / 5 * uk, sw = cw * .9 / DW, rowH = cw * .9 * DH / DW * 1.12, drew = 0;
       DK.forEach(function (c, i) { var u = p - i, sd = i % 2 ? 1 : -1, a = away(u), g = sm(q, .622 + i * .0085, .708 + i * .0085), x, y, d, s = s0, ry, rx, rz, see;
         if (u <= 0) { d = D0 + a * 5.2; x = x0 + (wide ? .12 + sd * .3 : sd * .5) * Math.min(a, 2.4); y = y0 + Math.min(a, 3) * (wide ? .8 : 1); ry = -sd * Math.min(a, 1.4) * .8 - .16 * (1 - Math.min(a, 1)); rz = sd * Math.min(a, 2) * .1; rx = .05; see = 1 - sm(a, .5, .85); }
         else { d = D0 - a * 2.9; x = x0 + a * (wide ? 2.3 : 1.7); y = y0 + a * .5; ry = -.16 - a * 1.5; rz = -a * .35; rx = -a * .3; see = a < 1.02 ? 1 : 0; }
-        if (g > 0) { var col = i % 5, row = i < 5 ? 0 : 1, ga = out3(g); x = lp((col - 2) * 2.2, (col - 2) * cw, ga); y = lp(row ? -2.4 : 2.4, (.5 - row) * rowH + (wide ? lp(.04, .33, up) : lp(0, kt ? 1 - (86 + kt) / vw.H : .635, up)) * hh, ga) + L * Math.sin(t * 1.1 + i) * .018; d = lp(1.9, D0 + .35 - Math.abs(col - 2) * .16, ga); s = sw * lp(1.5, 1, ga); ry = lp((col - 2) * 1.4, -(col - 2) * .13, ga); rx = lp(row ? -1.4 : 1.4, .02, ga); rz = lp(sd * 1.2, 0, ga); see = 1; }
+        if (g > 0) { var col = i % 5, row = i < 5 ? 0 : 1, ga = out3(g); x = lp(row ? (i % 2 ? 5 : -5) : (col - 2) * 2.2, (col - 2) * cw, ga); y = lp(row ? 1.2 : 2.4, (.5 - row) * rowH + lp(wide ? .04 : 0, kt ? 1 - (84 + kt) / vw.H : .4, up) * hh, ga) + L * Math.sin(t * 1.1 + i) * .018; d = lp(1.9, D0 + .35 - Math.abs(col - 2) * .16, ga); s = sw * lp(1.5, 1, ga); ry = lp((col - 2) * 1.4, -(col - 2) * .13, ga); rx = lp(row ? -1.4 : 1.4, .02, ga); rz = lp(sd * 1.2, 0, ga); see = 1; }
         c.visible = c.done && see > .01; if (!c.visible) return;
         /* the card plays once when it reaches the front */
         if (!FZ) { if (g <= 0 && u > -.42 && u < .6 && !c.run) { c.run = true; c.k = 0; } if (c.run && (u < -1.2 || g > 0 || u > .95)) { c.run = false; if (c.k < 1) { c.k = 1; c.draw(1); } } if (c.run && c.k < 1 && drew < 2) { c.k = Math.min(1, c.k + dt / 1.5); c.draw(c.k); drew++; } else if (!c.run && u < -1.2 && g <= 0 && c.k) { if (drew < 1 && u > -3) { c.k = 0; c.draw(0); drew++; } } }

@@ -273,7 +273,7 @@
       /* the browser wants the sound to start inside the click itself */
       if (!ctx) { ctx = new AC(); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {} } var n = ctx.createBufferSource(); n.buffer = ctx.createBuffer(1, 1, 22050); n.connect(ctx.destination); n.start(0); if (ctx.state !== 'running') ctx.resume();
       var up = function () { window.APSnd.start(ctx, { small: Math.min(window.innerWidth, window.innerHeight) < 700, fail: failed, ready: function () { if (!want) { window.APSnd.off(); return; } paint(); if (gl && gl.flare) { var H = window.AP_HOME, h = H && window.AP_W(H.lat, H.lng), c = gl.city; gl.flare(h ? h[0] : c.x, h ? h[1] : c.z); } lights(); if (!raf) dance(); } }); };
-      if (window.APSnd) up(); else { var s = document.createElement('script'); s.src = '/js/ap-snd.js?v=1'; s.onload = up; s.onerror = failed; document.head.appendChild(s); } }
+      if (window.APSnd) up(); else { var s = document.createElement('script'); s.src = '/js/ap-snd.js?v=2'; s.onload = up; s.onerror = failed; document.head.appendChild(s); } }
     function stop() { want = false; keep('0'); paint(); if (window.APSnd) window.APSnd.off(); }
     function flip(e) { e.preventDefault(); if (want) stop(); else go(); } b.addEventListener('click', flip); l.addEventListener('click', flip); paint();
     /* whoever left with the sound on finds it again at the first touch (a browser never plays before one) */
@@ -281,7 +281,7 @@
     document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('a,button')) snd('click', { v: .5 }); }, { passive: true });
     if (matchMedia('(hover:hover)').matches) document.addEventListener('pointerover', function (e) { var t = e.target.closest && e.target.closest('.btn,header nav a,.lx-how'); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) snd('hover'); }, { passive: true }); })();
   /* the first visit opens with a film of a few seconds: the city and the phone are fetched meanwhile, so that they are there when it ends */
-  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=17', '/js/ap-city3d.js?v=25'], ahead = false;
+  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=18', '/js/ap-city3d.js?v=25'], ahead = false;
   function fetchAhead() { if (ahead) return; ahead = true; var c = navigator.connection; if (c && c.saveData) return; setTimeout(function () { var m = Math.min(window.innerWidth, window.innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);   /* the same test as js/ap-city3d.js */
     if (window.fetch) JSF.forEach(function (u) { fetch(u, { credentials: 'same-origin' }).catch(function () {}); });
     [m ? 'pp/streets-2048' : 'pp/streets-4096', m ? 'pp/water-1024' : 'pp/water-2048'].concat(KM ? [] : ['mo-live-home', 'mo-live-book', 'mo-live-desk', 'mo-facade', 'mo-post-trio', 'hm-live-home', 'hm-live-desk', 'hm-post-bd']).forEach(function (n) { new Image().src = '/img/' + n + '.webp'; }); }, 900); }

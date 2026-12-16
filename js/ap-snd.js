@@ -6,15 +6,15 @@
    apS('name', {v: volume, r: speed, n: note, p: -1 left to 1 right, d: delay}) plays an effect; it does nothing while the sound is off. */
 (function () {
   'use strict';
-  var MAP = /*MAP*/{ r1: [0.5, 2.4299], r2: [3.0199, 2.4391], gl: [5.549, 1.9797], gong: [7.6187, 4.0279], on: [11.7366, 4.4], whoosh: [16.2266, 1.5], whoosh2: [17.8166, 1.38], spin: [19.2866, 0.97], swipe: [20.3466, 0.52], open: [20.9566, 2.5], pop: [23.5466, 0.2], bubble: [23.8366, 0.2], key1: [24.1266, 0.085], key2: [24.3015, 0.085], snap: [24.4766, 0.54], crystal: [25.1066, 2.23], click: [27.4265, 0.11], scan: [27.6265, 1.28], coin: [28.9965, 0.9], flap1: [29.9865, 0.28], flap2: [30.3565, 0.26], deal: [30.7065, 0.32], shutter: [31.1165, 0.22], notif: [31.4265, 1.7116], pin: [33.2282, 1.2], radar: [34.5182, 1.9366], booked: [36.5447, 2.2], party: [38.8347, 1.9], grand: [40.8247, 3.8], burst: [44.7147, 4.6], lock: [49.4047, 1.6], tense: [51.0947, 8.23], air: [59.4147, 9.24] }/*END*/, LOOP = { night: 128 / 3, snaps: 32 / 3, climb: 32, offer: 128 / 3, hanmei: 64 / 3, moana: 64 / 3 }, PRE = .35, BEAT = 2 / 3;
+  var MAP = /*MAP*/{ r1: [0.5, 2.4299], r2: [3.0199, 2.4391], gl: [5.549, 1.9797], gong: [7.6187, 4.0279], on: [11.7366, 4.4], whoosh: [16.2266, 1.5], whoosh2: [17.8166, 1.38], spin: [19.2866, 0.97], swipe: [20.3466, 0.52], open: [20.9566, 2.5], pop: [23.5466, 0.2], bubble: [23.8366, 0.2], key1: [24.1266, 0.085], key2: [24.3015, 0.085], snap: [24.4766, 0.54], crystal: [25.1066, 2.23], click: [27.4265, 0.11], scan: [27.6265, 1.28], coin: [28.9965, 0.9], flap1: [29.9865, 0.28], flap2: [30.3565, 0.26], deal: [30.7065, 0.32], shutter: [31.1165, 0.22], notif: [31.4265, 1.7116], pin: [33.2282, 1.2], radar: [34.5182, 1.9366], booked: [36.5447, 2.2], party: [38.8347, 1.9], grand: [40.8247, 3.8], burst: [44.7147, 4.6], lock: [49.4047, 1.6], tense: [51.0947, 8.23], air: [59.4147, 9.24] }/*END*/, LOOP = { night: 128 / 3, snaps: 64 / 3, climb: 64 / 3, offer: 128 / 3, hanmei: 64 / 3, moana: 64 / 3 }, PRE = .35, BEAT = 2 / 3;
   var ctx, out, mus, duck, lpf, fx, ana, bins, big = true, buf = {}, wait = {}, shift = 0, on = false, t0 = 0, TR = {}, want = {}, cut = 2e4, flag = {}, last = {}, live = 0, sc = { id: '', q: 0 }, ten = null, lv = 0, top = .2, rainT = 0, onReady = null, ready = false;
   function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function G(v, to) { var g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; }
 
   /* ---------- the desk: music and effects, one soft ceiling at the end ---------- */
   function build() { var c = ctx.createDynamicsCompressor(); c.threshold.value = -9; c.knee.value = 8; c.ratio.value = 10; c.attack.value = .003; c.release.value = .22; var v = G(/[?&]mute\b/.test(location.search) ? 0 : 1, ctx.destination); c.connect(v);   /* ?mute: everything runs, nothing is heard (tests) */
-    out = G(0, c); fx = G(.9, out); duck = G(1, out); lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 2e4; lpf.Q.value = .5; lpf.connect(duck); mus = G(.8, lpf); ana = ctx.createAnalyser(); ana.fftSize = 512; ana.smoothingTimeConstant = .55; bins = new Uint8Array(ana.frequencyBinCount); out.connect(ana); }
-  function get(n) { return wait[n] || (wait[n] = fetch('/snd/' + n + (big ? '' : '-m') + '.mp3?v=1', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(n + ' ' + r.status); return r.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { var p = ctx.decodeAudioData(a, ok, no); if (p && p.catch) p.catch(no); }); }).then(function (b) { buf[n] = b; if (n === 'fx') mark(b); return b; }, function (e) { wait[n] = null; throw e; })); }
+    out = G(0, c); fx = G(big ? .9 : 1.05, out); duck = G(1, out); lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 2e4; lpf.Q.value = .5; lpf.connect(duck); mus = G(big ? .8 : 1, lpf); ana = ctx.createAnalyser(); ana.fftSize = 512; ana.smoothingTimeConstant = .55; bins = new Uint8Array(ana.frequencyBinCount); out.connect(ana); }
+  function get(n) { return wait[n] || (wait[n] = fetch('/snd/' + n + (big ? '' : '-m') + '.mp3?v=2', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(n + ' ' + r.status); return r.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { var p = ctx.decodeAudioData(a, ok, no); if (p && p.catch) p.catch(no); }); }).then(function (b) { buf[n] = b; if (n === 'fx') mark(b); return b; }, function (e) { wait[n] = null; throw e; })); }
   /* where the mark really is: what the browser added in front */
   function mark(b) { var d = b.getChannelData(0), n = Math.floor(b.sampleRate * .3), m = 0, k = 0; for (var i = 0; i < n; i++) if (Math.abs(d[i]) > m) { m = Math.abs(d[i]); k = i; } shift = m > .1 ? k / b.sampleRate - .1005 : 0;
     /* a world that closes is a world that opens, played backwards */
@@ -45,9 +45,9 @@
     /* what jumps out of the phone with each word */
     tok: function (o) { var k = o.k; if (k === 'star') [88, 93, 98].forEach(function (n, i) { bell(n, w(o, .24, 0, i * .055)); }); else if (k === 'heart') { hit('pop', w(o, .45, -.1, 0, .9)); hit('pop', w(o, .5, .1, .12, 1.12)); } else if (k === 'talk') { hit('bubble', w(o, .6, -.15)); hit('bubble', w(o, .6, .15, .11, 1.2)); } else if (k === 'pin') hit('pin', w(o, .42)); else if (k === 'coin') { hit('coin', w(o, .42)); hit('coin', w(o, .3, .2, .09, 1.12)); } },
     hover: function (o) { bell(93, w(o, .05)); },
-    booked: function (o) { hit('booked', w(o, .85)); hit('party', w(o, .34, 0, .05)); if (o.drop) drop(o.drop, .9); else dip(.5, .5); },
+    booked: function (o) { hit('booked', w(o, .76)); hit('party', w(o, .32, 0, .05)); if (o.drop) drop(o.drop, .9); else dip(.5, .5); },
     full: function (o) { hit('grand', w(o, .85)); hit('party', w(o, .4, 0, .03)); dip(.35, 1.5); },
-    burst: function (o) { tension(0, true); hit('burst', w(o, 1)); if (o.drop) drop(o.drop, 1); },
+    burst: function (o) { tension(0, true); hit('burst', w(o, 1.3)); if (o.drop) drop(o.drop, 1); },
     on: function (o) { hit('on', w(o, .8)); }
   };
   function play(n, o) { if (!on || !ready) return; o = o || {}; var t = ctx.currentTime, g = GAP[n] || .03; if (last[n] && t - last[n] < g) return; last[n] = t; if (BIG[n]) BIG[n](o); else hit(n, o); }
@@ -57,7 +57,8 @@
   /* ---------- the tension of the ten cards: one held chord that swells, climbs and opens with the scroll ---------- */
   function tension(v, now) { if (!on || !ready) return; var t = ctx.currentTime; if (v > .01 && !ten) { var m = MAP.tense, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf.fx; s.loop = true; s.loopStart = m[0] + shift + .06; s.loopEnd = s.loopStart + 7.99; f.type = 'lowpass'; f.Q.value = 1.1; f.frequency.value = 300; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(out); s.start(t, s.loopStart + Math.random() * 2); ten = { s: s, f: f, g: g, v: 0 }; }
     if (!ten) return; if (now || v <= .01) { var k = ten; ten = null; k.g.gain.cancelScheduledValues(t); k.g.gain.setTargetAtTime(0, t, now ? .012 : .25); k.s.stop(t + (now ? .1 : 1.5)); return; }
-    ten.g.gain.setTargetAtTime(.75 * Math.pow(v, 1.4), t, .05); ten.f.frequency.setTargetAtTime(260 * Math.pow(45, v), t, .05); ten.s.playbackRate.setTargetAtTime(1 + .335 * v * v, t, .06); }
+    ten.g.gain.setTargetAtTime(.5 * Math.pow(v, 1.5) * (1 - .8 * cl((v - .93) / .07, 0, 1)), t, .05);   /* it holds its breath just before the price */
+    ten.f.frequency.setTargetAtTime(260 * Math.pow(45, v), t, .05); ten.s.playbackRate.setTargetAtTime(1 + .335 * v * v, t, .06); }
 
   /* ---------- the music ---------- */
   function phase(n) { var p = LOOP[n]; return (((ctx.currentTime - t0) % p) + p) % p; }
@@ -72,9 +73,9 @@
   function place(id, q) { if (id != null) { sc.id = id; sc.q = q || 0; } if (!on || !ready) return; id = sc.id; q = sc.q; var m, f = 2e4, k;
     if (id === 'hero' || id === 'you') m = { night: .95 };
     else if (id === 'who') m = { night: .7 };
-    else if (id === 't0') m = { night: .8, snaps: .55 };
-    else if (id === 't1') m = { night: .7, snaps: .8 };
-    else if (id === 't2') m = flag.booked ? { climb: .85 } : { night: .6, snaps: .95 };
+    else if (id === 't0') m = { night: .85, snaps: .4 };
+    else if (id === 't1') m = { night: .7, snaps: .66 };
+    else if (id === 't2') m = flag.booked ? { climb: .85 } : { night: .55, snaps: .95 };
     else if (id === 't3') m = { climb: .85 };
     else if (id === 'c0') m = { hanmei: .95 };
     else if (id === 'c1') m = { moana: .95 };

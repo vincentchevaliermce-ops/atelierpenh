@@ -65,6 +65,7 @@
       o.w.style.visibility = op > 0 ? 'visible' : 'hidden'; o.w.style.clipPath = op >= 1 ? 'none' : 'circle(' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
       o.intro.style.opacity = b.top > vh * .5 ? 0 : 1 - ez((p - .88) / .06);
       if (vis) { var to = -(o.wall.scrollWidth - vw) * cl((p - .24) / .62, 0, 1); if (o.x == null || calm || FREEZE) o.x = to; else { o.x += (to - o.x) * .16; if (Math.abs(to - o.x) < .3) o.x = to; } o.wall.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px,0,0)'; move = true; } else o.x = null;
+      if (!o.eager && b.top < vh * 3.5) { o.eager = true; [].slice.call(o.wall.querySelectorAll('img')).forEach(function (m) { m.loading = 'eager'; }); }   /* the pictures are asked for before the circle opens: no empty frame when one scrolls fast */
       if (op > .985) cover = true; if (R > Math.hypot(vw * .93 - x, y - 36) && o.k === 0) { ink = true; full = R > Math.hypot(x - 40, y - 36); }
       o.vids.forEach(function (v) { if (op > .2 && !calm) { if (!v.src) v.src = v.getAttribute('data-src'); if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } } else if (!v.paused) v.pause(); }); });
     r = offerS.getBoundingClientRect(); if (r.top < vh * .5) id = 'offer'; var lit = id === 'offer' ? cl((vh * .5 - r.top) / (vh * 1.15), 0, 1) : 0; offerS.classList.toggle('lit', lit > .72 || !gl);

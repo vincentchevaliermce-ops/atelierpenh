@@ -11,11 +11,11 @@ main section.pp-hero.show.hx{height:128vh}
 .tl-t h2,.wd-n,.wd h3,.of-s h2,.of-t .pp-price b,.lx-who h2{font-family:"AP F",var(--f-display);font-weight:800;font-variation-settings:"wdth" 75;letter-spacing:-.012em;margin:0;text-wrap:initial}
 .tl-t h2 em,.wd-n em,.of-s h2 em,.lx-who h2 em{font:italic 400 1em/.96 var(--f-body);font-variation-settings:normal;letter-spacing:-.035em;white-space:nowrap;opacity:1!important}
 .ln{display:inline-block;vertical-align:top;clip-path:inset(-.16em -.4em -.28em -.14em)}.ln.e{display:block}
-.li{display:inline-block;transform:translateY(140%) rotate(5deg);transform-origin:0 100%;transition:transform .34s cubic-bezier(.5,0,.9,.5)}
-.past .li{transform:translateY(-140%) rotate(-4deg)}
-.on .li{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1) var(--d,0s)}
-.on .ln.e .li{--d:.07s}
-.tl-t>div,.of-s>div{visibility:hidden;transition:visibility 0s .34s}.tl-t>.on,.of-s>.on{visibility:visible;transition-delay:0s}
+.li{display:inline-block;transform:translateY(140%) rotate(5deg);transform-origin:0 100%;transition:transform .66s cubic-bezier(.7,0,.16,1) var(--d,0s)}
+.past .li{transform:translateY(-140%) rotate(-5deg)}
+.on .li{transform:none}
+.ln.e .li{--d:.06s}
+.tl-t>div,.of-s>div{visibility:hidden;transition:visibility 0s .74s}.tl-t>.on,.of-s>.on{visibility:visible;transition-delay:0s}
 .tl-t p,.of-s p,.wd-t>:not(.wd-n){opacity:0;transform:translateY(16px);transition:opacity .16s,transform .34s}
 .past p,.wd.past .wd-t>:not(.wd-n){transform:translateY(-14px)}
 .on p,.wd.on .wd-t>:not(.wd-n){opacity:1;transform:none;transition:opacity .5s .2s,transform .8s .2s cubic-bezier(.16,1,.3,1)}
@@ -45,11 +45,11 @@ main .pp-step.tl{height:560vh;border:0;margin:0;padding:0}
 .wd-n{font-size:min(12.2vw,27vh);line-height:.86;color:var(--k);margin:2.6vh 0 0!important}.wd-n>b{display:block;font-weight:inherit}
 /* the words that roll under the one that stays */
 .rl{display:block;position:relative;height:1.06em;margin-top:.02em;clip-path:inset(-.06em -40vw -.2em -.2em)}.rl em{position:absolute;left:0;top:0;color:var(--a);transform:translateY(var(--go,132%)) rotate(7deg);transform-origin:0 100%}
-.rl em.on{transform:none;transition:transform .72s cubic-bezier(.16,1,.3,1) .05s,color .5s}.rl em.up,.wd.past .rl em.on{transform:translateY(-132%) rotate(-5deg);transition:transform .34s cubic-bezier(.55,0,.85,.4)}.rl em.dn{transition:transform .3s}
+.rl em.on{transform:none;transition:transform .62s cubic-bezier(.7,0,.16,1),color .5s}.rl em.up,.wd.past .rl em.on{transform:translateY(calc(-1*var(--go,132%))) rotate(-5deg);transition:transform .62s cubic-bezier(.7,0,.16,1)}.rl em.dn{transition:transform .3s}
 /* "More booked" becomes "Fully booked": the name of the offer, in the colour of the studio */
-.wd-n i{font-style:normal}.wd-n .li{position:relative}.w0,.w1{display:inline-block;transform-origin:0 100%;transition:transform .8s cubic-bezier(.16,1,.3,1)}.w1{position:absolute;left:0;top:0;transform:translateY(140%) rotate(5deg)}
-.wd.full .w0{transform:translateY(-140%) rotate(-4deg);transition:transform .34s cubic-bezier(.5,0,.9,.5)}.wd.full .w1{transform:none;transition-delay:.14s}.wd.full .rl em.on{color:#F29A45}
-.wd-n{transform-origin:0 60%}.wd.full .wd-n{animation:fb .75s .16s cubic-bezier(.2,.9,.3,1)}@keyframes fb{30%{transform:scale(1.075)}}
+.wd-n i{font-style:normal}.wd-n .li{position:relative}.w0,.w1{display:inline-block;transform-origin:0 100%;transition:transform .7s cubic-bezier(.7,0,.16,1)}.w1{position:absolute;left:0;top:0;transform:translateY(140%) rotate(5deg)}
+.wd.full .w0{transform:translateY(-140%) rotate(-5deg)}.wd.full .w1{transform:none}.wd.full .rl em.on{color:#F29A45}
+.wd-n{transform-origin:0 60%}.wd.full .wd-n{animation:fb .6s .42s cubic-bezier(.2,.9,.3,1)}@keyframes fb{30%{transform:scale(1.075)}}
 .wd .btn.solid{margin:3.4vh 0 2.4vh;background:var(--k);border-color:var(--k);color:var(--c)}
 .wd .pp-src{font:500 12.5px/1.45 var(--f-display)!important;color:var(--k)!important;max-width:46ch}
 .wd.on .wd-t>.pp-src{opacity:.82}

@@ -215,7 +215,8 @@
       function (x, w, h, k) { fill(x, w, h, OR); pill(x, 50, 70, 800, 132, '#fff'); x.strokeStyle = IK; x.lineWidth = 9; x.beginPath(); x.arc(122, 128, 18, Math.PI, 0); x.stroke(); box(x, 98, 128, 48, 38, 8, IK); T(x, typed(TX.d9, k * 3), '700 56px', IK, 'left', 180, 156, 640); [TX.d9a, TX.d9b, TX.d9c].forEach(function (t, i) { var y = 310 + i * 142, q = cl((k - .3 - i * .2) / .22, 0, 1); disc(x, 98, y, 38, INK); tick(x, 98, y, 38, OR, q); x.globalAlpha = .35 + .65 * q; T(x, t, '800 60px', INK, 'left', 172, y + 21, 690); x.globalAlpha = 1; }); },
       function (x, w, h, k) { fill(x, w, h, '#fff'); T(x, TX.d10, '800 68px', IK, 'left', 54, 118, 640); logo(x, 806, 92, 50); TX.d10l.forEach(function (t, i) { var y = 220 + i * 108, q = out3((k - i * .1) / .5); T(x, t, '600 44px', '#33453F', 'left', 54, y, 340); box(x, 420, y - 36, 340, 40, 20, '#EAEFEA'); box(x, 420, y - 36, Math.max(40, [250, 210, 300, 330, 180][i] * q), 40, 20, OR); x.globalAlpha = q; x.strokeStyle = IK; x.lineWidth = 8; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(800, y); x.lineTo(836, y - 34); x.moveTo(806, y - 36); x.lineTo(838, y - 36); x.lineTo(838, y - 6); x.stroke(); x.globalAlpha = 1; }); }];
     var DK = DRAW.map(function (d) { var c = card(DW, DH, .1, d); c.done = false; c.k = 1; c.run = false; return c; });
-    function drawAll(i) { if (i >= DK.length) return; DK[i].draw(1); DK[i].done = true; if (FZ) drawAll(i + 1); else setTimeout(function () { drawAll(i + 1); }, 140); }
+    var WQ = [];   /* what the graphics card still has to prepare (X.warm) */
+    function drawAll(i) { if (i >= DK.length) return; DK[i].draw(1); DK[i].done = true; WQ.push(DK[i]); if (FZ) drawAll(i + 1); else setTimeout(function () { drawAll(i + 1); }, 140); }
 
     /* ---------- the price: real letters that fall ---------- */
     var price = new THREE.Group(), PG = []; price.visible = false; cs.add(price);
@@ -291,7 +292,7 @@
 
     /* everything here is seen alone when a client's colours cover the city (layer 1) */
     function layer() { cs.traverse(function (o) { o.layers.set(1); }); }
-    Object.keys(SRC).forEach(function (k) { var im = new Image(); im.onload = function () { if (--left) return; var go = function () { [cPhoto, cPrice, cRev, cNote].concat(feed, gain.map(function (g) { return g.c; })).forEach(function (c) { c.draw(); }); SETS.forEach(function (s) { s.panel.draw(); s.post.draw(); }); key = ''; ready = true; layer(); if (X.onReady) X.onReady(); drawAll(0); }; if (document.fonts && document.fonts.load) Promise.all(['800', '700', '600', '500'].map(function (w) { return document.fonts.load(w + ' 40px ' + FD, TX.photos); })).then(go, go); else go(); }; IM[k] = im; im.src = SRC[k]; });
+    Object.keys(SRC).forEach(function (k) { var im = new Image(); im.onload = function () { if (--left) return; var go = function () { [cPhoto, cPrice, cRev, cNote].concat(feed, gain.map(function (g) { return g.c; })).forEach(function (c) { c.draw(); }); SETS.forEach(function (s) { s.panel.draw(); s.post.draw(); }); key = ''; ready = true; layer(); WQ = cs.children.filter(function (o) { return DK.indexOf(o) < 0; }); if (X.onReady) X.onReady(); drawAll(0); }; if (document.fonts && document.fonts.load) Promise.all(['800', '700', '600', '500'].map(function (w) { return document.fonts.load(w + ' 40px ' + FD, TX.photos); })).then(go, go); else go(); }; IM[k] = im; im.src = SRC[k]; });
     return {
       ready: function () { return ready; },
       set: function (s) { for (var k in s) S[k] = s[k]; },
@@ -300,7 +301,7 @@
       full: function (k, v) { if (k === 1 && FB.on !== +v) { FB.on = +v; FB.set = 1; } },
       deck: function (q, v, off, r) { Q.q = q; Q.v = v; Q.off = off; Q.r = r; },
       hero: function (v) { HE.v = v; },
-      frame: function (t, dt, W, H, mx, my) { sync(W, H); root.visible = false; cf.visible = false; var a = tale(t, dt, mx, my), w = world(t, dt, mx, my), b = offer(t, dt, mx, my); heroF(t, dt); return w ? 0 : Math.max(a, b); }
+      frame: function (t, dt, W, H, mx, my) { sync(W, H); if (WQ.length && !FZ && X.warm) { root.visible = false; X.warm(WQ.shift()); } root.visible = false; cf.visible = false; var a = tale(t, dt, mx, my), w = world(t, dt, mx, my), b = offer(t, dt, mx, my); heroF(t, dt); return w ? 0 : Math.max(a, b); }
     };
   } };
 })();

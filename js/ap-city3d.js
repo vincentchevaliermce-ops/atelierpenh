@@ -302,6 +302,8 @@
         if (ok !== nm.on) { nm.on = ok; nm.el.classList.toggle('is-v', ok); } }
       BX.length = 0;
       if (SK > .001) { camera.position.x += Math.sin(t * 67) * SK * .07; camera.position.y += Math.sin(t * 83 + 1) * SK * .09; SK *= Math.exp(-dt * 6.5); } FLS *= Math.exp(-dt * 5);
+      /* what is drawn by the page on top of the picture (the logo that opens) takes its place from this very frame, or one sees it twice (Vincent, 17 Dec 2026) */
+      if (O.onFrame && !FREEZE) { camera.updateMatrixWorld(); O.onFrame(); }
       var dof = stage ? stage.frame(t, dt, W, H, sxm, sym) || 0 : 0, ff = FREEZE ? 1 : 1 - Math.exp(-dt * 5); SC.l += (SC.lT - SC.l) * ff; SC.b += (SC.bT - SC.b) * ff; SC.t += (SC.tT - SC.t) * ff;
       COV = !!(WO && WO.full); if (COV) { camera.layers.set(1); scene.background = WBG; } else { camera.layers.enable(0); camera.layers.enable(1); }
       if (!FREEZE) stepSparks(dt); ptM.uniforms.uT.value = t;
@@ -365,6 +367,8 @@
       /* the logo above a pin: centre and radius on the screen, and a way to make it face the visitor before it opens */
       logo: function (k) { var p = pins[k]; if (!p.med || !p.med.visible) return null; var g = p.g.scale.x, r = MR * p.med.scale.x * g, y = p.med.position.y * g; V.set(p.x, y, p.z).project(camera); var x0 = (V.x * .5 + .5) * W, y0 = (-V.y * .5 + .5) * H; V.set(p.x + Math.cos(cam.az) * r, y, p.z - Math.sin(cam.az) * r).project(camera); return [x0, y0, Math.hypot((V.x * .5 + .5) * W - x0, (-V.y * .5 + .5) * H - y0)]; },
       face: function (k, v) { if (pins[k]) pins[k].facT = v ? 1 : 0; },
+      /* while the page shows the logo itself, the one in the city steps aside */
+      aside: function (k, v) { var p = pins[k]; if (!p || !p.med || p.asd === v) return; p.asd = v; p.med.traverse(function (o) { o.layers.set(v ? 31 : 0); }); },
       /* the phone, the cards, the price and the streams of light (js/ap-stage3d.js), in the same scene, the same light and the same render */
 stage: function (text, onReady) { if (stage || !window.APStage3D) return stage; hemi.layers.enable(1); key.layers.enable(1);
         return stage = window.APStage3D.create({ THREE: THREE, renderer: renderer, scene: scene, camera: camera, mobile: mobile, freeze: FREEZE, text: text, pinG: pinG, gl2: isGL2, aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()), px: function () { return PX0 * (isLow ? .5 : 1); },

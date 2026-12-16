@@ -53,7 +53,7 @@
   function card(s) { return s.querySelector('.pp-card') || s; }
   /* ---------- the scroll drives everything (16 Dec 2026): the story on the phone, the two clients, the offer, then the visitor.
      With 3D, the objects are drawn by js/ap-stage3d.js in the scene of the city; without it, the same words come with plain pictures. */
-  var body = document.body, offerS = sec.querySelector('.lx-offer'), youS = sec.querySelector('[data-ch="you"]'), taleS = sec.querySelector('.tl'), typeEl = taleS.querySelector('[data-q]'), priceB = offerS.querySelector('.pp-price b'), bandS = sec.querySelector('.lx-band'), heroT = hero && hero.querySelector('.hx-t'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, loopOn = 0, LT = 0, st3 = null;
+  var body = document.body, offerS = sec.querySelector('.lx-offer'), youS = sec.querySelector('[data-ch="you"]'), taleS = sec.querySelector('.tl'), typeEl = taleS.querySelector('[data-q]'), priceB = offerS.querySelector('.pp-price b'), bandS = sec.querySelector('.lx-band'), heroT = hero && hero.querySelector('.hx-t'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, loopOn = 0, LT = 0, tied = false, st3 = null;
   function all(root, q) { return [].slice.call(root.querySelectorAll(q)); }
   /* the titles come up line by line behind a mask: each line gets a window (.ln) and slides in it (.li) */
   function mask(h, whole) { (whole ? [h] : [].slice.call(h.childNodes)).forEach(function (n) { if (!whole && n.nodeType === 3 && !n.textContent.trim()) return; var o = document.createElement('span'), i = document.createElement('span'); o.className = 'ln' + (n.nodeName === 'EM' ? ' e' : ''); i.className = 'li'; if (whole) { while (h.firstChild) i.appendChild(h.firstChild); o.appendChild(i); h.appendChild(o); } else { h.replaceChild(o, n); if (n.nodeType === 3) n.textContent = n.textContent.trim(); i.appendChild(n); o.appendChild(i); } }); }
@@ -85,7 +85,7 @@
   function ez(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
   /* on a phone: where the words of the story end and where its small print starts (the 3D phone stands between the two) */
   var tBox = null; function taleBox() { var k = window.innerWidth + 'x' + window.innerHeight; if (!tBox || tBox[2] !== k) { var p = taleS.querySelector('.lx-pin').getBoundingClientRect().top, b = 0; BT.forEach(function (e) { b = Math.max(b, e.getBoundingClientRect().bottom - p); }); tBox = [b, taleS.querySelector('.tl-src').getBoundingClientRect().top - p, k]; } return tBox; }
-  function lights() { var vh = window.innerHeight, vw = window.innerWidth, w = wide(), now = performance.now(), dt = Math.min(.05, (now - LT) / 1000 || 0), f = FREEZE || calm ? 1 : 1 - Math.exp(-dt * 11), deep = !!st3 && st3.ready(), id = 'hero', ink = false, full = false, cover = false, move = false, open = null, r, lit = 0, band = false; LT = now;
+  function lights() { var vh = window.innerHeight, vw = window.innerWidth, w = wide(), now = performance.now(), dt = Math.min(.05, (now - LT) / 1000 || 0), f = FREEZE || calm ? 1 : 1 - Math.exp(-dt * 11), deep = !!st3 && st3.ready(), id = 'hero', ink = false, full = false, cover = false, move = false, open = null, r, lit = 0, band = false, opening = false; LT = now;
     /* the first screen leaves before the phone comes */
     if (heroT) { var out = 1 - ez((-hero.getBoundingClientRect().top / vh - .06) / .24); heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; }
     /* 1. the story, four beats: you climb, they choose you, they book, you earn more */
@@ -95,11 +95,11 @@
     if (st3) st3.set({ i: cl((vh * .85 - r.top) / (vh * .8), 0, 1), o: 1 - cl((next - vh * .12) / (vh * .42), 0, 1), tp: tp, ty: tn, y0: w ? 0 : taleBox()[0], y1: w ? 0 : taleBox()[1] });
     /* 2. the clients: the circle starts from the logo (Vincent, 16 Dec 2026), same centre, same size, and opens on the client's colours */
     WORLDS.forEach(function (o) { var b = o.a.getBoundingClientRect(), vis = b.top < vh && b.bottom > 0, p = cl(-b.top / Math.max(1, b.height - vh), 0, 1), to = vis ? ez((p - .02) / .4) * (1 - ez((p - .86) / .14)) : 0; if (b.top < vh * .3) id = 'c' + o.k;
-      o.cur += (to - o.cur) * f; if (Math.abs(to - o.cur) < .0012) o.cur = to; else move = true; var op = o.cur;
+      o.cur += (to - o.cur) * f; if (Math.abs(to - o.cur) < .0012) o.cur = to; else move = true; var op = o.cur; if (op > 0 && op < 1) opening = true;
       var lg = gl && gl.logo(o.k), xy = lg || (gl ? gl.xy(o.k) : [vw * .7, vh * .45]), r0 = lg ? lg[2] : 0, x = cl(xy[0], 0, vw), y = cl(xy[1], 0, vh), R = op > 0 ? r0 + (Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.02 - r0) * op : 0;
       if (gl) gl.face(o.k, vis && b.top < vh * .5);
       if (!o.logo && clients[o.k] && clients[o.k].logo) { o.logo = document.createElement('img'); o.logo.className = 'lx-logo'; o.logo.alt = ''; o.logo.src = clients[o.k].logo; o.pin.appendChild(o.logo); }
-      if (o.logo) { var la = lg && op > 0 ? 1 - ez((R / r0 - 1.15) / 1.5) : 0; o.logo.style.visibility = la > 0 ? 'visible' : 'hidden'; o.logo.style.opacity = la; if (la > 0) { o.logo.style.width = o.logo.style.height = (2 * R).toFixed(1) + 'px'; o.logo.style.borderWidth = (R * .1).toFixed(1) + 'px'; o.logo.style.transform = 'translate(' + (x - R).toFixed(1) + 'px,' + (y - R).toFixed(1) + 'px)'; } }
+      if (o.logo) { var la = lg && op > 0 ? 1 - ez((R / r0 - 1.15) / 1.5) : 0; if (gl && gl.aside) gl.aside(o.k, la > .98); o.logo.style.visibility = la > 0 ? 'visible' : 'hidden'; o.logo.style.opacity = la; if (la > 0) { o.logo.style.width = o.logo.style.height = (2 * R).toFixed(1) + 'px'; o.logo.style.borderWidth = (R * .1).toFixed(1) + 'px'; o.logo.style.transform = 'translate(' + (x - R).toFixed(1) + 'px,' + (y - R).toFixed(1) + 'px)'; } }
       o.w.style.visibility = op > 0 ? 'visible' : 'hidden'; o.w.style.clipPath = op >= 1 ? 'none' : 'circle(' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)'; o.wd.classList.toggle('on', op > .5 && p < .87); o.wd.classList.toggle('past', p >= .87); roll(o, p >= .87 ? 2 : op > .5 ? 1 : 0, p);
       if (op > 0) open = { o: o, p: p, x: x, y: y, r: R, v: op, full: op > .998, c: INKS[o.k] || INKS[1] };
       if (!deep) { if (!o.eager && b.top < vh * 3.5) { o.eager = true; all(o.wd, 'img').forEach(function (m) { m.loading = 'eager'; }); } if (op > .985) cover = true; o.wd.style.setProperty('--e', (1 - ez((p - .12) / .4)).toFixed(3)); }
@@ -117,7 +117,7 @@
       if (r.bottom < 0) gl.active(false); else { gl.active(!cover); enter(id); }
       /* the offer flies over the city: the camera goes up the river while the ten things pass */
       if (deep && id === 'offer') { var c = gl.city, u = ez(oq / .66), z = ez((oq - .6) / .2); gl.glide({ x: c.x - 7 + 12 * u, z: c.z + 8 - 13 * u, az: -.55 + 1.15 * u - .4 * z, el: .3 + .05 * u + .12 * z, d: (w ? 13 : 17) + (w ? 10 : 14) * z }); } if (FREEZE) gl.redraw(); }
-    if (move && !loopOn && !FREEZE) { loopOn = 1; requestAnimationFrame(function () { loopOn = 0; lights(); }); } }
+    tied = opening; if (move && !opening && !loopOn && !FREEZE) { loopOn = 1; requestAnimationFrame(function () { loopOn = 0; lights(); }); } }
   if (!calm) window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; sec.style.setProperty('--mx', (e.clientX / window.innerWidth * 2 - 1).toFixed(3)); sec.style.setProperty('--my', (e.clientY / window.innerHeight * 2 - 1).toFixed(3)); }, { passive: true });
   var ticking = false;
   function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; lights(); }); }
@@ -246,7 +246,7 @@
     d.addEventListener('click', function () { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); mapBox.appendChild(d); return d; }
   function start() { try { var W = window.AP_W, items = clients.map(function (c, k) { var w = W(c.lat, c.lng); return { c: c, x: w[0], z: w[1], chip: chipFor(c, k) }; }); items.push({ you: true, x: 0, z: 0, chip: youChip });
       var HM = window.AP_HOME, marks = []; if (HM) { var hw = W(HM.lat, HM.lng), hd = document.createElement('div'); hd.className = 'pp-chip home'; hd.innerHTML = '<span><b>' + esc(HM.name) + '</b><i>' + esc(KM ? 'ស្ទូឌីយោ · ផ្លូវ 312' : FR ? HM.noteFr : HM.note) + '</i></span>'; mapBox.appendChild(hd); marks.push({ x: hw[0], z: hw[1], el: hd }); }
-      gl = window.APCity3D.create({ box: mapBox, items: items, marks: marks, mode: 'site', dark: 1, hour: 21, onReady: function () { stage.classList.add('is-on'); },
+      gl = window.APCity3D.create({ box: mapBox, items: items, marks: marks, mode: 'site', dark: 1, hour: 21, onReady: function () { stage.classList.add('is-on'); }, onFrame: function () { if (tied) lights(); },
         onPin: function (k) { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
         onLand: function () { say(L.landed); } });
       st3 = KM ? null : gl.stage(FR ? { still: calm, price: '999 $', q: typeEl.getAttribute('data-q'), photos: 'Vos photos', prices: 'Vos prix', yrev: 'Vos avis', reviews: 'Avis Google', kind: 'Spa de beauté · rue 312', site: 'Site web', dir: 'Itinéraire', nb: 'Nouvelle réservation', when: 'Demain, 9 h 00', ok: 'Réservé', bk: 'Réserver', d3: 'Votre avis compte', d4a: 'Réponse du spa', d4b: 'Merci pour votre visite.', d4c: 'À très bientôt !', d8a: 'Bonjour, demain 9 h ?', d8b: 'Oui, c’est réservé.', d8c: 'Parfait, merci !', d9: 'votrecommerce.com', d9a: 'Domaine à votre nom', d9b: 'Hébergement, 1 an', d9c: '3 modifications', d10: 'Votre rapport', d10l: ['Appels', 'Itinéraires', 'Réservations', 'Avis', 'Réponses d’IA'], f1: 'Vos avis', f2: 'Votre site', f3: 'Le SEO', ask: 'Demander à l’IA', aiq: ['Un bon spa à Tonle', 'Bassac, Phnom Penh ?'], aia: 'Essayez Moana Beauty Spa.', mon: 'Votre mois', mon2: 'Dans votre appli', g1: 'Plus d’avis', g2: 'Plus de réservations', g3: 'Plus de revenus', r1: 'Nouvelles réservations', r2: 'Clientes qui reviennent', day: 'Votre journée', full: 'Complet', hrs: ['9 h', '10 h', '11 h', '12 h', '13 h', '14 h', '15 h', '16 h', '17 h', '18 h'] }
@@ -259,7 +259,7 @@
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   /* the first visit opens with a film of a few seconds: the city and the phone are fetched meanwhile, so that they are there when it ends */
-  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=13', '/js/ap-city3d.js?v=21'], ahead = false;
+  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=13', '/js/ap-city3d.js?v=22'], ahead = false;
   function fetchAhead() { if (ahead) return; ahead = true; var c = navigator.connection; if (c && c.saveData) return; setTimeout(function () { var m = Math.min(window.innerWidth, window.innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);   /* the same test as js/ap-city3d.js */
     if (window.fetch) JSF.forEach(function (u) { fetch(u, { credentials: 'same-origin' }).catch(function () {}); });
     [m ? 'pp/streets-2048' : 'pp/streets-4096', m ? 'pp/water-1024' : 'pp/water-2048'].concat(KM ? [] : ['mo-live-home', 'mo-live-book', 'mo-live-desk', 'mo-facade', 'mo-post-trio', 'hm-live-home', 'hm-live-desk', 'hm-post-bd']).forEach(function (n) { new Image().src = '/img/' + n + '.webp'; }); }, 900); }

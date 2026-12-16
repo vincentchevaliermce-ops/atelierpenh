@@ -30,9 +30,9 @@
   function shotFor(id) { var c = gl.city, w = wide();
     if (id === 'hero' && FOR && YOU.pinned) return { k: YOU.k, d: w ? 11 : 13, az: -.42, el: .4, ox: w ? .2 : 0, oy: w ? -.02 : -.17, y: .8 };
     if (id === 'hero') return w ? { x: c.x - 1.5, z: c.z + 1, y: 0, d: 22, az: -.34, el: .46, ox: .13, oy: -.1 } : { x: c.x, z: c.z + 1, y: 0, d: window.innerWidth < 560 ? 58 : 42, az: -.34, el: .62, ox: 0, oy: -.17 };
-    if (id === 't0') return { x: c.x, z: c.z, y: 0, d: w ? 27 : 38, az: -.1, el: .7, ox: w ? .08 : 0, oy: -.1 };
-    if (id === 't1') return { k: 1, d: w ? 17 : 20, az: .1, el: .5, ox: w ? .36 : .3, oy: w ? -.1 : -.2, y: .9 };
-    if (id === 't2') return { k: 1, d: w ? 11.5 : 13, az: .34, el: .4, ox: w ? .36 : .34, oy: w ? -.06 : -.2, y: .9 };
+    if (id === 't0') return { k: 1, d: w ? 19 : 22, az: -.2, el: .5, ox: w ? .24 : .1, oy: w ? -.06 : -.2, y: .9 };
+    if (id === 't1') return { k: 1, d: w ? 15 : 18, az: .35, el: .42, ox: w ? .4 : .3, oy: w ? -.1 : -.2, y: .9 };
+    if (id === 't2') return { k: 1, d: w ? 12 : 13, az: .75, el: .36, ox: w ? .39 : .34, oy: w ? -.12 : -.2, y: .9 };
     if (id === 'offer') return { x: c.x + .5, z: c.z + 1, y: 0, d: w ? 25 : 34, az: .2, el: .44, ox: w ? .04 : 0, oy: -.1 };
     if (id === 'you') return YOU.pinned ? { k: YOU.k, d: w ? 12.5 : 13, az: -.3, el: .55, ox: w ? .2 : 0, oy: w ? 0 : -.2, y: .8 } : { x: c.x, z: c.z, y: 0, d: w ? 26 : 34, az: -.06, el: 1.02, ox: w ? .16 : 0, oy: w ? 0 : -.2 };
     return { k: +id.slice(1), d: w ? 10.5 : 12, az: id === 'c0' ? -.5 : .42, el: .36, ox: w ? .2 : 0, oy: w ? -.04 : -.14, y: .9 }; }
@@ -53,7 +53,7 @@
   /* ---------- lights on (16 Dec 2026): the city is dark, each client lights its district, then its pin opens on its own world;
      the offer lights the whole city; the visitor lights theirs. Everything below follows the scroll, with or without the 3D map. */
   var body = document.body, offerS = sec.querySelector('.lx-offer'), youS = sec.querySelector('[data-ch="you"]'), taleS = sec.querySelector('.tl'), typeEl = taleS.querySelector('[data-q]'), ph = taleS.querySelector('.tl-ph'), heroT = hero && hero.querySelector('.hx-t'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, loopOn = 0;
-  var WORLDS = [].slice.call(sec.querySelectorAll('.lx-client')).map(function (a) { return { a: a, k: +a.getAttribute('data-k'), pin: a.querySelector('.lx-pin'), w: a.querySelector('.lx-world'), wd: a.querySelector('.wd'), x: null }; });
+  var phone = null, WORLDS = [].slice.call(sec.querySelectorAll('.lx-client')).map(function (a) { return { a: a, k: +a.getAttribute('data-k'), pin: a.querySelector('.lx-pin'), w: a.querySelector('.lx-world'), wd: a.querySelector('.wd'), x: null }; });
   WORLDS.forEach(function (o) { o.pin.addEventListener('focusin', function (e) { o.pin.scrollLeft = o.pin.scrollTop = 0; if (o.wd.contains(e.target)) { var r = o.a.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top + (r.height - window.innerHeight) * .65); } }); });
   /* the personal link (16 Dec 2026): /?for=Café Lotus&at=11.5625,104.9225 opens the page on that business, on its own street, in the dark.
      The words ask a question, they claim nothing about the business. Text only, 40 characters at most; nothing is sent anywhere until the visitor runs the check. */
@@ -68,7 +68,8 @@
     r = taleS.getBoundingClientRect(); var out = hero ? 1 - ez((-hero.getBoundingClientRect().top / vh - .06) / .24) : 0; if (heroT) { heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; } 
     /* the story: a customer searches, chooses, books. Three beats, one phone; the scroll types the words and moves from one beat to the next */
     if (r.top < vh * .7) { var tp = cl(-r.top / Math.max(1, r.height - vh), 0, 1), bt = tp < .36 ? 0 : tp < .66 ? 1 : 2, Q = typeEl.getAttribute('data-q'), tn = Math.round(cl((vh * .35 - r.top) / (vh * .75), 0, 1) * Q.length);
-      id = 't' + bt; taleS.setAttribute('data-b', bt); if (typeEl.textContent.length !== tn) typeEl.textContent = Q.slice(0, tn); taleS.classList.toggle('typed', tn === Q.length); taleS.classList.toggle('tap', (tp > .28 && bt === 0) || (tp > .58 && bt === 1)); taleS.classList.toggle('done', tp > .74); }
+      id = 't' + bt; taleS.setAttribute('data-b', bt); if (typeEl.textContent.length !== tn) typeEl.textContent = Q.slice(0, tn); taleS.classList.toggle('typed', tn === Q.length); taleS.classList.toggle('tap', (tp > .28 && bt === 0) || (tp > .58 && bt === 1)); taleS.classList.toggle('done', tp > .74); if (phone) phone.set({ tp: tp, ty: tn }); }
+    if (phone) phone.set({ i: cl((vh * .85 - r.top) / (vh * .8), 0, 1), o: 1 - cl((WORLDS[0].a.getBoundingClientRect().top - vh * .12) / (vh * .42), 0, 1) }); if (phone && FREEZE) gl.redraw();
     var tf = cl((WORLDS[0].a.getBoundingClientRect().top - vh * .02) / (vh * .3), 0, 1); taleS.firstElementChild.style.opacity = tf;
     WORLDS.forEach(function (o) { var b = o.a.getBoundingClientRect(), vis = b.top < vh && b.bottom > 0; if (b.top < vh * .3) id = 'c' + o.k; var p = cl(-b.top / Math.max(1, b.height - vh), 0, 1), op = vis ? ez((p - .02) / .4) * (1 - ez((p - .86) / .14)) : 0;
       var lg = gl && gl.logo(o.k), xy = lg || (gl ? gl.xy(o.k) : [vw * .7, vh * .45]), r0 = lg ? lg[2] : 0, x = cl(xy[0], 0, vw), y = cl(xy[1], 0, vh), R = op > 0 ? r0 + (Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.02 - r0) * op : 0;
@@ -84,6 +85,7 @@
     var bd = sec.querySelector('.lx-band'); if (bd) { var br = bd.getBoundingClientRect(); if (br.top < 44 && br.bottom > 44) ink = full = true; } body.classList.toggle('lx-ink', ink); body.classList.toggle('lx-full', full);
     if (gl) { gl.wave(lit * 34); if (r.bottom < 0) gl.active(false); else { gl.active(!cover); enter(id); } }
     if (move && !loopOn && !FREEZE) { loopOn = 1; requestAnimationFrame(function () { loopOn = 0; lights(); }); } }
+  if (!calm) window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; sec.style.setProperty('--mx', (e.clientX / window.innerWidth * 2 - 1).toFixed(3)); sec.style.setProperty('--my', (e.clientY / window.innerHeight * 2 - 1).toFixed(3)); }, { passive: true });
   var ticking = false;
   function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; lights(); }); }
   window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
@@ -207,13 +209,14 @@
   /* ---------- start ---------- */
   function has3d() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   function load(src, ok) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { stage.classList.add('no-gl'); }; document.head.appendChild(s); }
-  function chipFor(c, k) { var d = document.createElement('div'); d.className = 'pp-chip'; d.innerHTML = '<span><b>' + esc(c.name) + '</b>' + (c.rating ? '<i>★ ' + (FR ? String(c.rating).replace('.', ',') : c.rating) + (c.reviews ? ' · ' + c.reviews + L.rev : '') + '</i>' : '') + '</span>';
+  function chipFor(c, k) { var d = document.createElement('div'); d.className = 'pp-chip'; d.innerHTML = '<span><b>' + esc(c.name) + '</b>' + (c.win && !KM ? '<i>' + esc(FR ? c.winFr : c.win) + '</i>' : '')   /* words, no figures (Vincent, 16 Dec 2026, 22 h 32) */  + '</span>';
     d.addEventListener('click', function () { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); mapBox.appendChild(d); return d; }
   function start() { try { var W = window.AP_W, items = clients.map(function (c, k) { var w = W(c.lat, c.lng); return { c: c, x: w[0], z: w[1], chip: chipFor(c, k) }; }); items.push({ you: true, x: 0, z: 0, chip: youChip });
       var HM = window.AP_HOME, marks = []; if (HM) { var hw = W(HM.lat, HM.lng), hd = document.createElement('div'); hd.className = 'pp-chip home'; hd.innerHTML = '<span><b>' + esc(HM.name) + '</b><i>' + esc(KM ? 'ស្ទូឌីយោ · ផ្លូវ 312' : FR ? HM.noteFr : HM.note) + '</i></span>'; mapBox.appendChild(hd); marks.push({ x: hw[0], z: hw[1], el: hd }); }
       gl = window.APCity3D.create({ box: mapBox, items: items, marks: marks, mode: 'site', dark: 1, hour: 21, onReady: function () { stage.classList.add('is-on'); },
         onPin: function (k) { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
         onLand: function () { say(L.landed); } });
+      phone = KM ? null : gl.phone(1, FR ? { q: typeEl.getAttribute('data-q'), photos: 'Vos photos', prices: 'Vos prix', yrev: 'Vos avis', reviews: 'Avis Google', kind: 'Spa de beauté · rue 312', site: 'Site web', dir: 'Itinéraire', nb: 'Nouvelle réservation', when: 'Demain, 9 h 00', ok: 'Réservé' } : { q: typeEl.getAttribute('data-q'), photos: 'Your photos', prices: 'Your prices', yrev: 'Your reviews', reviews: 'Google reviews', kind: 'Beauty spa · Street 312', site: 'Website', dir: 'Directions', nb: 'New booking', when: 'Tomorrow, 9:00 am', ok: 'Booked' }, function () { stage.classList.add('is-phone'); body.classList.add('lx-3d'); lights(); });
       YOU.k = items.length - 1; if (FOR) { var near0 = near(FOR.lat, FOR.lng); if (bizIn) { bizIn.value = FOR.n; sync(); } if (place(FOR.lat, FOR.lng, FOR.n, near0, true)) { cur = ''; lights(); } } window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', function () { cur = ''; onScroll(); });
       /* test hooks: ?czfreeze&ch=hero|city|c0|c1|offer|you  &st=3 (link in front)  &pin=lat,lng  &lit */
       var ch = qs('ch'); if (ch) { var pin = qs('pin'); if (pin) { var a = pin.split(','); place(+a[0], +a[1], qs('pl') || 'Street 240', 'Daun Penh'); if (/[?&]lit\b/.test(location.search)) light(); if (/[?&]run\b/.test(location.search) && bizIn) { bizIn.value = qs('biz') || 'Demo Spa'; sync(); check(); } }
@@ -221,7 +224,7 @@
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   function boot() { if (document.documentElement.classList.contains('intro')) { setTimeout(boot, 300); return; }
-    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-city3d.js?v=10', start); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
+    var go = function () { load('/js/ap-pp.js?v=2', function () { load('/js/ap-phone3d.js?v=1', function () { load('/js/ap-city3d.js?v=11', start); }); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');
 })();
 /* the film under the hero: fetched only when it comes on screen, the small file on a phone, then it plays without sound, in a loop */

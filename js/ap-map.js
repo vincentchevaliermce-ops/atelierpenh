@@ -3,8 +3,8 @@
    lat / lng: right-click the place in Google Maps and copy the two numbers. rating / reviews: from the Google profile.
    url / urlFr (optional): the page a click on the pin opens. */
 window.AP_CLIENTS = [
-  { name: 'Han Mei Centre',   lat: 11.5763, lng: 104.9052, rating: 4.4, reviews: 38, url: '/case-study-han-mei', urlFr: '/etude-de-cas-han-mei', logo: '/img/pp/logo-han-mei.webp?v=2' },
-  { name: 'Moana Beauty Spa', lat: 11.5525, lng: 104.9309, rating: 4.9, reviews: 97, url: '/case-study-moana',   urlFr: '/etude-de-cas-moana', logo: '/img/pp/logo-moana.webp?v=2' }
+  { name: 'Han Mei Centre',   lat: 11.5763, lng: 104.9052, rating: 4.4, reviews: 38, win: 'Better rating', winFr: 'Mieux notée', url: '/case-study-han-mei', urlFr: '/etude-de-cas-han-mei', logo: '/img/pp/logo-han-mei.webp?v=2' },
+  { name: 'Moana Beauty Spa', lat: 11.5525, lng: 104.9309, rating: 4.9, reviews: 97, win: 'More bookings', winFr: 'Plus de réservations', url: '/case-study-moana',   urlFr: '/etude-de-cas-moana', logo: '/img/pp/logo-moana.webp?v=2' }
 ];
 /* the studio itself: on the map too */
 window.AP_HOME = { name: 'Atelier Penh', lat: 11.5526, lng: 104.9308, note: 'The studio · Street 312', noteFr: 'L’atelier · rue 312' };

@@ -233,6 +233,7 @@
       DK.tz += (DK.on - DK.tz) * f; GU.uTorch.value.set(DK.x, DK.z, .62 * DK.tz, 2.1 + cam.d * .035);
       var lum = 1 - DK.d * .8 * (1 - cl(DK.w / 24, 0, 1) * .7); DK.fog.copy(fogC).multiplyScalar(lum); scene.background = DK.fog; scene.fog.color.copy(DK.fog); }
 
+    var phone = null;
     function render(t, dt) {
       if (T0 < 0) T0 = t; var tt = TT = FREEZE ? 9 : t - T0, k, n, nSpot = 0, d = place(t, dt);
       sxm += (mx - sxm) * Math.min(1, dt * 3.5); sym += (my - sym) * Math.min(1, dt * 3.5); GU.uTime.value = t; GU.uGlow.value = SKY.glow; GU.uNight.value = 1 - .9 * SKY.day;
@@ -286,6 +287,7 @@
           if (ok) { placed.push([sx, sy, nm.w]); nm.el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,-50%)'; } }
         if (ok !== nm.on) { nm.on = ok; nm.el.classList.toggle('is-v', ok); } }
       BX.length = 0;
+      if (phone) phone.frame(t, dt, W, H, sxm, sym);
       if (!FREEZE) stepSparks(dt); ptM.uniforms.uT.value = t;
       renderer.setRenderTarget(rtS); renderer.render(scene, camera);
       mBright.uniforms.t.value = rtS.texture; pass(mBright, rtA); blur(rtA, rtB, rtA, 1); blur(rtA, rtB, rtC, 2.2); blur(rtC, rtD, rtE, 2.4);
@@ -342,6 +344,9 @@
       /* the logo above a pin: centre and radius on the screen, and a way to make it face the visitor before it opens */
       logo: function (k) { var p = pins[k]; if (!p.med || !p.med.visible) return null; var g = p.g.scale.x, r = MR * p.med.scale.x * g, y = p.med.position.y * g; V.set(p.x, y, p.z).project(camera); var x0 = (V.x * .5 + .5) * W, y0 = (-V.y * .5 + .5) * H; V.set(p.x + Math.cos(cam.az) * r, y, p.z - Math.sin(cam.az) * r).project(camera); return [x0, y0, Math.hypot((V.x * .5 + .5) * W - x0, (-V.y * .5 + .5) * H - y0)]; },
       face: function (k, v) { if (pins[k]) pins[k].facT = v ? 1 : 0; },
+      /* the phone of the story (js/ap-phone3d.js), in the same scene and the same light. k: the pin it comes from */
+      phone: function (k, text, onReady) { if (phone || !window.APPhone3D) return phone; var p = pins[k]; phone = window.APPhone3D.create({ THREE: THREE, scene: scene, camera: camera, mobile: mobile, freeze: FREEZE, text: text, pinG: pinG, gl2: isGL2, aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onReady: function () { if (FREEZE) render(2, 0); if (onReady) onReady(); },
+        logo: function (v) { return v.set(p.x, (p.med ? p.med.position.y : MY) * p.g.scale.x, p.z); }, hit: function () { p.wave = 0; p.beat = 1; burst(p.x, p.z, 14); } }); return phone; },
       dispose: function () { vis = false; try { window.removeEventListener('resize', fit); renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch (e) {} }
     };
   }

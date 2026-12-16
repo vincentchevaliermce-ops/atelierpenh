@@ -246,13 +246,13 @@
       DK.tz += (DK.on - DK.tz) * f; GU.uTorch.value.set(DK.x, DK.z, .62 * DK.tz, 2.1 + cam.d * .035);
       var lum = 1 - DK.d * .8 * (1 - cl(DK.w / 24, 0, 1) * .7); DK.fog.copy(fogC).multiplyScalar(lum); scene.background = DK.fog; scene.fog.color.copy(DK.fog); }
 
-    var stage = null, DOF = 0, slow2 = 0, SC = { l: 0, b: 0, t: 0, lT: 0, bT: 0, tT: 0 }, SK = 0, FLS = 0, WO = null, COV = false, WBG = new THREE.Color();
+    var stage = null, DOF = 0, slow2 = 0, SC = { l: 0, b: 0, t: 0, lT: 0, bT: 0, tT: 0 }, SK = 0, FLS = 0, GONE = 0, WO = null, COV = false, WBG = new THREE.Color();
     function curve(h) { /* the colour the render needs so that the screen shows exactly this one */ var c = new THREE.Color(h), l = c.clone().convertSRGBToLinear(), m = Math.max(l.r, l.g, l.b, 1e-4), k = -Math.log(1 - Math.min(m, .965)) / 1.08 / m; return { s: new THREE.Vector3(c.r, c.g, c.b), h: l.multiplyScalar(k) }; }
     function render(t, dt) {
       if (T0 < 0) T0 = t; var tt = TT = FREEZE ? 9 : t - T0, k, n, nSpot = 0, d = place(t, dt);
       sxm += (mx - sxm) * Math.min(1, dt * 3.5); sym += (my - sym) * Math.min(1, dt * 3.5); GU.uTime.value = t; GU.uGlow.value = SKY.glow; GU.uNight.value = 1 - .9 * SKY.day;
       for (k = 0; k < pins.length; k++) { var p = pins[k], a = cl((tt - p.t0) / (p.you ? 1.05 : .85), 0, 1), on = a > 0, b = bounce(a), sq = Math.sin(Math.PI * cl((a - .36) / .12, 0, 1));
-        p.dim += ((p.dimT || 0) - p.dim) * Math.min(1, dt * 3); if (FREEZE) p.dim = p.dimT || 0; p.g.scale.setScalar(1 - .42 * p.dim);
+        p.dim += ((p.dimT || 0) - p.dim) * Math.min(1, dt * 3); if (FREEZE) p.dim = p.dimT || 0; p.gone = FREEZE ? GONE : (p.gone || 0) + (GONE - (p.gone || 0)) * Math.min(1, dt * (GONE > (p.gone || 0) ? 9 : 5)); p.g.scale.setScalar((1 - .42 * p.dim) * Math.max(.001, 1 - p.gone));
         p.hover += ((hov === k ? 1 : 0) - p.hover) * Math.min(1, dt * 10); p.beat = Math.max(0, p.beat - dt * 2.6);
         p.g.visible = on; if (!on) { if (p.it.chip) p.it.chip.classList.remove('is-v'); for (n = 0; n < 7; n++) p.nums[n].classList.remove('is-v'); p.call.classList.remove('is-v'); continue; }
         if (a >= .36 && !p.landed) { p.landed = true; if (!FREEZE) { p.wave = 0; burst(p.x, p.z, p.you ? 46 : 22); p.flash = 1; } if (p.you && O.onLand) O.onLand(k); }
@@ -361,6 +361,8 @@
         p.medOff = false; p.medT0 = FREEZE ? -9 : TT; if (FREEZE) render(2, 0); },
       dark: function (v) { DK.dT = v; }, wave: function (v, k) { if (v > 0) { DK.cx = k != null ? pins[k].x : CITY.x; DK.cz = k != null ? pins[k].z : CITY.z; } DK.wT = v; }, torch: function (v) { DK.on = v; }, focus: function (k) { pins.forEach(function (p, i) { p.focT = i === k ? 1 : 0; }); },
       freeze: function (px, py) { DK.seen = true; DK.px = px; DK.py = py; render(2, 0); render(2, 0); },
+      /* the pins melt with the ten cards: nothing stands behind the price */
+      gone: function (v) { GONE = v; },
       pick: function (cb) { picking = cb || null; cv.style.cursor = cb ? 'crosshair' : ''; },
       water: function (x, z) { return mask(waM, x, z) > .5; },
       xy: function (k) { var p = pins[k]; V.set(p.x, 1.0, p.z).project(camera); return [(V.x * .5 + .5) * W, (-V.y * .5 + .5) * H]; },
@@ -371,7 +373,7 @@
       aside: function (k, v) { var p = pins[k]; if (!p || !p.med || p.asd === v) return; p.asd = v; p.med.traverse(function (o) { o.layers.set(v ? 31 : 0); }); },
       /* the phone, the cards, the price and the streams of light (js/ap-stage3d.js), in the same scene, the same light and the same render */
 stage: function (text, onReady) { if (stage || !window.APStage3D) return stage; hemi.layers.enable(1); key.layers.enable(1);
-        return stage = window.APStage3D.create({ THREE: THREE, renderer: renderer, scene: scene, camera: camera, mobile: mobile, freeze: FREEZE, text: text, pinG: pinG, gl2: isGL2, aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()), px: function () { return PX0 * (isLow ? .5 : 1); },
+        return stage = window.APStage3D.create({ THREE: THREE, renderer: renderer, scene: scene, camera: camera, mobile: mobile, freeze: FREEZE, text: text, pinG: pinG, gl2: isGL2, aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()), px: function (full) { return PX0 * (isLow && !full ? .5 : 1); },
           /* an object is drawn once, unseen, as soon as it is ready: the graphics card prepares it then, not in the middle of the scroll */
           warm: function (o) { var L = [], bg = scene.background, m = camera.layers.mask, sh = renderer.shadowMap; o.traverse(function (c) { L.push([c, c.visible, c.frustumCulled]); c.visible = true; c.frustumCulled = false; }); sh.autoUpdate = false; camera.layers.set(1); scene.background = BLK; rtS.scissorTest = true; rtS.scissor.set(0, 0, 2, 2); renderer.setRenderTarget(rtS); renderer.render(scene, camera); rtS.scissorTest = false; rtS.scissor.set(0, 0, rtS.width, rtS.height); sh.autoUpdate = true; camera.layers.mask = m; scene.background = bg; L.forEach(function (q) { q[0].visible = q[1]; q[0].frustumCulled = q[2]; }); }, onReady: function () { if (FREEZE) render(2, 0); if (onReady) onReady(); },
           logo: function (v, k) { var p = pins[k]; return v.set(p.x, (p.med ? p.med.position.y : MY) * p.g.scale.x, p.z); }, hit: function (k) { pins[k].wave = 0; pins[k].beat = 1; burst(pins[k].x, pins[k].z, 14); }, ping: function (k) { pins[k].wave = 0; pins[k].beat = Math.max(pins[k].beat, .5); }, shake: function (v) { SK = Math.max(SK, v); FLS = Math.max(FLS, .5 * v); } }); },

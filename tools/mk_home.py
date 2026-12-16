@@ -25,7 +25,7 @@ for a, b in [("script-src 'self';", "script-src 'self' https://maps.googleapis.c
              ("img-src 'self' data:;", "img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://*.ggpht.com;")]:
     assert s.count(a) == 1, a; s = s.replace(a, b, 1)
 m = re.search(r'<link rel="stylesheet" href="/css/ap-pin\.css\?v=\d+">', s); assert m
-s = s[:m.end()] + '<link rel="stylesheet" href="/css/ap-site.css?v=9"><link rel="stylesheet" href="/css/ap-lights.css?v=8"><link rel="stylesheet" href="/css/ap-story.css?v=14">' + ''.join('<link rel="preload" as="script" href="/js/%s">' % u for u in ('three.min.js?v=1', 'ap-intro-data.js?v=5', 'ap-intro3d.js?v=11', 'ap-intro-run.js?v=10')) + s[m.end():]   # with the style sheet, the intro's files are fetched with the page: same addresses as in js/ap-intro-boot.js
+s = s[:m.end()] + '<link rel="stylesheet" href="/css/ap-site.css?v=9"><link rel="stylesheet" href="/css/ap-lights.css?v=8"><link rel="stylesheet" href="/css/ap-story.css?v=15">' + ''.join('<link rel="preload" as="script" href="/js/%s">' % u for u in ('three.min.js?v=1', 'ap-intro-data.js?v=5', 'ap-intro3d.js?v=11', 'ap-intro-run.js?v=10')) + s[m.end():]   # with the style sheet, the intro's files are fetched with the page: same addresses as in js/ap-intro-boot.js
 s = re.sub(r'<body([^>]*)class="', r'<body\1class="pp-body ', s, count=1) if re.search(r'<body[^>]*class="', s) else s.replace('<body', '<body class="pp-body"', 1)
 
 # ---------- the old contact form: its fields and buttons are kept as they are ----------
@@ -152,7 +152,7 @@ STAGE = '<div class="pp-stage" aria-hidden="true"><div class="pp-map"></div><div
 m = re.search(r'<main[^>]*>', s); assert m; s = s[:m.end()] + tr(STAGE) + s[m.end():]
 
 # ---------- scripts ----------
-s = re.sub(r'<script src="/js/brief\.js[^"]*"[^>]*></script>', '<script src="/js/ap-gkey.js?v=1" defer></script><script src="/js/ap-google.js?v=1" defer></script><script src="/js/ap-audit.js?v=5" defer></script><script src="/js/ap-site.js?v=46" defer></script>', s, count=1)
+s = re.sub(r'<script src="/js/brief\.js[^"]*"[^>]*></script>', '<script src="/js/ap-gkey.js?v=1" defer></script><script src="/js/ap-google.js?v=1" defer></script><script src="/js/ap-audit.js?v=5" defer></script><script src="/js/ap-site.js?v=49" defer></script>', s, count=1)
 # 15 Dec 2026, 0 h 47, Vincent: "on va virer la roue du site". The wheel section and its script leave the page;
 # the 3D rings around each business stay for now (his "a voir").
 i, j = cut('<section class="chain">', '</section>'); s = s[:i] + s[j:]

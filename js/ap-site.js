@@ -30,7 +30,9 @@
   function shotFor(id) { var c = gl.city, w = wide();
     if (id === 'hero' && FOR && YOU.pinned) return { k: YOU.k, d: w ? 11 : 13, az: -.42, el: .4, ox: w ? .2 : 0, oy: w ? -.02 : -.17, y: .8 };
     if (id === 'hero') return w ? { x: c.x - 1.5, z: c.z + 1, y: 0, d: 22, az: -.34, el: .46, ox: .13, oy: -.1 } : { x: c.x, z: c.z + 1, y: 0, d: window.innerWidth < 560 ? 58 : 42, az: -.34, el: .62, ox: 0, oy: -.17 };
-    if (id === 'city') return { x: c.x, z: c.z, y: 0, d: w ? 30 : 40, az: -.1, el: .8, ox: w ? .08 : 0, oy: -.14 };
+    if (id === 't0') return { x: c.x, z: c.z, y: 0, d: w ? 27 : 38, az: -.1, el: .7, ox: w ? .08 : 0, oy: -.1 };
+    if (id === 't1') return { k: 1, d: w ? 17 : 20, az: .1, el: .5, ox: w ? .36 : .3, oy: w ? -.1 : -.2, y: .9 };
+    if (id === 't2') return { k: 1, d: w ? 11.5 : 13, az: .34, el: .4, ox: w ? .36 : .34, oy: w ? -.06 : -.2, y: .9 };
     if (id === 'offer') return { x: c.x + .5, z: c.z + 1, y: 0, d: w ? 25 : 34, az: .2, el: .44, ox: w ? .04 : 0, oy: -.1 };
     if (id === 'you') return YOU.pinned ? { k: YOU.k, d: w ? 12.5 : 13, az: -.3, el: .55, ox: w ? .2 : 0, oy: w ? 0 : -.2, y: .8 } : { x: c.x, z: c.z, y: 0, d: w ? 26 : 34, az: -.06, el: 1.02, ox: w ? .16 : 0, oy: w ? 0 : -.2 };
     return { k: +id.slice(1), d: w ? 10.5 : 12, az: id === 'c0' ? -.5 : .42, el: .36, ox: w ? .2 : 0, oy: w ? -.04 : -.14, y: .9 }; }
@@ -38,12 +40,10 @@
     var on = li.classList.contains('on'), t = li.querySelector('span'), v = li.querySelector(on ? 'strong' : 'em');
     gl.wheel(k, { act: i, call: '<b>' + esc(v ? v.textContent : '') + '</b><i>' + esc(t ? t.textContent : '') + '</i>', callOff: !on });
     if (user) { clearInterval(auto); auto = 0; } }
-  function play(k, step) { clearInterval(auto); var ls = links(step), i = Math.max(0, ls.findIndex(function (x) { return x.classList.contains('on'); })); setAct(k, step, i);
-    if (!FREEZE) auto = setInterval(function () { i = (i + 1) % ls.length; setAct(k, step, i); }, 2600); }
   function enter(id) { if (!gl || id === cur) return; cur = id; clearInterval(auto); auto = 0;
-    gl.shot(shotFor(id)); gl.focus(id === 'you' && YOU.pinned ? YOU.k : /^c\d/.test(id) ? +id.slice(1) : -1); gl.torch(id === 'offer' || (id === 'hero' && FOR) || /^c\d/.test(id) || (id === 'you' && YOU.pinned) ? 0 : 1);
+    gl.shot(shotFor(id)); gl.focus(id === 'you' && YOU.pinned ? YOU.k : /^c\d/.test(id) ? +id.slice(1) : id === 't2' ? 1 : -1); gl.torch(id === 'offer' || (id === 'hero' && FOR) || /^c\d/.test(id) || id === 't2' || (id === 'you' && YOU.pinned) ? 0 : 1);
     stage.classList.toggle('lx-names', id === 'you'); stage.classList.toggle('lx-quiet', id !== 'hero' && id !== 'you');
-    clients.forEach(function (c, k) { var st = clientStep(k), mine = id === 'c' + k; gl.wheel(k, { show: mine, segs: st ? segs(st) : [1, 1, 1, 1, 1, 1, 1], act: false, call: '', glow: id === 'offer' ? .5 : 0, nums: mine, dim: id === 'you' && YOU.pinned }); if (mine && st) play(k, st); });
+    clients.forEach(function (c, k) { var st = clientStep(k), mine = id === 'c' + k; gl.wheel(k, { show: mine, segs: [1, 1, 1, 1, 1, 1, 1], act: false, call: '', glow: id === 'offer' ? .5 : 0, nums: false, dim: id === 'you' && YOU.pinned }); });
     clients.forEach(function (c, k) { var away = !!FOR && YOU.pinned && (id === 'hero' || id === 'you'); gl.pins[k].medOff = away; gl.wheel(k, { hideChip: away, dim: away || (id === 'you' && YOU.pinned) }); });   /* on a personal link, nobody else's logo beside the visitor's pin */
     if (YOU.k >= 0) gl.wheel(YOU.k, { show: YOU.pinned && id === 'you' });
     gl.pick(id === 'you' ? tapped : null);
@@ -52,11 +52,9 @@
   function card(s) { return s.querySelector('.pp-card') || s; }
   /* ---------- lights on (16 Dec 2026): the city is dark, each client lights its district, then its pin opens on its own world;
      the offer lights the whole city; the visitor lights theirs. Everything below follows the scroll, with or without the 3D map. */
-  var body = document.body, offerS = sec.querySelector('.lx-offer'), youS = sec.querySelector('[data-ch="you"]'), darkS = sec.querySelector('.lx-dark'), heroT = hero && hero.querySelector('.hx-t'), words = [], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, loopOn = 0;
-  (function split(n) { [].slice.call(n.childNodes).forEach(function (c) { if (c.nodeType === 1) return split(c); if (KM) { if (c.textContent.trim()) { var o = document.createElement('i'); o.className = 'lx-w'; o.textContent = c.textContent; words.push(o); n.replaceChild(o, c); } return; }
-    var f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function (t) { if (!t.trim()) { f.appendChild(document.createTextNode(t)); return; } var s = document.createElement('i'); s.className = 'lx-w'; s.textContent = t; words.push(s); f.appendChild(s); }); n.replaceChild(f, c); }); })(darkS.querySelector('h2'));
-  var WORLDS = [].slice.call(sec.querySelectorAll('.lx-client')).map(function (a) { return { a: a, k: +a.getAttribute('data-k'), pin: a.querySelector('.lx-pin'), w: a.querySelector('.lx-world'), wall: a.querySelector('.lx-wall'), intro: a.querySelector('.lx-intro'), vids: [].slice.call(a.querySelectorAll('video')), x: null }; });
-  WORLDS.forEach(function (o) { o.pin.addEventListener('focusin', function (e) { o.pin.scrollLeft = o.pin.scrollTop = 0; if (o.wall.contains(e.target)) { o.pin.scrollLeft = 0; var r = o.a.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top + (r.height - window.innerHeight) * .87); } }); });
+  var body = document.body, offerS = sec.querySelector('.lx-offer'), youS = sec.querySelector('[data-ch="you"]'), taleS = sec.querySelector('.tl'), typeEl = taleS.querySelector('[data-q]'), ph = taleS.querySelector('.tl-ph'), heroT = hero && hero.querySelector('.hx-t'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, loopOn = 0;
+  var WORLDS = [].slice.call(sec.querySelectorAll('.lx-client')).map(function (a) { return { a: a, k: +a.getAttribute('data-k'), pin: a.querySelector('.lx-pin'), w: a.querySelector('.lx-world'), wd: a.querySelector('.wd'), x: null }; });
+  WORLDS.forEach(function (o) { o.pin.addEventListener('focusin', function (e) { o.pin.scrollLeft = o.pin.scrollTop = 0; if (o.wd.contains(e.target)) { var r = o.a.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top + (r.height - window.innerHeight) * .65); } }); });
   /* the personal link (16 Dec 2026): /?for=Café Lotus&at=11.5625,104.9225 opens the page on that business, on its own street, in the dark.
      The words ask a question, they claim nothing about the business. Text only, 40 characters at most; nothing is sent anywhere until the visitor runs the check. */
   var FOR = null; (function () { var o = window.AP_FOR || { n: qs('for'), at: qs('at') }, m = String(o.at || '').match(/^(-?\d{1,2}\.\d+),\s*(-?\d{2,3}\.\d+)$/), n = String(o.n || '').replace(/\+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); if (!m || n.length < 2 || KM || !heroT) return;
@@ -67,20 +65,21 @@
   function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function ez(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
   function lights() { var vh = window.innerHeight, vw = window.innerWidth, ink = false, full = false, cover = false, move = false, id = 'hero', i, r;
-    r = darkS.getBoundingClientRect(); var out = hero ? 1 - ez((-hero.getBoundingClientRect().top / vh - .06) / .24) : 0; if (heroT) { heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; } if (r.top < vh * .6) id = 'city';
-    var n = Math.round(cl((vh * .45 - r.top) / (r.height - vh * .9), 0, 1) * words.length); for (i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
-    WORLDS.forEach(function (o) { var b = o.a.getBoundingClientRect(), vis = b.top < vh && b.bottom > 0; if (b.top < vh * .55) id = 'c' + o.k; var p = cl(-b.top / Math.max(1, b.height - vh), 0, 1), op = vis ? ez((p - .13) / .13) * (1 - ez((p - .9) / .1)) : 0;
+    r = taleS.getBoundingClientRect(); var out = hero ? 1 - ez((-hero.getBoundingClientRect().top / vh - .06) / .24) : 0; if (heroT) { heroT.style.opacity = out; heroT.style.visibility = out > .01 ? '' : 'hidden'; } 
+    /* the story: a customer searches, chooses, books. Three beats, one phone; the scroll types the words and moves from one beat to the next */
+    if (r.top < vh * .7) { var tp = cl(-r.top / Math.max(1, r.height - vh), 0, 1), bt = tp < .36 ? 0 : tp < .66 ? 1 : 2, Q = typeEl.getAttribute('data-q'), tn = Math.round(cl((vh * .35 - r.top) / (vh * .75), 0, 1) * Q.length);
+      id = 't' + bt; taleS.setAttribute('data-b', bt); if (typeEl.textContent.length !== tn) typeEl.textContent = Q.slice(0, tn); taleS.classList.toggle('typed', tn === Q.length); taleS.classList.toggle('tap', (tp > .28 && bt === 0) || (tp > .58 && bt === 1)); taleS.classList.toggle('done', tp > .74); }
+    var tf = cl((WORLDS[0].a.getBoundingClientRect().top - vh * .02) / (vh * .3), 0, 1); taleS.firstElementChild.style.opacity = tf;
+    WORLDS.forEach(function (o) { var b = o.a.getBoundingClientRect(), vis = b.top < vh && b.bottom > 0; if (b.top < vh * .3) id = 'c' + o.k; var p = cl(-b.top / Math.max(1, b.height - vh), 0, 1), op = vis ? ez((p - .02) / .4) * (1 - ez((p - .86) / .14)) : 0;
       var lg = gl && gl.logo(o.k), xy = lg || (gl ? gl.xy(o.k) : [vw * .7, vh * .45]), r0 = lg ? lg[2] : 0, x = cl(xy[0], 0, vw), y = cl(xy[1], 0, vh), R = op > 0 ? r0 + (Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.02 - r0) * op : 0;
-      if (gl) gl.face(o.k, vis && b.top < vh * .3);   /* 16 Dec 2026, Vincent: the circle starts from the logo. The logo faces the visitor, then opens: same centre, same size, it fades into the client's colours */
+      if (gl) gl.face(o.k, vis && b.top < vh * .5);   /* 16 Dec 2026, Vincent: the circle starts from the logo. The logo faces the visitor, then opens: same centre, same size, it fades into the client's colours */
       if (!o.logo && clients[o.k] && clients[o.k].logo) { o.logo = document.createElement('img'); o.logo.className = 'lx-logo'; o.logo.alt = ''; o.logo.src = clients[o.k].logo; o.pin.appendChild(o.logo); }
       if (o.logo) { var la = lg && op > 0 ? 1 - ez((R / r0 - 1.15) / 1.5) : 0; o.logo.style.visibility = la > 0 ? 'visible' : 'hidden'; o.logo.style.opacity = la; if (la > 0) { o.logo.style.width = o.logo.style.height = (2 * R).toFixed(1) + 'px'; o.logo.style.borderWidth = (R * .1).toFixed(1) + 'px'; o.logo.style.transform = 'translate(' + (x - R).toFixed(1) + 'px,' + (y - R).toFixed(1) + 'px)'; } }
       o.w.style.visibility = op > 0 ? 'visible' : 'hidden'; o.w.style.clipPath = op >= 1 ? 'none' : 'circle(' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
-      o.intro.style.opacity = b.top > vh * .5 ? 0 : 1 - ez((p - .88) / .06);
-      if (vis) { var to = -(o.wall.scrollWidth - vw) * cl((p - .24) / .62, 0, 1); if (o.x == null || calm || FREEZE) o.x = to; else { o.x += (to - o.x) * .16; if (Math.abs(to - o.x) < .3) o.x = to; } o.wall.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px,0,0)'; move = true; } else o.x = null;
-      if (!o.eager && b.top < vh * 3.5) { o.eager = true; [].slice.call(o.wall.querySelectorAll('img')).forEach(function (m) { m.loading = 'eager'; }); }   /* the pictures are asked for before the circle opens: no empty frame when one scrolls fast */
+      if (!o.eager && b.top < vh * 3.5) { o.eager = true; [].slice.call(o.wd.querySelectorAll('img')).forEach(function (m) { m.loading = 'eager'; }); }   /* the pictures are asked for before the circle opens: no empty frame when one scrolls fast */
       if (op > .985) cover = true; if (R > Math.hypot(vw * .93 - x, y - 36) && o.k === 0) { ink = true; full = R > Math.hypot(x - 40, y - 36); }
-      o.vids.forEach(function (v) { if (op > .2 && !calm) { if (!v.src) v.src = v.getAttribute('data-src'); if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } } else if (!v.paused) v.pause(); }); });
-    r = offerS.getBoundingClientRect(); if (r.top < vh * .5) id = 'offer'; var lit = id === 'offer' ? cl((vh * .5 - r.top) / (vh * 1.15), 0, 1) : 0; offerS.classList.toggle('lit', lit > .72 || !gl);
+      o.wd.style.setProperty('--e', (1 - ez((p - .12) / .4)).toFixed(3)); });
+    r = offerS.getBoundingClientRect(); if (r.top < vh * .45) id = 'offer'; var lit = id === 'offer' ? cl((vh * .45 - r.top) / (vh * .75), 0, 1) : 0; offerS.classList.toggle('lit', lit > .5 || !gl);
     if (r.bottom < 0) cover = true; r = youS.getBoundingClientRect(); if (r.top < vh) cover = false; if (r.top < vh * .55) { id = 'you'; lit = 0; }
     var bd = sec.querySelector('.lx-band'); if (bd) { var br = bd.getBoundingClientRect(); if (br.top < 44 && br.bottom > 44) ink = full = true; } body.classList.toggle('lx-ink', ink); body.classList.toggle('lx-full', full);
     if (gl) { gl.wave(lit * 34); if (r.bottom < 0) gl.active(false); else { gl.active(!cover); enter(id); } }

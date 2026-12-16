@@ -114,7 +114,7 @@ L = {
        ('By hand.', 'The 20-second check on the home page is a first pass. It cannot read Google Maps, so the one I send you is redone by hand.')],
   disc='Moana was my first client and is a business close to me: I say so, so you can weigh what you read. Its results are in <a href="/case-study-moana">the case study</a>.',
   h2d='Want yours? It is free.', end='Send me the name of your business. Within 48 hours you get the same seven checks, with the screenshots and the three things I would fix first. No call needed, and it commits you to nothing.',
-  wa_text='Hi Vincent, I would like the free check for my business: ', start_l='Start a project'),
+  wa_text='Hi Vincent, I would like the free check for my business: ', start_l='Get my free check'),
  'fr': dict(shell='demarrer-un-projet.html', out='exemple-de-bilan.html', url='/exemple-de-bilan', other='/free-check-example', home='/fr', start='/demarrer-un-projet', case='/etude-de-cas-moana',
   title='À quoi ressemble mon bilan gratuit · Atelier Penh',
   desc='Un vrai bilan gratuit, fait à la main le 15 décembre 2026 : Moana Beauty Spa à Phnom Penh. Sept contrôles, 91 sur 100, et les trois choses que je corrigerais en premier.',
@@ -164,7 +164,7 @@ L = {
        ('À la main.', 'Le bilan en 20 secondes de la page d’accueil est un premier passage. Il ne sait pas lire Google Maps, donc celui que je vous envoie est refait à la main.')],
   disc='Moana a été ma première cliente et c’est un commerce proche de moi : je le dis, pour que vous pesiez ce que vous lisez. Ses résultats sont dans <a href="/etude-de-cas-moana">l’étude de cas</a>.',
   h2d='Vous voulez le vôtre ? Il est gratuit.', end='Envoyez-moi le nom de votre commerce. Sous 48 heures vous recevez les mêmes sept contrôles, avec les captures et les trois choses que je corrigerais en premier. Pas besoin d’appel, et ça ne vous engage à rien.',
-  wa_text='Bonjour Vincent, je voudrais le bilan gratuit pour mon commerce : ', start_l='Lancer un projet'),
+  wa_text='Bonjour Vincent, je voudrais le bilan gratuit pour mon commerce : ', start_l='Recevoir mon bilan gratuit'),
 }
 from urllib.parse import quote
 def fig(f, w, h, alt, cap): return '<figure><img src="/img/check/%s?v=1" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (f, w, h, html.escape(alt), cap)

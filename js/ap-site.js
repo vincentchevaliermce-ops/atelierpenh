@@ -63,7 +63,7 @@
     FOR = { n: n, lat: +m[1], lng: +m[2] }; var h = heroT.querySelector('h1'), l = heroT.querySelector('.lede'), b = heroT.querySelector('.cta .btn'), em = document.createElement('em'); body.classList.add('lx-for');
     h.textContent = ''; var a = document.createElement('span'); a.textContent = n + '.'; h.appendChild(a); h.appendChild(document.createTextNode(' ')); em.textContent = FR ? 'On vous trouve ?' : 'Can they find you?'; h.appendChild(em); h.style.setProperty('--n', Math.max(11, n.length + 1));
     if (l) l.textContent = FR ? 'Voici votre rue, ce soir. Vos clients cherchent sur Google, sur Maps ou demandent à une IA. Regardez ce qu’ils trouvent.' : 'This is your street, tonight. Customers search on Google, on Maps, or ask an AI. See what they find.';
-    if (b && b.firstChild) { for (var i = 0; i < b.childNodes.length; i++) if (b.childNodes[i].nodeType === 3 && b.childNodes[i].textContent.trim()) { b.childNodes[i].textContent = FR ? 'Voir mon bilan gratuit' : 'See my free check'; break; } } })();
+    if (b && b.firstChild) { for (var i = 0; i < b.childNodes.length; i++) if (b.childNodes[i].nodeType === 3 && b.childNodes[i].textContent.trim()) { b.childNodes[i].textContent = FR ? 'Recevoir mon bilan gratuit' : 'Get my free check'; break; } } })();
   function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function ez(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
   function lights() { var vh = window.innerHeight, vw = window.innerWidth, ink = false, full = false, cover = false, move = false, id = 'hero', i, r;

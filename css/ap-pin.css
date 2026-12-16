@@ -183,3 +183,9 @@ html.copen-out #apCaseSkip{visibility:hidden}
 /* phones 360 wide: the drawn logo (14 Dec) no longer shrank, so the button fell under it and the header took three rows */
 @media(max-width:400px){header.top .logo svg{height:19px}}
 @media(max-width:380px){header.top .logo svg{height:18px}header nav .opt{font-size:.8rem;white-space:nowrap;flex:1 1 auto}}
+
+/* the one button: long in the menu when there is room, short below */
+.cta-s{display:none}@media(max-width:1180px){header nav .cta-l{display:none}header nav .cta-s{display:inline}}
+
+/* cs.js puts every word of a title in a box that hides what sticks out, to make it rise. The box cut the top of the italics (the G of "Get booked", the d of "booked direct"): more room all round, same layout. */
+.fx .sp .w{padding:.32em .16em!important;margin:-.32em -.16em!important}.fx .sp:not(.in) .w>span{transform:translateY(190%) rotate(4deg)}

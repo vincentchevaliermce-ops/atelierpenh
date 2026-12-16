@@ -132,5 +132,4 @@ body.pp-body footer{background:#0B1A19}
   .pp-step[data-ch="you"]{padding-top:46svh;padding-bottom:40px}.pp-you h3{font-size:15vw}.pp-you:has(#ppPinned:not([hidden])){padding:18px;background:#0B1A19}
 }
 @media(prefers-reduced-motion:reduce){.lx-w,.lx-deal{transition:none}}
-/* cs.js puts every word of a title in a box that hides what sticks out, to make it rise. With these tight lines the box cut the top of the italics (the G of "Get booked"): more room all round, same layout. */
-.fx .pp-body .sp .w{padding:.32em .16em;margin:-.32em -.16em}.fx .pp-body .sp .w>span{transform:translateY(190%) rotate(4deg)}.fx .pp-body .sp.in .w>span{transform:none}
+html:has(body.pp-body){scroll-padding-top:0}   /* the menu floats: a link to a step lands on the step itself */

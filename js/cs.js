@@ -82,7 +82,7 @@
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href'), src = home ? (a.closest('#contact') ? 'contact' : 'hero') : 'contact';
     if (/wa\.me\//.test(h)) hit('wa-' + src); else if (/t\.me\//.test(h)) hit('tg'); else if (/^mailto:/.test(h)) hit('mail');
-    else if (/^\/(start-a-project|demarrer-un-projet)$/.test(h)) hit('cta');
+    else if (/^((\/|\/fr)?#contact|\/start-a-project|\/demarrer-un-projet)$/.test(h)) hit('cta');
   }, true);
 })();
 

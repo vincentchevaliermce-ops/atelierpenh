@@ -75,6 +75,7 @@
     if (/^https?:\/\/([a-z0-9-]+\.)*linkedin\.com\//i.test(h)) return 'li';
     if (/^https?:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be)\//i.test(h)) return 'yt';
     if (/^https?:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(h)) return 'map';
+    if (/^(\/|\/fr)?#contact$/i.test(h)) return 'cta';   /* the one button of the site, since 16 Dec 2026 */
     if (/^(https?:\/\/(www\.)?atelierpenh\.com)?\/(km\/)?(start-a-project|demarrer-un-projet|contact)(\.html)?([?#]|$)/i.test(h)) return 'cta';
     return '';
   }

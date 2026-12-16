@@ -54,7 +54,7 @@ def head(s, title, desc, url, en, fr):
     alt = '<link rel="canonical" href="https://atelierpenh.com%s"><link rel="alternate" hreflang="km" href="https://atelierpenh.com%s"><link rel="alternate" hreflang="en" href="https://atelierpenh.com%s"><link rel="alternate" hreflang="fr" href="https://atelierpenh.com%s"><link rel="alternate" hreflang="x-default" href="https://atelierpenh.com%s">' % (url, url, en, fr, en)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="https://atelierpenh.com%s">' % url, s)
     s = re.sub(r'(?:<link rel="preload" href="/fonts/noto-sans-khmer[^>]*>)?<style id="km-css">.*?</style>', '', s, flags=re.S)
-    s = s.replace('/js/cs.js?v=20261214a', '/js/cs.js?v=20261215k').replace('/css/ap-pin.css?v=10', '/css/ap-pin.css?v=11')
+    s = s.replace('/js/cs.js?v=20261216a', '/js/cs.js?v=20261216a').replace('/css/ap-pin.css?v=10', '/css/ap-pin.css?v=12')
     return s.replace('</head>', alt + CSS + '</head>', 1)
 LEFT = []
 def tr(s, page):
@@ -124,7 +124,7 @@ write('km/contact.html', chrome(s[:i] + MAIN + s[j:], 'contact', '/start-a-proje
 
 # ---------- the Khmer offer page: the same menu and footer as the others ----------
 p = 'km/fully-booked.html'; s = open(os.path.join(SITE, p), encoding='utf-8').read()
-s = s.replace('/js/cs.js?v=20261214a', '/js/cs.js?v=20261215k')
+s = s.replace('/js/cs.js?v=20261216a', '/js/cs.js?v=20261216a')
 write(p, s if 'ម៉ឺនុយ' in s else chrome(s, 'offer', '/fully-booked', '/offre-fully-booked'))
 # ---------- the English and French pages point to their Khmer twin: the language switch and the hreflang line ----------
 TWINS = (('fully-booked.html', 'offre-fully-booked.html', '/km/fully-booked'), ('start-a-project.html', 'demarrer-un-projet.html', '/km/contact'),
@@ -135,7 +135,7 @@ for en, fr, km in TWINS:
         if 'hreflang="km"' in s: continue
         i = s.index('<link rel="alternate" hreflang="x-default"'); s = s[:i] + '<link rel="alternate" hreflang="km" href="https://atelierpenh.com%s">\n' % km + s[i:]
         m = re.search(r'<span class="lang">(.*?)(</span><a class="btn cta")', s, re.S); s = s[:m.start()] + '<span class="lang l3">' + m.group(1) + '<a href="%s" hreflang="km" lang="km">ខ្មែរ</a>' % km + s[m.start(2):]   # l3: on a phone the switch lists only the other two languages (css/ap-pin.css)
-        s = s.replace('/css/ap-pin.css?v=10', '/css/ap-pin.css?v=11')
+        s = s.replace('/css/ap-pin.css?v=10', '/css/ap-pin.css?v=12')
         open(os.path.join(SITE, p), 'w', encoding='utf-8').write(s); print('Khmer link added to', p)
 assert 'hreflang="km"' in open(os.path.join(SITE, 'home-classic.html'), encoding='utf-8').read(), 'the source of the home has lost its Khmer link'
 # ---------- the sitemap ----------

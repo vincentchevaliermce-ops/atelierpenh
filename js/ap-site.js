@@ -259,7 +259,7 @@
         setTimeout(function () { onScroll(); setTimeout(function () { var st = qs('st'), cs = /^c\d/.test(ch) && clientStep(+ch.slice(1)); if (st != null && cs) setAct(+ch.slice(1), cs, +st, true); }, 200); }, 250); } else onScroll();
     } catch (e) { stage.classList.add('no-gl'); try { console.warn('site map', e && e.message, e && e.stack); } catch (_) {} } }
   /* the first visit opens with a film of a few seconds: the city and the phone are fetched meanwhile, so that they are there when it ends */
-  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=15', '/js/ap-city3d.js?v=24'], ahead = false;
+  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=16', '/js/ap-city3d.js?v=24'], ahead = false;
   function fetchAhead() { if (ahead) return; ahead = true; var c = navigator.connection; if (c && c.saveData) return; setTimeout(function () { var m = Math.min(window.innerWidth, window.innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);   /* the same test as js/ap-city3d.js */
     if (window.fetch) JSF.forEach(function (u) { fetch(u, { credentials: 'same-origin' }).catch(function () {}); });
     [m ? 'pp/streets-2048' : 'pp/streets-4096', m ? 'pp/water-1024' : 'pp/water-2048'].concat(KM ? [] : ['mo-live-home', 'mo-live-book', 'mo-live-desk', 'mo-facade', 'mo-post-trio', 'hm-live-home', 'hm-live-desk', 'hm-post-bd']).forEach(function (n) { new Image().src = '/img/' + n + '.webp'; }); }, 900); }

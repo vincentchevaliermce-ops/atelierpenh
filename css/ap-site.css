@@ -277,3 +277,9 @@ html.pp-night .pp-stage{background:#0A1B19 url(/img/pp/still-night-d.webp?v=1) c
 .pp-reel .pp-src{color:#93A29D}
 
 .pp-re{margin:12px 0 0;font-size:14px;line-height:1.45;color:#D5DEDA}
+/* a client signed, the work not finished yet: "Work in progress" and a loading bar on its chip (Vincent, 17 Dec 2026) */
+.ap-load{display:block;position:relative;width:100%;min-width:92px;height:3px;margin-top:4px;border-radius:3px;background:rgba(238,138,51,.22);overflow:hidden;text-decoration:none}
+.ap-load s{position:absolute;top:0;bottom:0;left:0;width:42%;border-radius:3px;background:#EE8A33;box-shadow:0 0 8px rgba(238,138,51,.8);animation:apLoad 1.7s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes apLoad{0%{transform:translateX(-105%)}100%{transform:translateX(245%)}}
+.pp-chip.wip{cursor:default}
+@media(prefers-reduced-motion:reduce){.ap-load s{animation:none;width:64%}}

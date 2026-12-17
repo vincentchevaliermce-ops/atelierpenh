@@ -281,9 +281,15 @@
         /* light spills on the streets around a pin, as far as its wheel is lit */
         if (nSpot < 6) { var pw = (p.you ? lit / 7 : .35 + .65 * lit / 7) * cl((tt - p.t0 - .3) / .8, 0, 1) + .9 * (p.flash || 0); SPOT[nSpot++].set(p.x, p.z, pw * (1 + .5 * (p.foc || 0)) * (1 + .4 * LV), 2.3 + .9 * (p.flash || 0) + 2.1 * (p.foc || 0)); }
         /* the labels follow */
-        var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .1 + (p.lift || 0) : PH + .22) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); var cxp = (V.x * .5 + .5) * W, cyp = (-V.y * .5 + .5) * H - 13; chip.style.transform = 'translate3d(' + cxp.toFixed(1) + 'px,' + cyp.toFixed(1) + 'px,0) translate(-50%,-100%)';
+        var chip = p.it.chip; if (chip) { V.set(p.x, ((p.med ? MY + MR + .1 + (p.lift || 0) : PH + .22) + p.m.position.y) * (1 - .42 * p.dim), p.z).project(camera); var cxp = (V.x * .5 + .5) * W, cyp = (-V.y * .5 + .5) * H - 13;
           chip.classList.toggle('is-v', a > .6 && V.z < 1 && !p.hideChip && p.dim < .5); chip.classList.toggle('mini', sh > .3 && !p.you && !p.med); if (p.med && sh > .3) chip.classList.remove('is-v'); chip.classList.toggle('on', hov === k);
-          if (chip.classList.contains('is-v')) { var chh = chip.offsetHeight || 44; BX.push([cxp, cyp - chh / 2, chip.offsetWidth || 170, chh]); } }
+          if (chip.classList.contains('is-v')) { var chh = chip.offsetHeight || 44, chw = chip.offsetWidth || 170;
+            /* two businesses a street apart (Han Mei and Jiu Hu Weng, 17 Dec 2026): a later chip never sits on an earlier one, it climbs above it */
+            var hit = function (x, y) { if (y - chh < 64 || x - chw / 2 < 4 || x + chw / 2 > W - 4) return 1; for (var bj = 0; bj < BX.length; bj++) { var bb = BX[bj]; if (Math.abs(x - bb[0]) < (chw + bb[2]) / 2 + 4 && Math.abs(y - chh / 2 - bb[1]) < (chh + bb[3]) / 2 + 4) return bb; } return 0; }, hb = hit(cxp, cyp);
+            if (hb && hb.length) { var cand = [[cxp, hb[1] - hb[3] / 2 - 6], [hb[0] - hb[2] / 2 - chw / 2 - 6, cyp], [hb[0] + hb[2] / 2 + chw / 2 + 6, cyp], [cxp, hb[1] + hb[3] / 2 + chh + 6]];
+              for (var ci = 0; ci < cand.length; ci++) if (!hit(cand[ci][0], cand[ci][1])) { cxp = cand[ci][0]; cyp = cand[ci][1]; break; } }
+            BX.push([cxp, cyp - chh / 2, chw, chh]); }
+          chip.style.transform = 'translate3d(' + cxp.toFixed(1) + 'px,' + cyp.toFixed(1) + 'px,0) translate(-50%,-100%)'; }
         var ai = ((Math.round(p.act) % 7) + 7) % 7;
         for (n = 0; n < 7; n++) { var el = p.nums[n], an = n / 7 * TAU + p.rot, vis = sh > .7 && p.numsOn !== false; if (vis) { V.set(p.x + Math.sin(an) * (WR2 + .42), .2, p.z + Math.cos(an) * (WR2 + .42)).project(camera); el.style.transform = 'translate3d(' + ((V.x * .5 + .5) * W).toFixed(1) + 'px,' + ((-V.y * .5 + .5) * H).toFixed(1) + 'px,0) translate(-50%,-50%)'; el.classList.toggle('lit', p.seg[n] > .97); el.classList.toggle('act', n === ai && p.actOn !== false); }
           el.classList.toggle('is-v', vis && V.z < 1); }

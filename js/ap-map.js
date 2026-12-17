@@ -4,8 +4,14 @@
    url / urlFr (optional): the page a click on the pin opens. */
 window.AP_CLIENTS = [
   { name: 'Han Mei Centre',   lat: 11.5763, lng: 104.9052, rating: 4.4, reviews: 38, win: 'Better rating', winFr: 'Mieux notée', url: '/case-study-han-mei', urlFr: '/etude-de-cas-han-mei', logo: '/img/pp/logo-han-mei.webp?v=2' },
-  { name: 'Moana Beauty Spa', lat: 11.5525, lng: 104.9309, rating: 4.9, reviews: 97, win: 'More bookings', winFr: 'Plus de réservations', url: '/case-study-moana',   urlFr: '/etude-de-cas-moana', logo: '/img/pp/logo-moana.webp?v=2' }
+  { name: 'Moana Beauty Spa', lat: 11.5525, lng: 104.9309, rating: 4.9, reviews: 97, win: 'More bookings', winFr: 'Plus de réservations', url: '/case-study-moana',   urlFr: '/etude-de-cas-moana', logo: '/img/pp/logo-moana.webp?v=2' },
+  /* wip: signed, work not finished yet (Vincent, 17 Dec 2026). The pin shows "Work in progress" and a loading bar, no figures, no case.
+     When the work is live, remove wip and add rating, reviews, win and the case pages. */
+  { name: 'AEMC',                 lat: 11.5593, lng: 104.9264, wip: true, logo: '/img/pp/logo-aemc.webp?v=1' },                 /* Advance European Medicare Center, 3 Street 240 */
+  { name: 'Pharmacie de la Gare', lat: 11.5723, lng: 104.9180, wip: true, logo: '/img/pp/logo-pharmacie-de-la-gare.webp?v=1' }, /* main branch, 124 Monivong Blvd */
+  { name: 'Jiu Hu Weng',          lat: 11.5748, lng: 104.9098, wip: true, logo: '/img/pp/logo-jiu-hu-weng.webp?v=1' }           /* 九壶翁, Chinese herbal body care, S-03 One Park (11.5761, 104.9057). One Park is 60 m from Han Mei: the pin sits 450 m east so both logos show */
 ];
+window.AP_WIP = { en: 'Work in progress', fr: 'Travail en cours' };
 /* the studio itself: on the map too */
 window.AP_HOME = { name: 'Atelier Penh', lat: 11.5526, lng: 104.9308, note: 'The studio · Street 312', noteFr: 'L’atelier · rue 312' };
 /* where a client sits on the drawing (640 × 512): the rivers meet at (520, 215) = 11.5625 N, 104.9400 E; 1 km = 50 units */
@@ -28,7 +34,8 @@ window.AP_XY = function (c) { return [520 + (c.lng - 104.94) * 107 * 50, 215 - (
       svg.appendChild(g);
       var chip = document.createElement('div'); chip.className = 'hxm-chip'; chip.style.left = (x / W * 100).toFixed(1) + '%'; chip.style.top = ((y + 16) / H * 100).toFixed(1) + '%'; chip.style.animationDelay = (d + .7) + 's';
       var b = document.createElement('b'); b.textContent = c.name; chip.appendChild(b);
-      if (c.rating) { var s = document.createElement('i'); s.textContent = '★ ' + (FR ? String(c.rating).replace('.', ',') : c.rating) + (c.reviews ? ' · ' + c.reviews + (FR ? ' avis' : ' reviews') : ''); chip.appendChild(s); }
+      if (c.wip) { var w = document.createElement('i'); w.className = 'wip'; w.textContent = FR ? window.AP_WIP.fr : window.AP_WIP.en; chip.appendChild(w); var bar = document.createElement('u'); bar.className = 'ap-load'; bar.appendChild(document.createElement('s')); chip.appendChild(bar); }
+      else if (c.rating) { var s = document.createElement('i'); s.textContent = '★ ' + (FR ? String(c.rating).replace('.', ',') : c.rating) + (c.reviews ? ' · ' + c.reviews + (FR ? ' avis' : ' reviews') : ''); chip.appendChild(s); }
       box.appendChild(chip); items.push({ c: c, px: p[0], py: p[1], chip: chip });
     });
     /* alive in 3D when WebGL is there; the drawing above stays as the fallback */

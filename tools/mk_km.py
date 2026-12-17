@@ -101,6 +101,8 @@ for name, fr in (('case-study-moana', '/etude-de-cas-moana'), ('case-study-han-m
     t = html.unescape(re.search(r'<title>([^<]*)</title>', s).group(1)); d = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', s).group(1))
     s = head(s, D[t], D[d], '/km/' + name, '/' + name, fr)
     i, j = main_of(s); s = chrome(s[:i] + links(tr(s[i:j], name)) + s[j:], 'work', '/' + name, fr)
+    # the case study's structured data (added 17 Dec 2026 for search and AI answers): this copy is the Khmer page, at its own address
+    s = s.replace('"url": "https://atelierpenh.com/%s", "inLanguage": "en"' % name, '"url": "https://atelierpenh.com/km/%s", "inLanguage": "km"' % name)
     write('km/%s.html' % name, s)
 
 # ---------- contact: a short page of its own ----------

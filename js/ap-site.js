@@ -244,7 +244,7 @@
   /* ---------- start ---------- */
   function has3d() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   function load(src, ok) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { stage.classList.add('no-gl'); }; document.head.appendChild(s); }
-  function chipFor(c, k) { var d = document.createElement('div'); d.className = 'pp-chip'; d.innerHTML = '<span><b>' + esc(c.name) + '</b>' + (c.win && !KM ? '<i>' + esc(FR ? c.winFr : c.win) + '</i>' : '')   /* words, no figures (Vincent, 16 Dec 2026, 22 h 32) */  + '</span>';
+  function chipFor(c, k) { var d = document.createElement('div'); d.className = 'pp-chip' + (c.wip ? ' wip' : ''); d.innerHTML = '<span><b>' + esc(c.name) + '</b>' + (c.wip ? '<i>' + esc(FR ? window.AP_WIP.fr : window.AP_WIP.en) + '</i><u class="ap-load"><s></s></u>'   /* signed, not finished: a loading bar, no figures (Vincent, 17 Dec 2026) */ : c.win && !KM ? '<i>' + esc(FR ? c.winFr : c.win) + '</i>' : '')   /* words, no figures (Vincent, 16 Dec 2026, 22 h 32) */  + '</span>';
     d.addEventListener('click', function () { var st = clientStep(k); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); mapBox.appendChild(d); return d; }
   function start() { try { var W = window.AP_W, items = clients.map(function (c, k) { var w = W(c.lat, c.lng); return { c: c, x: w[0], z: w[1], chip: chipFor(c, k) }; }); items.push({ you: true, x: 0, z: 0, chip: youChip });
       var HM = window.AP_HOME, marks = []; if (HM) { var hw = W(HM.lat, HM.lng), hd = document.createElement('div'); hd.className = 'pp-chip home'; hd.innerHTML = '<span><b>' + esc(HM.name) + '</b><i>' + esc(KM ? 'ស្ទូឌីយោ · ផ្លូវ 312' : FR ? HM.noteFr : HM.note) + '</i></span>'; mapBox.appendChild(hd); marks.push({ x: hw[0], z: hw[1], el: hd }); }
@@ -281,7 +281,7 @@
     document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('a,button')) snd('click', { v: .5 }); }, { passive: true });
     if (matchMedia('(hover:hover)').matches) document.addEventListener('pointerover', function (e) { var t = e.target.closest && e.target.closest('.btn,header nav a,.lx-how'); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) snd('hover'); }, { passive: true }); })();
   /* the first visit opens with a film of a few seconds: the city and the phone are fetched meanwhile, so that they are there when it ends */
-  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=18', '/js/ap-city3d.js?v=25'], ahead = false;
+  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=18', '/js/ap-city3d.js?v=26'], ahead = false;
   function fetchAhead() { if (ahead) return; ahead = true; var c = navigator.connection; if (c && c.saveData) return; setTimeout(function () { var m = Math.min(window.innerWidth, window.innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);   /* the same test as js/ap-city3d.js */
     if (window.fetch) JSF.forEach(function (u) { fetch(u, { credentials: 'same-origin' }).catch(function () {}); });
     [m ? 'pp/streets-2048' : 'pp/streets-4096', m ? 'pp/water-1024' : 'pp/water-2048'].concat(KM ? [] : ['mo-live-home', 'mo-live-book', 'mo-live-desk', 'mo-facade', 'mo-post-trio', 'hm-live-home', 'hm-live-desk', 'hm-post-bd']).forEach(function (n) { new Image().src = '/img/' + n + '.webp'; }); }, 900); }

@@ -14,6 +14,7 @@ TEXT = {
   'en': (f'Launch price for the first {N} clients', f'<b>{T} of {N}</b> {W(T, "place", "places")} taken. {LEFT} left.', f'After that: ${usd} the first year, then ${Y} a year.'),
   'fr': (f'Prix de lancement pour les {N} premiers clients', f'<b>{T} sur {N}</b>, {W(LEFT, "il reste 1 place", f"il reste {LEFT} places")}.', f'Ensuite : {eur} $ la première année, puis {Y} $ par an.'),
   'km': (f'តម្លៃពិសេសសម្រាប់អតិថិជន {N} ដំបូង', f'បានកក់ហើយ <b>{T}</b> ក្នុងចំណោម <b>{N}</b>។ នៅសល់ {LEFT} កន្លែង។', f'បន្ទាប់មក៖ ${usd} សម្រាប់ឆ្នាំដំបូង រួច ${Y} ក្នុងមួយឆ្នាំ។'),
+  'zh': (f'前 {N} 位客户享受开业价', f'已签 <b>{T}</b> 位，共 <b>{N}</b> 个名额。还剩 {LEFT} 个。', f'之后：第一年 ${usd}，之后每年 ${Y}。'),
 }
 def block(lang):
     a, b, c = TEXT[lang]
@@ -23,7 +24,7 @@ def block(lang):
             f'<span aria-hidden="true" style="display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px">{dots}</span>'
             f'<span {s.format("#fff", "500 15px/1.5", "0")}>{b}</span><span {s.format("#9DB4AE", "500 14px/1.5", "2px 0 0")}>{c}</span></div><!--/launch-->')
 n = 0
-for f in sorted(glob.glob(os.path.join(SITE, '*.html')) + glob.glob(os.path.join(SITE, 'km/*.html'))):
+for f in sorted(glob.glob(os.path.join(SITE, '*.html')) + glob.glob(os.path.join(SITE, 'km/*.html')) + glob.glob(os.path.join(SITE, 'zh/*.html'))):
     if os.path.basename(f) in ('home-classic.html', 'fr-classic.html'): continue   # sources of the home
     o = open(f, encoding='utf-8', newline='').read(); s = re.sub(r'<!--launch-->.*?<!--/launch-->', '', o, flags=re.S)
     if LEFT:

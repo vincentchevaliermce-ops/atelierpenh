@@ -55,6 +55,7 @@
 
 ## The offer (one fixed price)
 - [Fully Booked](https://atelierpenh.com/fully-booked): Google listing, review strategy, made-to-measure website and direct bookings for Phnom Penh businesses. $999 for the first year, live in 14 days. Everything else is on a written quote.
+- [Fully Booked in Chinese · 中文](https://atelierpenh.com/zh/fully-booked): the same offer in simplified Chinese, for Chinese-run businesses in Phnom Penh. Clients: Han Mei Centre (汉美学堂, live) and Jiu Hu Weng (九壶翁, in progress), both at One Park.
 - [Fully On](https://atelierpenh.com/fully-on): step 2 after Fully Booked. Facebook and Instagram put in order, a one-page brand guide, 12 posts redone, 6 ads (one in Khmer), Meta ads run weekly, an AI assistant on Messenger (starts once Meta approves it) and a monthly report. $990 for 3 months, ad budget paid to Meta on top. For businesses that already have a website and a way to book.
 - [Fully Back](https://atelierpenh.com/fully-back): step 3, for Fully Booked clients. A loyalty card customers take by scanning a QR at the counter (no app), stamped automatically at every visit recorded in the booking app, with a gift when full. $290 to set up, then included in the $299 yearly follow-up. Running at Moana Beauty Spa since 14 December 2026. Apple Wallet and Google Wallet planned.
 

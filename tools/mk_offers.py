@@ -5,7 +5,7 @@ Head, header, styles and footer come from fully-booked.html / offre-fully-booked
 Run from the site root, last in tools/build_all.sh:  python3 tools/mk_offers.py .
 Decisions (Vincent, 17 Dec 2026): Fully On $990 for 3 months (18 Dec: renewable by quarter at the same price, never automatic), ad budget extra, AI assistant
 included and honest about Meta's approval delay. Fully Back $290 to set up, then included in
-the $299 yearly follow-up, for Fully Booked clients only. No Fully Back film until Wallet works.
+the yearly fee (18 Dec: one yearly fee of $490, everything included, in place of the $99 and $299 plans), for Fully Booked clients only. No Fully Back film until Wallet works.
 Price paragraphs carry id="price" so tools/mk_launch.py does not add the launch counter.
 """
 import json, re, sys, os
@@ -75,10 +75,10 @@ S_LAB = {'en': ('Three offers, one step at a time', 'Found, then busy, <em>then 
 LADDER = {
  'en': [('booked', 'Step 1 · $990 the first year', 'Fully Booked', 'Get found. Get booked.', 'Google listing, reviews, website and bookings.'),
         ('on', 'Step 2 · $990 for 3 months', 'Fully On', 'Ads on. Replies on.', 'Social media put in order, Meta ads and an AI assistant on Messenger.'),
-        ('back', 'Step 3 · $290, then in the $299 follow-up', 'Fully Back', 'Bring them back.', 'A loyalty card on your customers’ phones, for Fully Booked clients.')],
+        ('back', 'Step 3 · $290, then in the $490 yearly fee', 'Fully Back', 'Bring them back.', 'A loyalty card on your customers’ phones, for Fully Booked clients.')],
  'fr': [('booked', 'Étape 1 · 990 $ la première année', 'Fully Booked', 'Get found. Get booked.', 'Fiche Google, avis, site et réservations.'),
         ('on', 'Étape 2 · 990 $ pour 3 mois', 'Fully On', 'Vos pubs tournent. On vous répond.', 'Réseaux remis d’aplomb, pubs Meta et un assistant IA sur Messenger.'),
-        ('back', 'Étape 3 · 290 $, puis compris dans le suivi à 299 $', 'Fully Back', 'On fait revenir vos clients.', 'Une carte de fidélité sur le téléphone de vos clients, pour les clients Fully Booked.')],
+        ('back', 'Étape 3 · 290 $, puis compris dans le forfait annuel', 'Fully Back', 'On fait revenir vos clients.', 'Une carte de fidélité sur le téléphone de vos clients, pour les clients Fully Booked.')],
 }
 
 P = {}
@@ -166,7 +166,7 @@ P[('back', 'en')] = dict(
   v_lab='How it works', v_h='One scan at the counter. <em>Then it runs by itself.</em>',
   v_p=['Your customer scans the QR at the counter and types her first name and number. No app to download, no account.', 'Every visit recorded in your booking app adds a stamp. Your team sees “Stamp 3 of 5” right after Arrived.', 'When the card is full, the gift is ready. She comes back for it, and the card starts again.'],
   mock=dict(top='Loyalty card', tag='3 of 5', gift='Card full: a free hair wash and blow dry.', nx1='Stamp 3 of 5 added', nx2='After your visit today. Two more to your gift.', tag2='No app. No paper. No account.'),
-  price='$290', per='to set up, then included in the $299 yearly follow-up', budget='For Fully Booked clients: the card lives in your booking app, on the same customer file.',
+  price='$290', per='to set up, then included in the $490 yearly fee', budget='For Fully Booked clients: the card lives in your booking app, on the same customer file.',
   h_inc='What is included',
   inc=[('A card in your colours', 'Your logo, your colours, your gift. Customers scan a QR at the counter, type a first name and a number, and the card opens. No app, no account.'),
        ('Stamped by itself', 'Every visit recorded in your booking app adds a stamp, one a day. Nothing for your team to remember, no paper card to lose.'),
@@ -177,7 +177,7 @@ P[('back', 'en')] = dict(
        ('Next: Apple Wallet and Google Wallet', 'The card on the lock screen, with reminders. Included when it is ready, at no extra cost.')],
   steps=[('Free check', 'I look at how your customers come back today. Free, with no commitment.'), ('$290 paid', 'By ABA or KHQR.'), ('Day 1', 'Card set up: colours, stamps, gift.'),
          ('Day 2', 'QR on the counter, your team shown.'), ('Every visit', 'Stamped by itself. You follow returns in your app.')],
-  lim='Only with the Fully Booked booking app, one address. From the second year, the card is included in the $299 yearly follow-up; it stops with the $99 site-only plan.',
+  lim='Only with the Fully Booked booking app, one address. From the second year, the card is included in the $490 yearly fee.',
   h_math='Does it pay for itself?',
   math=[('10', 'At a spa where a visit is about $32, 10 customers coming back one more time pay for the $290.'),
         ('Live', 'Running at Moana Beauty Spa since 14 December 2026, inside the same booking app as yours.'),
@@ -187,10 +187,10 @@ P[('back', 'en')] = dict(
   faq=[('Do my customers need an app?', 'No. They scan a QR at the counter, type a first name and a number, and the card opens in their phone’s browser. Apple Wallet and Google Wallet come next.'),
        ('What if a customer changes phone?', 'She reopens her card from her booking message, or your team sends it again by WhatsApp from her file.'),
        ('Can I change the gift or the number of stamps?', 'Yes, at any time, in your app’s settings.'),
-       ('I am on the $99 plan after the first year.', 'The card is part of the $299 yearly follow-up. On the $99 plan it stops; you can switch at any time.'),
+       ('What does the card cost after the first year?', 'Nothing more. It is included in the $490 yearly fee of Fully Booked.'),
        ('Do you sell Fully Back without Fully Booked?', 'No. The card counts the visits recorded in the Fully Booked app, so it needs it.'),
        ('Do you promise more returning customers?', 'No. I promise a card that works and the numbers to see what it does: cards taken, stamps, gifts used.')],
-  band='Fully Back · $290', band_p='A loyalty card your customers take at the counter, stamped by itself at every visit. Then included in the $299 yearly follow-up.')
+  band='Fully Back · $290', band_p='A loyalty card your customers take at the counter, stamped by itself at every visit. Then included in the $490 yearly fee.')
 
 P[('back', 'fr')] = dict(
   title='Fully Back · Une carte de fidélité dans votre appli de réservation · 290 $',
@@ -202,7 +202,7 @@ P[('back', 'fr')] = dict(
   v_lab='Comment ça marche', v_h='Un scan au comptoir. <em>Ensuite, tout tourne seul.</em>',
   v_p=['Votre cliente scanne le QR au comptoir et tape son prénom et son numéro. Pas d’appli à télécharger, pas de compte.', 'Chaque visite enregistrée dans votre appli de réservation ajoute un tampon. Votre équipe voit « Tampon 3 sur 5 » juste après Arrived.', 'Quand la carte est pleine, le cadeau est prêt. Elle revient le chercher, et la carte recommence.'],
   mock=dict(top='Carte de fidélité', tag='3 sur 5', gift='Carte pleine : un shampoing brushing offert.', nx1='Tampon 3 sur 5 ajouté', nx2='Après votre visite d’aujourd’hui. Encore deux avant le cadeau.', tag2='Pas d’appli. Pas de papier. Pas de compte.'),
-  price='290 $', per='d’installation, puis compris dans le suivi à 299 $ par an', budget='Pour les clients Fully Booked : la carte vit dans votre appli de réservation, sur la même fiche client.',
+  price='290 $', per='d’installation, puis compris dans le forfait annuel à 490 $', budget='Pour les clients Fully Booked : la carte vit dans votre appli de réservation, sur la même fiche client.',
   h_inc='Ce qui est compris',
   inc=[('Une carte à vos couleurs', 'Votre logo, vos couleurs, votre cadeau. Les clients scannent un QR au comptoir, tapent un prénom et un numéro, et la carte s’ouvre. Pas d’appli, pas de compte.'),
        ('Tamponnée toute seule', 'Chaque visite enregistrée dans votre appli ajoute un tampon, un par jour. Rien à retenir pour l’équipe, pas de carte papier à perdre.'),
@@ -213,7 +213,7 @@ P[('back', 'fr')] = dict(
        ('Bientôt : Apple Wallet et Google Wallet', 'La carte sur l’écran verrouillé, avec des rappels. Comprise dès qu’elle est prête, sans supplément.')],
   steps=[('Bilan gratuit', 'Je regarde comment vos clients reviennent aujourd’hui. Gratuit et sans engagement.'), ('290 $ payés', 'Par ABA ou KHQR.'), ('Jour 1', 'Carte réglée : couleurs, tampons, cadeau.'),
          ('Jour 2', 'QR au comptoir, équipe formée.'), ('À chaque visite', 'Tamponnée toute seule. Vous suivez les retours dans votre appli.')],
-  lim='Seulement avec l’appli de réservation Fully Booked, une adresse. Dès la 2e année, la carte est comprise dans le suivi à 299 $ par an ; elle s’arrête avec la formule site seul à 99 $.',
+  lim='Seulement avec l’appli de réservation Fully Booked, une adresse. Dès la 2e année, la carte est comprise dans le forfait annuel à 490 $.',
   h_math='Est-ce que ça se rembourse ?',
   math=[('10', 'Dans un spa où une visite rapporte environ 32 $, 10 clients qui reviennent une fois de plus paient les 290 $.'),
         ('En service', 'En service chez Moana Beauty Spa depuis le 14 décembre 2026, dans la même appli de réservation que la vôtre.'),
@@ -223,10 +223,10 @@ P[('back', 'fr')] = dict(
   faq=[('Mes clients doivent-ils télécharger une appli ?', 'Non. Ils scannent un QR au comptoir, tapent un prénom et un numéro, et la carte s’ouvre dans le navigateur du téléphone. Apple Wallet et Google Wallet arrivent ensuite.'),
        ('Et si une cliente change de téléphone ?', 'Elle rouvre sa carte depuis son message de réservation, ou votre équipe la lui renvoie par WhatsApp depuis sa fiche.'),
        ('Puis-je changer le cadeau ou le nombre de tampons ?', 'Oui, quand vous voulez, dans les réglages de votre appli.'),
-       ('Je suis à 99 $ par an après la 1re année.', 'La carte fait partie du suivi à 299 $ par an. Avec la formule à 99 $, elle s’arrête ; vous pouvez changer quand vous voulez.'),
+       ('Combien coûte la carte après la 1re année ?', 'Rien de plus. Elle est comprise dans le forfait annuel Fully Booked à 490 $.'),
        ('Vendez-vous Fully Back sans Fully Booked ?', 'Non. La carte compte les visites enregistrées dans l’appli Fully Booked : elle en a besoin.'),
        ('Promettez-vous plus de clients qui reviennent ?', 'Non. Je m’engage sur une carte qui marche et sur les chiffres pour voir ce qu’elle fait : cartes prises, tampons, cadeaux utilisés.')],
-  band='Fully Back · 290 $', band_p='Une carte de fidélité prise au comptoir, tamponnée toute seule à chaque visite. Ensuite comprise dans le suivi à 299 $ par an.')
+  band='Fully Back · 290 $', band_p='Une carte de fidélité prise au comptoir, tamponnée toute seule à chaque visite. Ensuite comprise dans le forfait annuel à 490 $.')
 
 
 def esc(s):

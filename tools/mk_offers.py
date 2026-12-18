@@ -259,6 +259,7 @@ def build(key, lang):
           json.dumps(faq, ensure_ascii=False) + '</script>')
     head = re.sub(r'(<script type="application/ld\+json">.*?</script>)+', lambda m: ld, head, count=1, flags=re.S)
     head = head.replace('</head>', CSS + '\n</head>', 1)
+    head = head.replace('<a href="/zh/fully-booked" hreflang="zh-Hans" lang="zh-Hans">中文</a>', '')   # the Chinese page exists for Fully Booked only
     if lang == 'en':
         head = head.replace('href="/offre-fully-booked" hreflang="fr"', 'href="' + URL[(key, 'fr')] + '" hreflang="fr"')
     else:

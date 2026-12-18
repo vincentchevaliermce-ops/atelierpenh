@@ -3,7 +3,7 @@
 
 Head, header, styles and footer come from fully-booked.html / offre-fully-booked.html.
 Run from the site root, last in tools/build_all.sh:  python3 tools/mk_offers.py .
-Decisions (Vincent, 17 Dec 2026): Fully On $990 for 3 months, ad budget extra, AI assistant
+Decisions (Vincent, 17 Dec 2026): Fully On $990 for 3 months (18 Dec: renewable by quarter at the same price, never automatic), ad budget extra, AI assistant
 included and honest about Meta's approval delay. Fully Back $290 to set up, then included in
 the $299 yearly follow-up, for Fully Booked clients only. No Fully Back film until Wallet works.
 Price paragraphs carry id="price" so tools/mk_launch.py does not add the launch counter.
@@ -73,10 +73,10 @@ S_SEE = {'en': 'See', 'fr': 'Voir'}
 S_LAB = {'en': ('Three offers, one step at a time', 'Found, then busy, <em>then busy again.</em>'),
          'fr': ('Trois offres, une étape à la fois', 'Trouvé, puis plein, <em>puis plein encore.</em>')}
 LADDER = {
- 'en': [('booked', 'Step 1 · $999 the first year', 'Fully Booked', 'Get found. Get booked.', 'Google listing, reviews, website and bookings.'),
+ 'en': [('booked', 'Step 1 · $990 the first year', 'Fully Booked', 'Get found. Get booked.', 'Google listing, reviews, website and bookings.'),
         ('on', 'Step 2 · $990 for 3 months', 'Fully On', 'Ads on. Replies on.', 'Social media put in order, Meta ads and an AI assistant on Messenger.'),
         ('back', 'Step 3 · $290, then in the $299 follow-up', 'Fully Back', 'Bring them back.', 'A loyalty card on your customers’ phones, for Fully Booked clients.')],
- 'fr': [('booked', 'Étape 1 · 999 $ la première année', 'Fully Booked', 'Get found. Get booked.', 'Fiche Google, avis, site et réservations.'),
+ 'fr': [('booked', 'Étape 1 · 990 $ la première année', 'Fully Booked', 'Get found. Get booked.', 'Fiche Google, avis, site et réservations.'),
         ('on', 'Étape 2 · 990 $ pour 3 mois', 'Fully On', 'Vos pubs tournent. On vous répond.', 'Réseaux remis d’aplomb, pubs Meta et un assistant IA sur Messenger.'),
         ('back', 'Étape 3 · 290 $, puis compris dans le suivi à 299 $', 'Fully Back', 'On fait revenir vos clients.', 'Une carte de fidélité sur le téléphone de vos clients, pour les clients Fully Booked.')],
 }
@@ -93,7 +93,7 @@ P[('on', 'en')] = dict(
   v_p=['Someone in Phnom Penh scrolls Facebook and sees your ad. One tap opens your Messenger.', 'Your assistant answers in seconds, with your real prices and hours, day and night. Then it sends them to your booking page.', 'You see every message, every booking, and what each one cost. Every month, on one page.'],
   mock=dict(top='Messenger · replies in seconds', ad1='Your Spa · Sponsored', ad2='60-minute massage, this week. Send us a message.', tag1='9:41 pm',
             q='Hi! How much is a massage? Free tomorrow?', a='Hello! The 60-min massage is $25. Tomorrow we have 10:00, 14:30 and 17:00. Book here:', btn='Book my slot →', tag2='Answered in 4 seconds'),
-  price='$990', per='for 3 months, paid upfront', budget='Plus your ad budget, paid straight to Meta. I advise at least $150 a month.',
+  price='$990', per='for 3 months, paid upfront. Renewable at the same price.', budget='Plus your ad budget, paid straight to Meta. I advise at least $150 a month.',
   h_inc='What is included',
   inc=[('Your pages, put in order', 'Facebook and Instagram cleaned up and set up properly: photo, cover, description, hours, buttons and links to your website and your bookings.'),
        ('A one-page brand guide', 'Your colours, your fonts and your tone, on one page. Everything I make for you follows it.'),
@@ -115,7 +115,7 @@ P[('on', 'en')] = dict(
        ('When does the assistant start answering?', 'As soon as Meta approves it, which can take a few weeks. Until then, your Messenger has instant replies and ready-made answers to the usual questions, and you still answer the rest yourself.'),
        ('Do you promise a number of bookings?', 'No. Nobody can honestly promise that. I promise the work, the dates and the measurement. Every month you see messages, cost per message and bookings from the ads.'),
        ('Whose page and ad account is it?', 'Yours. I work on them with partner access. If you stop, everything stays with you: pages, posts, ads and brand guide.'),
-       ('What happens after 3 months?', 'You stop, or we continue on a written quote. No automatic renewal.'),
+       ('What happens after 3 months?', 'You stop, or you renew for another 3 months at the same price: $990. Nothing renews by itself.'),
        ('I don’t have a website yet.', 'Then start with Fully Booked: ads work best when people can find you and book you. Fully On comes after.')],
   band='Fully On · $990 for 3 months', band_p='Your social media put in order, Meta ads run for you and an assistant on Messenger. Ad budget paid to Meta, on top.')
 
@@ -130,7 +130,7 @@ P[('on', 'fr')] = dict(
   v_p=['Quelqu’un à Phnom Penh fait défiler Facebook et voit votre pub. Un geste ouvre votre Messenger.', 'Votre assistant répond en quelques secondes, avec vos vrais prix et vos horaires, jour et nuit. Puis il l’envoie vers votre page de réservation.', 'Vous voyez chaque message, chaque réservation, et ce que chacun a coûté. Chaque mois, sur une page.'],
   mock=dict(top='Messenger · répond en quelques secondes', ad1='Your Spa · Sponsorisé', ad2='Massage de 60 minutes, cette semaine. Écrivez-nous.', tag1='21 h 41',
             q='Bonjour ! C’est combien un massage ? Libre demain ?', a='Bonjour ! Le massage de 60 min est à 25 $. Demain : 10 h, 14 h 30 et 17 h. Réservez ici :', btn='Réserver mon créneau →', tag2='Réponse en 4 secondes'),
-  price='990 $', per='pour 3 mois, payés d’avance', budget='Plus votre budget pub, payé directement à Meta. Je conseille au moins 150 $ par mois.',
+  price='990 $', per='pour 3 mois, payés d’avance. Renouvelable au même prix.', budget='Plus votre budget pub, payé directement à Meta. Je conseille au moins 150 $ par mois.',
   h_inc='Ce qui est compris',
   inc=[('Vos réseaux remis à plat', 'Facebook et Instagram nettoyés et bien réglés : photo, couverture, description, horaires, boutons et liens vers votre site et vos réservations.'),
        ('Une charte d’une page', 'Vos couleurs, vos polices et votre ton, sur une page. Tout ce que je fais pour vous la suit.'),
@@ -152,7 +152,7 @@ P[('on', 'fr')] = dict(
        ('Quand l’assistant commence-t-il à répondre ?', 'Dès que Meta l’a validé, ce qui peut prendre quelques semaines. En attendant, votre Messenger a des réponses instantanées et des réponses toutes prêtes aux questions courantes, et vous répondez vous-même au reste.'),
        ('Promettez-vous un nombre de réservations ?', 'Non. Personne ne peut le promettre honnêtement. Je m’engage sur le travail, les dates et la mesure. Chaque mois, vous voyez les messages, le coût par message et les réservations venues des pubs.'),
        ('À qui sont la page et le compte pub ?', 'À vous. J’y travaille avec un accès partenaire. Si vous arrêtez, tout vous reste : pages, posts, pubs et charte.'),
-       ('Et après les 3 mois ?', 'Vous arrêtez, ou on continue sur devis écrit. Aucun renouvellement automatique.'),
+       ('Et après les 3 mois ?', 'Vous arrêtez, ou vous renouvelez pour 3 mois au même prix : 990 $. Rien ne se renouvelle tout seul.'),
        ('Je n’ai pas encore de site.', 'Commencez par Fully Booked : les pubs marchent mieux quand on peut vous trouver et vous réserver. Fully On vient après.')],
   band='Fully On · 990 $ pour 3 mois', band_p='Vos réseaux remis d’aplomb, des pubs Meta gérées pour vous et un assistant sur Messenger. Budget pub payé à Meta, en plus.')
 

@@ -94,7 +94,7 @@
     function typed(s, k) { return s.slice(0, Math.round(s.length * cl(k, 0, 1))); }
 
     /* ---------- the pictures: real pages, captured on 16 Dec 2026 (no child's photo: Han Mei's page is shown below its own picture) ---------- */
-    var IM = {}, SRC = { home: '/img/mo-live-home.webp', book: '/img/mo-live-book.webp', desk: '/img/mo-live-desk.webp', front: '/img/mo-facade.webp', trio: '/img/mo-post-trio.webp', logo: '/img/pp/logo-moana.webp?v=2', hhome: '/img/hm-live-home.webp', hdesk: '/img/hm-live-desk.webp', hpost: '/img/hm-post-bd.webp' }, left = Object.keys(SRC).length, ready = false;
+    var IM = {}, SRC = { home: '/img/mo-live-home.webp', book: '/img/mo-live-book.webp', desk: '/img/mo-live-desk.webp', front: '/img/mo-card.webp', trio: '/img/mo-post-trio.webp', logo: '/img/pp/logo-moana.webp?v=2', hhome: '/img/hm-live-home.webp', hdesk: '/img/hm-live-desk.webp', hpost: '/img/hm-post-bd.webp' }, left = Object.keys(SRC).length, ready = false;
 
     /* ================================================================ the phone */
     var root = new THREE.Group(), body = new THREE.Group(), PW = .98, PHH = 2.04, PR = .165, PD = .105; root.add(body); root.visible = false; cs.add(root);

@@ -119,7 +119,7 @@ PIN = '<svg viewBox="0 0 34 53" aria-hidden="true"><path fill="#EE8A33" d="M17 0
 PHONE = """<div class="tl-ph" aria-hidden="true"><div class="tl-sc">
 <div class="tl-s tl-s1"><div class="tl-bar"><svg viewBox="0 0 20 20" fill="none" stroke="#5A6B66" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M13.500 13.500 18 18"/></svg><span data-q="spa near Bassac Lane"></span><i></i></div>
 <div class="tl-map"><svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice"><rect width="390" height="300" fill="#E8ECE6"/><path d="M300-10c20 70 70 90 60 170s30 90 60 150V-10z" fill="#A9D3DB"/><path d="M110 170h90v60h-90z" fill="#CFE3C4"/><path d="M-10 60 320 90M-10 150 330 165M-10 250l350-12M60-10l-14 320M150-10l-10 320M245-10l8 320" stroke="#fff" stroke-width="13" fill="none"/><path d="M-10 105l330 22M-10 205l340-6M105-10 92 310M200-10l-4 320M295-10l12 320" stroke="#fff" stroke-width="6" fill="none"/><g fill="#9AA8A3"><circle cx="78" cy="95" r="7"/><circle cx="262" cy="222" r="7"/><circle cx="120" cy="240" r="7"/></g></svg><b class="tl-p">%s</b></div>
-<div class="tl-card"><img src="/img/mo-facade.webp" width="720" height="688" alt=""><div><img src="/img/pp/logo-moana.webp?v=2" width="1024" height="1024" alt=""><p><b>Moana Beauty Spa</b><span><em>★★★★★</em> Google reviews</span><span>Beauty spa · Street 312</span></p></div><p class="tl-bt"><u class="tl-tap">Website</u><u>Directions</u></p></div><div class="tl-sk"><i></i><i></i></div></div>
+<div class="tl-card"><img src="/img/mo-card.webp" width="615" height="375" alt=""><div><img src="/img/pp/logo-moana.webp?v=2" width="1024" height="1024" alt=""><p><b>Moana Beauty Spa</b><span><em>★★★★★</em> Google reviews</span><span>Beauty spa · Street 312</span></p></div><p class="tl-bt"><u class="tl-tap">Website</u><u>Directions</u></p></div><div class="tl-sk"><i></i><i></i></div></div>
 <div class="tl-s tl-s2"><img src="/img/mo-live-home.webp" width="780" height="3240" alt=""><u class="tl-tap t2"></u></div>
 <div class="tl-s tl-s3"><img src="/img/mo-live-book.webp" width="780" height="1688" alt=""><i class="tl-ok"></i></div></div>
 <div class="tl-note">%s<p><b>New booking</b><span>ASMR Hair Wash + Blow Dry</span><span>Tomorrow, 9:00 am</span></p></div></div>""" % (PIN, PIN)
@@ -153,7 +153,7 @@ STAGE = '<div class="pp-stage" aria-hidden="true"><div class="pp-map"></div><div
 m = re.search(r'<main[^>]*>', s); assert m; s = s[:m.end()] + tr(STAGE) + s[m.end():]
 
 # ---------- scripts ----------
-s = re.sub(r'<script src="/js/brief\.js[^"]*"[^>]*></script>', '<script src="/js/ap-gkey.js?v=1" defer></script><script src="/js/ap-google.js?v=1" defer></script><script src="/js/ap-audit.js?v=5" defer></script><script src="/js/ap-site.js?v=54" defer></script>', s, count=1)
+s = re.sub(r'<script src="/js/brief\.js[^"]*"[^>]*></script>', '<script src="/js/ap-gkey.js?v=1" defer></script><script src="/js/ap-google.js?v=1" defer></script><script src="/js/ap-audit.js?v=5" defer></script><script src="/js/ap-site.js?v=55" defer></script>', s, count=1)
 # 15 Dec 2026, 0 h 47, Vincent: "on va virer la roue du site". The wheel section and its script leave the page;
 # the 3D rings around each business stay for now (his "a voir").
 i, j = cut('<section class="chain">', '</section>'); s = s[:i] + s[j:]

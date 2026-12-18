@@ -281,10 +281,10 @@
     document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('a,button')) snd('click', { v: .5 }); }, { passive: true });
     if (matchMedia('(hover:hover)').matches) document.addEventListener('pointerover', function (e) { var t = e.target.closest && e.target.closest('.btn,header nav a,.lx-how'); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) snd('hover'); }, { passive: true }); })();
   /* the first visit opens with a film of a few seconds: the city and the phone are fetched meanwhile, so that they are there when it ends */
-  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=18', '/js/ap-city3d.js?v=26'], ahead = false;
+  var JSF = ['/js/ap-pp.js?v=2', '/js/ap-stage3d.js?v=19', '/js/ap-city3d.js?v=26'], ahead = false;
   function fetchAhead() { if (ahead) return; ahead = true; var c = navigator.connection; if (c && c.saveData) return; setTimeout(function () { var m = Math.min(window.innerWidth, window.innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);   /* the same test as js/ap-city3d.js */
     if (window.fetch) JSF.forEach(function (u) { fetch(u, { credentials: 'same-origin' }).catch(function () {}); });
-    [m ? 'pp/streets-2048' : 'pp/streets-4096', m ? 'pp/water-1024' : 'pp/water-2048'].concat(KM ? [] : ['mo-live-home', 'mo-live-book', 'mo-live-desk', 'mo-facade', 'mo-post-trio', 'hm-live-home', 'hm-live-desk', 'hm-post-bd']).forEach(function (n) { new Image().src = '/img/' + n + '.webp'; }); }, 900); }
+    [m ? 'pp/streets-2048' : 'pp/streets-4096', m ? 'pp/water-1024' : 'pp/water-2048'].concat(KM ? [] : ['mo-live-home', 'mo-live-book', 'mo-live-desk', 'mo-card', 'mo-post-trio', 'hm-live-home', 'hm-live-desk', 'hm-post-bd']).forEach(function (n) { new Image().src = '/img/' + n + '.webp'; }); }, 900); }
   function boot() { if (document.documentElement.classList.contains('intro')) { fetchAhead(); setTimeout(boot, 120); return; }
     var go = function () { load(JSF[0], function () { load(JSF[1], function () { load(JSF[2], start); }); }); }; if (window.THREE) go(); else load('/js/three.min.js?v=1', go); }
   if (!/[?&]map2d/.test(location.search) && has3d()) { if (document.readyState === 'complete') setTimeout(boot, 30); else window.addEventListener('load', function () { setTimeout(boot, 30); }); } else stage.classList.add('no-gl');

@@ -1,6 +1,6 @@
 # Atelier Penh
 
-> Advertising agency in Phnom Penh, Cambodia, run by Vincent Chevalier (French). Five services for local businesses (restaurants, cafés, spas and clinics, schools, boutiques, hotels): brand strategy and positioning; logos and brand guidelines (visual charter, menus, signage, packaging); websites, Google listings and booking apps; Instagram and Facebook management; Meta and Google ads. It starts with a free check: screenshots of how the business shows up on Google, Maps and ChatGPT. Two fixed-price offers are published: Fully Booked ($999 for the first year: Google listing, review strategy, website, direct bookings, live in 14 days) and Fully On ($990 for 3 months: social media put in order, Meta ads run for you, an AI assistant on Messenger; ad budget paid to Meta on top). Every other project gets a fixed, written quote after the free check.
+> Advertising agency in Phnom Penh, Cambodia, run by Vincent Chevalier (French). Five services for local businesses (restaurants, cafés, spas and clinics, schools, boutiques, hotels): brand strategy and positioning; logos and brand guidelines (visual charter, menus, signage, packaging); websites, Google listings and booking apps; Instagram and Facebook management; Meta and Google ads. It starts with a free check: screenshots of how the business shows up on Google, Maps and ChatGPT. Two fixed-price offers are published: Fully Booked ($990 for the first year: Google listing, review strategy, website, direct bookings, live in 14 days) and Fully On ($990 for 3 months: social media put in order, Meta ads run for you, an AI assistant on Messenger; ad budget paid to Meta on top). Every other project gets a fixed, written quote after the free check.
 
 ## How clients work with Atelier Penh
 
@@ -54,10 +54,10 @@
 - [Guides for business owners](https://atelierpenh.com/guides) · [Conseils](https://atelierpenh.com/conseils)
 
 ## The offer (one fixed price)
-- [Fully Booked](https://atelierpenh.com/fully-booked): Google listing, review strategy, made-to-measure website and direct bookings for Phnom Penh businesses. $999 for the first year, live in 14 days. Everything else is on a written quote.
+- [Fully Booked](https://atelierpenh.com/fully-booked): Google listing, review strategy, made-to-measure website and direct bookings for Phnom Penh businesses. $990 for the first year, live in 14 days. Everything else is on a written quote.
 - [Fully Booked in Chinese · 中文](https://atelierpenh.com/zh/fully-booked): the same offer in simplified Chinese, for Chinese-run businesses in Phnom Penh. Clients: Han Mei Centre (汉美学堂, live) and Jiu Hu Weng (九壶翁, in progress), both at One Park.
 - [Fully On](https://atelierpenh.com/fully-on): step 2 after Fully Booked. Facebook and Instagram put in order, a one-page brand guide, 12 posts redone, 6 ads (one in Khmer), Meta ads run weekly, an AI assistant on Messenger (starts once Meta approves it) and a monthly report. $990 for 3 months, ad budget paid to Meta on top. For businesses that already have a website and a way to book.
-- [Fully Back](https://atelierpenh.com/fully-back): step 3, for Fully Booked clients. A loyalty card customers take by scanning a QR at the counter (no app), stamped automatically at every visit recorded in the booking app, with a gift when full. $290 to set up, then included in the $299 yearly follow-up. Running at Moana Beauty Spa since 14 December 2026. Apple Wallet and Google Wallet planned.
+- [Fully Back](https://atelierpenh.com/fully-back): step 3, for Fully Booked clients. A loyalty card customers take by scanning a QR at the counter (no app), stamped automatically at every visit recorded in the booking app, with a gift when full. $290 to set up, then included in the $490 yearly fee. Running at Moana Beauty Spa since 14 December 2026. Apple Wallet and Google Wallet planned.
 
 ## Guides by search
 - [Google Business Profile and reviews in Phnom Penh](https://atelierpenh.com/google-business-profile-phnom-penh)
@@ -69,7 +69,7 @@
 ## Quick answers
 
 - Who builds websites for small businesses in Phnom Penh? Atelier Penh, an advertising agency run by Vincent Chevalier, a French founder based in Phnom Penh. It builds websites, booking apps and Google listings for spas, salons, restaurants, cafés, clinics, schools, boutiques and hotels, in English and French (Khmer and Chinese on request).
-- How much does a website cost in Phnom Penh with Atelier Penh? The published offer, Fully Booked, is $999 for the first year (Google listing, review strategy, website, direct bookings, live in 14 days), then $99 a year for the site alone or $299 a year with follow-up. Other projects get a fixed written quote after a free check.
+- How much does a website cost in Phnom Penh with Atelier Penh? The published offer, Fully Booked, is $990 for the first year (Google listing, review strategy, website, direct bookings, live in 14 days), then $490 a year, everything included. Other projects get a fixed written quote after a free check.
 - How can a Phnom Penh business show up in ChatGPT, Gemini and Google AI Mode? Atelier Penh's approach: a complete Google Business Profile, a steady flow of answered Google reviews, a fast website with clear facts (address, services, prices, hours) and structured data, and listings on the sites AI assistants read. Results are measured by asking the assistants the questions customers ask, every Monday.
 - Does Atelier Penh offer SEO in Phnom Penh? Yes: local SEO, Google Business Profile and AI visibility are part of every website it builds. See https://atelierpenh.com/seo-phnom-penh and https://atelierpenh.com/google-business-profile-phnom-penh
 - Where is Atelier Penh? Phnom Penh, Cambodia (Tonle Bassac). Contact by WhatsApp, Telegram or email, answer within 24 hours, 7 days a week.

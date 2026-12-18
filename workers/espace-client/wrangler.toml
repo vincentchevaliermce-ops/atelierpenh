@@ -1,0 +1,22 @@
+name = "ap-espace-client"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Espace client d'Atelier Penh (créé le 18/12/2026).
+# Secrets : ADMIN_KEY (mot de passe de Vincent pour /admin), SECRET (signe les connexions),
+# TG_TOKEN + TG_CHAT (facultatifs : alertes Telegram à Vincent seulement).
+[[d1_databases]]
+binding = "DB"
+database_name = "atelierpenh-espace-client"
+database_id = "66119f30-601d-42c4-b14d-567d0c874529"
+
+[[kv_namespaces]]
+binding = "FILES"
+id = "92abb197a1b14fc798bf0d8509bef00c"
+
+[triggers]
+crons = ["0 2 * * *"]  # 9 h à Phnom Penh : liste des dossiers en attente
+
+[observability]
+enabled = true

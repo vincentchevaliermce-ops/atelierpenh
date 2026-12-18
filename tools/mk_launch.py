@@ -12,9 +12,9 @@ P, Y = L['then_first_year'], L['then_per_year']; usd = f'{int(P):,}'; eur = f'{i
 W = lambda n, one, many: one if n == 1 else many
 TEXT = {
   'en': (f'<s style="opacity:.75">${usd}</s> Launch price for the first {N} clients', f'<b>{T} of {N}</b> {W(T, "place", "places")} taken. {LEFT} left.', f'After that: ${usd} the first year, then ${Y} a year.',
-         'In return: a Google review, a short video and your results shown as a case study.'),
+         'Offered to these clients: a photo session at your place. In return: a Google review, a short video and your results shown as a case study.'),
   'fr': (f'<s style="opacity:.75">{eur} $</s> Prix de lancement pour les {N} premiers clients', f'<b>{T} sur {N}</b>, {W(LEFT, "il reste 1 place", f"il reste {LEFT} places")}.', f'Ensuite : {eur} $ la première année, puis {Y} $ par an.',
-         'En échange : un avis Google, une courte vidéo et vos résultats publiés en étude de cas.'),
+         'Offert à ces clients : une séance photo chez vous. En échange : un avis Google, une courte vidéo et vos résultats publiés en étude de cas.'),
   'km': (f'<s style="opacity:.75">${usd}</s> តម្លៃពិសេសសម្រាប់អតិថិជន {N} ដំបូង', f'បានកក់ហើយ <b>{T}</b> ក្នុងចំណោម <b>{N}</b>។ នៅសល់ {LEFT} កន្លែង។', f'បន្ទាប់មក៖ ${usd} សម្រាប់ឆ្នាំដំបូង រួច ${Y} ក្នុងមួយឆ្នាំ។', ''),   # the "in return" line is not written in Khmer yet (to be reviewed by a native speaker first)
 }
 def block(lang):

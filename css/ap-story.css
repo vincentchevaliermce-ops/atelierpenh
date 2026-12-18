@@ -171,3 +171,8 @@ body.lx-ink header.top .snd{border-color:rgba(37,20,13,.35)}body.lx-ink.snd-on h
 .sl b{font-weight:inherit}.sl i{display:none;font-style:normal}
 @media(min-width:761px) and (max-width:900px){body.pp-body header.top nav{gap:11px}body.pp-body header.top nav .opt,body.pp-body header.top nav .btn.cta{white-space:nowrap}}
 @media(max-width:760px){.snd{order:1;width:40px;height:40px}.hx-snd{font-size:16px}}@media(max-width:480px){.pp-hero .cta{column-gap:16px}.lx-how,.hx-snd{font-size:15px}}@media(max-width:389px){.snd{width:32px;height:32px}.snd .sb{gap:2px;width:18px}body.pp-body header.top .wrap{column-gap:7px}body.pp-body header.top nav .snd + .lang + .btn.cta{font-size:.78rem;padding-inline:.6em}body.pp-body header.top nav .snd + .lang a{padding-inline:3px}.sl b{display:none}.sl i{display:inline}}
+
+/* ---------- the three offers on the home (#offers): three equal cards, one under the other on a phone or a tablet ---------- */
+.ofr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0;padding:0}
+.ofr3>li{display:flex;flex-direction:column;min-width:0}.ofr3>li>p:last-child{margin-top:auto!important;padding-top:14px}
+@media(max-width:900px){.ofr3{grid-template-columns:minmax(0,1fr)}}

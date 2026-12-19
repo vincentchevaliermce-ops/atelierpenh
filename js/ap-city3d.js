@@ -342,10 +342,16 @@
       if (picking) { var g = ground2(e.clientX, e.clientY); if (g && Math.abs(g[0]) < HALF - 1 && Math.abs(g[1]) < HALF - 1) picking(g[0], g[1], mask(waM, g[0], g[1]) > .5); } });
     window.addEventListener('resize', fit); if ('ResizeObserver' in window) new ResizeObserver(function () { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box);
     var raf = 0, last = 0, T = 0, vis = false, slow = 0, frames = 0;
+    /* the browser can take the graphics card back (a Mac switching cards, sleep, a video in another tab): the picture is then empty.
+       While it is away the page shows the still photo of the city (O.onLost), and the city comes back as soon as the card does */
+    var LOST = false, ERR = 0;
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); LOST = true; if (O.onLost) O.onLost(true); }, false);
+    cv.addEventListener('webglcontextrestored', function () { LOST = false; ERR = 0; if (O.onLost) O.onLost(false); wake(); }, false);
     function tick(now) { raf = 0; if (!vis) return; var raw = (now - last) / 1000 || 0, dt = Math.min(.05, raw); last = now; T += dt;
       if (ready && frames++ > 20 && frames < 260) { slow += raw > .034 ? 1 : -.5; if (slow > 30) { slow = -1e9; renderer.shadowMap.enabled = false; key.castShadow = false; ground.needsUpdate = true; blockM.needsUpdate = true; pins.forEach(function (p) { p.wh.material.needsUpdate = true; }); DPRMAX = Math.max(1, DPR * .7); fit(); } }
       if (DOF > .01 && raw < .25) { slow2 = Math.max(0, slow2 + (raw > .03 ? 1 : -.4)); if (slow2 > 24 && DPR > .8) { slow2 = 0; DPRMAX = Math.max(.75, DPR * .75); fit(); } }   /* the phone costs more than the city: a device that struggles gets a lighter picture, not a jerky one */
-      render(T, dt); raf = requestAnimationFrame(tick); }
+      /* a frame that fails must not stop the city (19 Dec 2026): the loop goes on, and a lost graphics card is waited for, not drawn on */
+      if (!LOST) try { render(T, dt); ERR = 0; } catch (e) { if (++ERR < 4) try { console.warn('city frame', e && e.message); } catch (_) {} } raf = requestAnimationFrame(tick); }
     function wake() { if (!raf && vis && !FREEZE) { last = performance.now(); raf = requestAnimationFrame(tick); } }
     if (O.mode !== 'site' && 'IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; wake(); }).observe(box); } else { vis = true; wake(); }
     shot(O.shot || CITY, FREEZE); fit();

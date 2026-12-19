@@ -7,3 +7,4 @@ python3 tools/mk_km.py . | tail -2
 python3 tools/mk_zh.py .
 python3 tools/mk_launch.py .
 python3 tools/mk_offers.py .   # Fully On and Fully Back pages copy the head and footer of the Fully Booked pages
+python3 tools/mk_appdemo.py .  # app demo videos, last: the homes are rewritten above

@@ -73,3 +73,5 @@ body.pp-body footer{background:#0B1A19}
   .pp-step[data-ch="you"]{padding-top:46svh;padding-bottom:40px}.pp-you h3{font-size:15vw}.pp-you:has(#ppPinned:not([hidden])){padding:18px;background:#0B1A19}
 }
 html:has(body.pp-body){scroll-padding-top:0}   /* the menu floats: a link to a step lands on the step itself */
+/* the graphics card was taken back (js/ap-city3d.js, onLost): the still photo of the city instead of an empty picture, no labels floating on nothing */
+.pp-stage.gl-lost::before{opacity:.8;transition:none}.pp-stage.gl-lost .pp-chip,.pp-stage.gl-lost .ppl,.pp-stage.gl-lost .ppw-call,.pp-stage.gl-lost .ppw-n,.pp-stage.gl-lost canvas{visibility:hidden}

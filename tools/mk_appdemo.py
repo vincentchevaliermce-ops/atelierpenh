@@ -12,8 +12,8 @@ APPS = [  # file name, title, line under it (en, fr)
     ('spa', 'Fully Booked Spa', ('For spas, salons and clinics', 'Pour les spas, salons et cliniques')),
 ]
 T = {
-    'en': ('The app · 30 seconds', 'See the app <em>run a real day.</em>', 'Roll call in 10 seconds, payments by QR, your net profit every day. Filmed on the real app, with an invented business.', 'demo, 30 seconds, no sound'),
-    'fr': ('L’app · 30 secondes', 'Regardez l’app <em>tenir une vraie journée.</em>', 'L’appel en 10 secondes, le paiement par QR, votre bénéfice net chaque jour. Filmé sur la vraie app, avec un commerce inventé. Vidéo en anglais.', 'démo, 30 secondes, sans son'),
+    'en': ('The apps · 30 seconds each', 'See the apps <em>run a real day.</em>', 'Bookings, payments by QR, your net profit every day. Filmed on the real apps, with invented businesses.', 'demo, 30 seconds, no sound'),
+    'fr': ('Les apps · 30 secondes chacune', 'Regardez les apps <em>tenir une vraie journée.</em>', 'Les réservations, le paiement par QR, votre bénéfice net chaque jour. Filmé sur les vraies apps, avec des commerces inventés. Vidéos en anglais.', 'démo, 30 secondes, sans son'),
 }
 CSS = ('<style>.apd{margin:clamp(28px,4vw,48px) 0 0;border-radius:28px;background:#081312;color:#E4EBE7;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}'
        '.apd-l{margin:0 0 12px;font:500 12px/1 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#EE8A33}'

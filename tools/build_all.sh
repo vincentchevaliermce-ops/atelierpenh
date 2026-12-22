@@ -8,4 +8,5 @@ python3 tools/mk_zh.py .
 python3 tools/mk_launch.py .
 python3 tools/mk_offers.py .   # Fully On and Fully Back pages copy the head and footer of the Fully Booked pages
 python3 tools/mk_appdemo.py .  # app demo videos, last: the homes are rewritten above
+python3 tools/mk_features.py . # function cards of the Fully Booked pages, before "What is included"
 python3 tools/mk_barber.py .   # Fully Booked Barber: same head and footer, reads tools/launch.json

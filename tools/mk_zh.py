@@ -164,6 +164,6 @@ f = os.path.join(SITE, 'sitemap.xml'); s = o = open(f, encoding='utf-8').read()
 x = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, U, p) for l, p in ALT)
 for p in ('/fully-booked', '/offre-fully-booked', '/km/fully-booked', '/zh/fully-booked'):
     m = re.search(r'<url><loc>%s%s</loc>(<lastmod>[^<]*</lastmod>)?.*?</url>\n?' % (re.escape(U), re.escape(p)), s)
-    line = '<url><loc>%s%s</loc><lastmod>2026-12-17</lastmod>%s</url>\n' % (U, p, x)
+    line = '<url><loc>%s%s</loc><lastmod>2026-12-23</lastmod>%s</url>\n' % (U, p, x)
     s = s[:m.start()] + line + s[m.end():] if m else s.replace('</urlset>', line + '</urlset>')
 if s != o: open(f, 'w', encoding='utf-8').write(s); print('sitemap: the offer in four languages')

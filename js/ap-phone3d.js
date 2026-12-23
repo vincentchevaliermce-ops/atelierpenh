@@ -213,7 +213,7 @@
     },
     works: function (s) {
       var b = s.phone({ x: 128, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -108, y: 14, z: 30, ry: 15, par: 26 }), c = s.card(pic('/img/mo-giftcard.webp', 210), 176, 196, 130, -10), d = s.card(pic('/img/hm-post-hao.webp', 150), -196, -190, 120, 12);
-      return { dur: 15, still: 2, reset: function (g) { a.show('mhome', g && 'fade'); b.show('hhome', g && 'fade'); }, ev: [[.4, function () { c.on(); }], [.8, function () { d.on(); a.scroll(560); }], [2, function () { b.scroll(620); }], [7.4, function () { a.show('mbook', 'push'); }], [8.4, function () { a.lift(74, 756, 632, 200, { z: 90, ry: -6 }); }], [9, function () { b.scroll(0); }]] };
+      return { dur: 15, still: 2, reset: function (g) { a.show('mhome', g && 'fade'); b.show('hhome', g && 'fade'); }, ev: [[.4, function () { c.on(); }], [.8, function () { d.on(); a.scroll(560); }], [2, function () { b.scroll(410); }], [7.4, function () { a.show('mbook', 'push'); }], [8.4, function () { a.lift(74, 756, 632, 200, { z: 90, ry: -6 }); }], [9, function () { b.scroll(0); }]] };
     },
     mbook: function (s) { var p = s.phone({ ry: 15, par: 16 }), n = s.card(note(MOA, L('New booking', 'Nouvelle réservation'), 'ASMR Hair Wash + Blow Dry, $15'), 6, -206, 130, -6); return { dur: 11, still: 5, reset: function (g) { p.show('mbook', g && 'fade'); }, ev: [[.9, function () { p.tap(130, 852); }], [1.2, function () { p.lift(74, 756, 632, 200, { z: 95 }); }], [3.2, function () { n.on(); }], [8, function () { n.off(); p.down(); }]] }; },
     mhome: function (s) { var p = s.phone({ ry: -15, par: 16 }), c = s.card(pic('/img/mo-giftcard.webp', 250), 10, 176, 130, 6); return { dur: 12, still: 2, reset: function (g) { p.show('mhome', g && 'fade'); }, ev: [[.7, function () { p.scroll(560); }], [1.4, function () { c.on(); }], [6.4, function () { p.scroll(0); }]] }; },
@@ -223,7 +223,7 @@
     },
     brand: function (s) {
       var p = s.phone({ x: 0, y: 6, z: -40, ry: 12, par: 20 }), q = [['mo-poster', 190, -186, -120, 90, 16], ['hm-kit-cover', 270, 140, -224, 110, -12], ['mo-giftcard', 250, 150, 206, 150, -12], ['hm-review-stand', 150, -170, 196, 150, 12]].map(function (i) { return s.card(pic('/img/' + i[0] + '.webp', i[1]), i[2], i[3], i[4], i[5]); });
-      return { dur: 16, still: 3, reset: function (g) { p.show('mhome', g && 'fade'); q.forEach(function (c) { c.on(); }); }, ev: [[1, function () { p.scroll(560); }], [7.6, function () { p.show('hhome', 'push'); }], [8.6, function () { p.scroll(620); }]] };
+      return { dur: 16, still: 3, reset: function (g) { p.show('mhome', g && 'fade'); q.forEach(function (c) { c.on(); }); }, ev: [[1, function () { p.scroll(560); }], [7.6, function () { p.show('hhome', 'push'); }], [8.6, function () { p.scroll(410); }]] };
     },
     school: function (s) {
       var b = s.phone({ x: 128, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -108, y: 14, z: 30, ry: 15, par: 26 }), n = s.card(note('/img/hm-gbp.webp', L('Free trial class', 'Cours d’essai gratuit'), L('A parent just asked for a place', 'Un parent vient de demander une place')), 112, -204, 130, -8);

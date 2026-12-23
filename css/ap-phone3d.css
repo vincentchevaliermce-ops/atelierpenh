@@ -44,7 +44,7 @@
 .p3-m.sun{background:#EE8A33;color:#14211f}.p3-m.sun span{color:#3a2208}
 .p3-m .st{color:#FFC64F;font-size:26px;letter-spacing:2px;line-height:1.1}
 .p3-m .st i{display:inline-block;font-style:normal;opacity:0;transform:scale(0) rotate(-90deg);transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .2s;transition-delay:calc(var(--i)*.13s + .25s)}.p3-c.on .st i{opacity:1;transform:none}
-.p3-im{display:block;height:auto;border-radius:16px;box-shadow:0 34px 60px -20px rgba(4,14,13,.65),0 4px 14px rgba(4,14,13,.2)}
+.p3-im{display:block;height:auto;max-width:none;border-radius:16px;box-shadow:0 34px 60px -20px rgba(4,14,13,.65),0 4px 14px rgba(4,14,13,.2)}
 /* the browser window behind the phone */
 .p3-w{left:-290px;top:-190px;width:580px;height:390px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14)}
 .p3-w::before{content:"";display:block;height:30px;background:radial-gradient(circle at 18px 15px,#e9695f 0 5px,transparent 5.6px),radial-gradient(circle at 36px 15px,#f0b93a 0 5px,transparent 5.6px),radial-gradient(circle at 54px 15px,#59b963 0 5px,transparent 5.6px),#e9ece8}

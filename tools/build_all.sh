@@ -5,6 +5,7 @@ python3 tools/one_button.py .
 for m in home lab fr; do python3 tools/mk_home.py . $m; done
 python3 tools/mk_km.py . | tail -2
 python3 tools/mk_zh.py .
+python3 tools/mk_film.py .    # the Fully Booked film and its subtitles, after the Chinese page is written
 python3 tools/mk_launch.py .
 python3 tools/mk_offers.py .   # Fully On and Fully Back pages copy the head and footer of the Fully Booked pages
 python3 tools/mk_appdemo.py .  # app demo videos, last: the homes are rewritten above

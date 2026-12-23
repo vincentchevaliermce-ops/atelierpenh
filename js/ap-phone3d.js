@@ -10,7 +10,7 @@
   /* screens: colour of the status bar, then flags: full = the capture has its own top margin, own = it has its own clock, dk = white clock, long = taller than the phone */
   var SH = { b1: '#eef1f6', b5: '#fffeff', b8: '#eef1f6', bcard: '#eef1f6', bday: '#f8fafb', bnet: '#a4a6a7', s1: '#f8f2e6', s2: '#fffcf5', s4: '#f8f2e6', s8: '#f8f2e6',
     stoday: '#fbf7ee full', smonth: '#fbf7ee full', scal: '#fffcf5 full', search: '#f3f4f6 full own', rev: '#f3f4f6 full own', site: '#faf5ef full own', fon0: '#f1f2f6 full own', fon1: '#f1f2f6 full own', fon2: '#f1f2f6 full own',
-    wal3: '#000 full own dk', wal4: '#000 full own dk', lock: '#4c3724 full noh dk', shop: '#14213B full noh dk', week: '#fff7f4', today: '#fff7f4', mbook: '#f5e6e0', mhome: '#f6e7e1 long', hhome: '#fef8f3 long' };
+    wal3: '#000 full own dk', wal4: '#000 full own dk', lock: '#120b09 full noh dk', shop: '#14213B full noh dk', week: '#fff7f4', today: '#fff7f4', mbook: '#f5e6e0', mhome: '#f6e7e1 long', hhome: '#fef8f3 long' };
   var URLS = { shop: '/img/barber-shop.webp?v=1' };
   function src(n) { return URLS[n] || DIR + n + '.webp' + V; }
   function el(cls, parent, html) { var e = document.createElement('div'); e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
@@ -115,8 +115,8 @@
       var s = this, sy = this.sy || 0;
       this.bk.style.transform = this.rig.style.transform = this.front.style.transform = 'rotateX(' + this.rx.toFixed(2) + 'deg) rotateY(' + this.ry.toFixed(2) + 'deg)';
       this.ph.forEach(function (p, i) {
-        var o = p.o, e = calm ? 1 : ease(clamp((s.age - i * .16) / 1.5, 0, 1)), ry = (o.ry || 0) - (1 - e) * 215, z = (o.z || 0) + (s.hv || 0) * 26 * (i ? .4 : 1) - (1 - e) * 420;
-        p.top.style.transform = p.g.style.transform = 'translate3d(' + (o.x || 0) + 'px,' + ((o.y || 0) + sy * (o.par || 0) + (1 - e) * 120).toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + (o.rx || 0) + 'deg) rotateZ(' + (o.rz || 0) + 'deg)';
+        var o = p.o, lead = s.big && i === s.ph.length - 1, e = calm ? 1 : ease(clamp((s.age - (s.big && !lead ? .45 : lead ? 0 : i * .16)) / 1.5, 0, 1)), ry = (o.ry || 0) - (1 - e) * (lead ? 360 : 215), z = (o.z || 0) + (s.hv || 0) * 26 * (i ? .4 : 1) - (lead ? 0 : (1 - e) * 420);
+        p.top.style.transform = p.g.style.transform = 'translate3d(' + (o.x || 0) + 'px,' + ((o.y || 0) + sy * (o.par || 0) + (lead ? 0 : (1 - e) * 120)).toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + (o.rx || 0) + 'deg) rotateZ(' + (o.rz || 0) + 'deg)';
         p.gl.style.transform = 'translateX(' + ((s.ry + ry) * 5.5).toFixed(1) + 'px)'; p.light(s.rx, s.ry + ry);
       });
     }
@@ -193,6 +193,19 @@
       var p = s.phone({ ry: 15, par: 18 }), n = s.card(note(JAS, L('New booking', 'Nouvelle réservation'), 'Sophea, Tue 19 Jan, 14:00'), 14, -200, 130, -6);
       return { dur: 13, still: 8, reset: function (g) { p.show('fon2', g && 'fade'); }, ev: [[.8, function () { p.lift(178, 1340, 540, 88, { z: 100, sc: 1.2, r: '18px' }); }], [2.4, function () { p.down(); p.tap(450, 1384); }], [3.0, function () { p.show('s4', 'push'); }], [4.0, function () { p.lift(288, 1345, 204, 112, { z: 95, sc: 1.5, r: '30px 30px 14px 14px' }); }], [5.6, function () { p.show('s8', 'push'); }], [6.4, function () { p.lift(66, 622, 644, 452, { z: 80, ry: -7 }); }], [7.4, function () { n.on(); }]] };
     },
+    /* ---- the two offers seen big (a phone of the home takes the page): the whole story on two phones ---- */
+    onbig: function (s) {
+      var b = s.phone({ x: 176, y: -18, z: -170, ry: -20, par: -46, time: '23:07' }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26 });
+      var m = s.card('<div class="p3-m"><span>' + L('Your assistant', 'Votre assistant') + '</span><b style="font-size:27px">' + L('Answered in seconds', 'Répond en secondes') + '</b></div>', -150, 278, 120, 6), n = s.card(note(JAS, L('New booking', 'Nouvelle réservation'), 'Sophea, Tue 19 Jan, 14:00'), 150, -214, 130, -8);
+      return { dur: 16, still: 13, reset: function (g) { a.show('fon0', g && 'fade'); b.show('stoday', g && 'fade'); }, ev: [[.3, function () { a.lift(28, 138, 722, 760, { z: 60, r: '16px' }); }], [2.0, function () { a.down(); a.tap(600, 844); }], [2.6, function () { a.show('fon1'); a.lift(28, 932, 604, 142, { z: 80, r: '18px', ry: 6 }); }], [4.2, function () { a.show('fon2'); a.lift(146, 1106, 606, 350, { z: 95, r: '20px', ry: 6 }); }], [4.9, function () { m.on(); }],
+        [7.4, function () { m.off(); a.down(); a.tap(450, 1384); }], [8.0, function () { a.show('s4', 'push'); }], [8.8, function () { a.lift(288, 1345, 204, 112, { z: 95, sc: 1.5, r: '30px 30px 14px 14px' }); }], [10.2, function () { a.show('s8', 'push'); }], [10.9, function () { a.lift(66, 622, 644, 452, { z: 80, ry: -6 }); }], [11.7, function () { n.on(); b.show('scal', 'fade'); }], [12.6, function () { b.lift(538, 1046, 204, 118, { t: ['Sophea', 'Hot Stone Oil', '#4c6b43', '#e2e8e0'], z: 80, sc: 1.55, dx: -20 }); }]] };
+    },
+    backbig: function (s) {
+      var lk = '<i style="background-image:url(' + src('lock') + ')"></i>', b = s.phone({ x: 176, y: -18, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26 });
+      var m = s.card('<div class="p3-m"><span>' + L('One more visit', 'Encore une visite') + '</span><b style="font-size:27px">' + L('A free hair wash', 'Un soin offert') + '</b></div>', -150, 278, 120, 6), n = s.card(note(JAS, 'Jasmine Spa', 'Sophea, it has been a while. Your card is at 4 of 5. Book your next visit.'), 158, 20, 120, -8);
+      return { dur: 15, still: 7, reset: function (g) { a.show('wal3', g && 'fade'); b.show('lock', g && 'fade', lk); }, ev: [[.3, function () { a.lift(24, 452, 732, 140, { z: 70 }); }], [1.6, function () { a.down(); }], [2.0, function () { a.lift(476, 464, 114, 114, { of: 'wal4', drop: 1, r: '50%' }); }], [3.3, function () { a.show('wal4'); }], [3.6, function () { a.lift(24, 236, 732, 356, { z: 85, ry: -6 }); }], [4.3, function () { m.on(); }],
+        [6.4, function () { n.on(); }], [8.6, function () { n.off(); a.down(); b.show('s4', 'push'); }], [9.5, function () { b.lift(288, 1345, 204, 112, { z: 95, sc: 1.5, r: '30px 30px 14px 14px' }); }], [11, function () { b.show('s8', 'push'); }], [11.8, function () { b.lift(66, 622, 644, 452, { z: 80, ry: 6 }); }]] };
+    },
     /* ---- Google ---- */
     google: function (s) {
       var b = s.phone({ x: 176, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26 }), c = s.card(stars(L('A new review', 'Un nouvel avis')), 172, 290, 110, -8);
@@ -249,17 +262,70 @@
   };
 
   /* screens to fetch as soon as a stage is built, so that none shows up blank */
-  var PRE = { booking: 's2 s4 s8 scal smonth', booking1: 's2 s4 s8', lock: 'bcard b5', bbook: 'b5 b8', back: 'wal4', remind: 'wal4 s4 s8', on: 'fon1 fon2', onbook: 's4 s8', google: 'site', owner: 'stoday', suite: 's2 s4 s8', site: 'mbook', works: 'mbook', social: 'fon1 fon2', brand: 'hhome' };
+  var PRE = { booking: 's2 s4 s8 scal smonth', booking1: 's2 s4 s8', lock: 'bcard b5', bbook: 'b5 b8', back: 'wal4', remind: 'wal4 s4 s8', on: 'fon1 fon2', onbook: 's4 s8', onbig: 'fon1 fon2 s4 s8 scal', backbig: 'wal4 s4 s8', google: 'site', owner: 'stoday', suite: 's2 s4 s8', site: 'mbook', works: 'mbook', social: 'fon1 fon2', brand: 'hhome' };
 
   /* ---------- the engine ---------- */
-  var P = {}, last = 0, raf = 0;
+  var P = {}, last = 0, raf = 0, big = null; /* big: the phone that has taken the page, the others wait */
   if (fine) { addEventListener('pointermove', function (e) { P.x = e.clientX; P.y = e.clientY; }, { passive: true }); document.documentElement.addEventListener('pointerleave', function () { P.x = null; }); }
-  function loop(t) { raf = 0; var dt = Math.min(.034, (t - (last || t)) / 1000); last = t; live.forEach(function (s) { s.step(dt); }); go(); }
-  function go() { if (!raf && live.length && !document.hidden) raf = requestAnimationFrame(loop); else if (!live.length) last = 0; }
+  function loop(t) { raf = 0; var dt = Math.min(.034, (t - (last || t)) / 1000); last = t; if (big) big.stage.step(dt); else live.forEach(function (s) { s.step(dt); }); go(); }
+  function go() { if (!raf && (big || live.length) && !document.hidden) raf = requestAnimationFrame(loop); else if (!live.length) last = 0; }
   document.addEventListener('visibilitychange', function () { last = 0; go(); });
   var see = new IntersectionObserver(function (es) { es.forEach(function (e) { var s = e.target._p3, i = live.indexOf(s); if (e.isIntersecting && i < 0) live.push(s); if (!e.isIntersecting && i > -1) live.splice(i, 1); }); go(); }, { rootMargin: '-6% 0px' });
   var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; near.unobserve(e.target); e.target._p3 = new Stage(e.target); if (!calm) see.observe(e.target); }); }, { rootMargin: '500px 0px' });
   [].forEach.call(document.querySelectorAll('.p3[data-p3]'), function (b) { near.observe(b); });
+
+  /* ---------- the offers of the home: the phone under the pointer grows, takes the page and plays its offer (Vincent, 23 Dec) ----------
+     Opens after .38 s of a pointer that stays on the phone (never when it only crosses, never on a scroll), on a click, a tap, or the button.
+     Closes with Escape, the cross, a click on the ground, a scroll, a swipe, or when the pointer goes to the edge of the page. The words are those of the card. */
+  var BIG = { booking1: ['booking', '#132A28', '#fff', '#EE8A33'], on: ['onbig', '#A8461A', '#fff', '#FFD9B0'], back: ['backbig', '#EE8A33', '#14211f', '#14211f'] }, mute = false, offers = [];
+  function esc(e) { if (big && e.key === 'Escape') { e.preventDefault(); shut(); } else if (big && e.key === 'Tab') { var f = big.el.querySelectorAll('a,button'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } }
+  function open(o, from) {
+    var was = big, c = BIG[o.k], w = document.createElement('div'), h = o.li.querySelector('h3'), a = o.li.querySelector('a.more'), ps = o.li.querySelectorAll(':scope>p'), i = 0;
+    if (was && was.o === o) return; clearTimeout(o.tm); o.tm = 0;
+    function put(tag, cls, txt, par) { var e = document.createElement(tag); e.className = cls; e.textContent = txt; e.style.setProperty('--i', i++); (par || tx).appendChild(e); return e; }
+    w.className = 'pb'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', h.textContent); w.style.cssText = '--c:' + c[1] + ';--t:' + c[2] + ';--a:' + c[3];
+    var inn = document.createElement('div'); inn.className = 'pb-in'; w.appendChild(inn);
+    var tx = document.createElement('div'); tx.className = 'pb-tx'; inn.appendChild(tx);
+    put('span', 'pb-s', o.li.querySelector(':scope>span').textContent); put('strong', 'pb-h', h.textContent); put('p', 'pb-p', ps[0].textContent); put('p', 'pb-d', ps[1].textContent);
+    var go1 = put('a', 'pb-a', a.textContent); go1.href = a.getAttribute('href');
+    var fly = document.createElement('div'); fly.className = 'pb-ph'; fly.innerHTML = '<div class="p3" data-p3="' + c[0] + '" aria-hidden="true"></div>'; inn.appendChild(fly);
+    var nav = document.createElement('div'); nav.className = 'pb-n'; inn.appendChild(nav);
+    offers.forEach(function (q) { var b = put('button', q === o ? 'on' : '', q.li.querySelector('h3').textContent, nav), t; b.type = 'button'; if (q === o) { b.setAttribute('aria-current', 'true'); return; } function g() { open(q, b.getBoundingClientRect()); } b.onclick = g; if (fine && !calm) { b.onpointermove = function () { if (!t) t = setTimeout(g, 280); }; b.onpointerleave = function () { clearTimeout(t); t = 0; }; } });
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'pb-x'; x.setAttribute('aria-label', L('Close', 'Fermer')); x.onclick = shut; w.appendChild(x);
+    document.body.appendChild(w); document.documentElement.classList.add('pb-open');
+    var box = fly.firstChild, st = new Stage(box); st.big = true; box._p3 = st; st.sy = 0; if (!calm) st.draw();
+    big = { el: w, stage: st, o: o, back: was ? was.back : document.activeElement, fly: fly };
+    var f = from || o.box.getBoundingClientRect(), t = box.getBoundingClientRect(), cx = f.left + f.width / 2, cy = f.top + f.height / 2, k = from ? .25 : f.width / 460 / st.sc / 1.03, px0 = t.left + t.width / 2 - 163 * st.sc, py0 = t.top + t.height / 2 + 14 * st.sc;
+    big.from = 'translate(' + (cx - px0) + 'px,' + (cy - py0) + 'px) scale(' + k + ')'; fly.style.transformOrigin = (px0 - t.left) + 'px ' + (py0 - t.top) + 'px'; big.at = cx + 'px ' + cy + 'px';
+    if (!calm && w.animate) {
+      w.animate([{ clipPath: 'circle(' + (from ? 0 : f.width * .3) + 'px at ' + big.at + ')' }, { clipPath: 'circle(150vmax at ' + big.at + ')' }], { duration: 950, easing: 'cubic-bezier(.6,0,.15,1)' });
+      fly.animate([{ transform: big.from }, { transform: 'none' }], { duration: 1050, easing: 'cubic-bezier(.3,1.25,.4,1)' });
+    }
+    o.box.style.visibility = 'hidden'; if (was) { was.o.box.style.visibility = ''; setTimeout(function () { was.el.remove(); }, calm ? 0 : 900); }
+    w.tabIndex = -1; w.focus({ preventScroll: true }); last = 0; go();
+    /* ways out */
+    w.addEventListener('click', function (e) { if (!e.target.closest('a,button,.pb-tx,.p3-st')) shut(); });
+    w.addEventListener('wheel', shut, { passive: true });
+    var y0 = null, seen = false, edge = 0; w.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true }); w.addEventListener('touchmove', function (e) { if (y0 != null && Math.abs(e.touches[0].clientY - y0) > 70) { y0 = null; shut(); } }, { passive: true });
+    if (fine) w.addEventListener('pointermove', function (e) { var r = inn.getBoundingClientRect(), pad = parseFloat(getComputedStyle(inn).paddingLeft), inside = e.clientX > r.left + pad * .5 && e.clientX < r.right - pad * .5 && e.clientY > 24 && e.clientY < innerHeight - 14 || !!e.target.closest('button'); if (inside) { seen = true; clearTimeout(edge); edge = 0; } else if (seen && !edge) edge = setTimeout(function () { if (big && big.el === w) shut(); }, 450); });
+  }
+  function shut() {
+    if (!big) return; var b = big, end = function () { b.el.remove(); b.o.box.style.visibility = ''; }; big = null; mute = true; document.documentElement.classList.remove('pb-open'); b.el.style.pointerEvents = 'none';
+    if (b.back && b.back.focus) b.back.focus({ preventScroll: true }); last = 0; go();
+    if (calm || !b.el.animate) return end();
+    var f = b.o.box.getBoundingClientRect(), at = f.left + f.width / 2 + 'px ' + (f.top + f.height / 2) + 'px'; b.el.classList.add('bye');
+    b.el.animate([{ clipPath: 'circle(150vmax at ' + at + ')' }, { clipPath: 'circle(0px at ' + at + ')' }], { duration: 520, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }).onfinish = end; setTimeout(end, 700);
+  }
+  [].forEach.call(document.querySelectorAll('.ofr3>li>.p3'), function (box) {
+    var k = box.getAttribute('data-p3'), li = box.parentNode, o = { k: k, li: li, box: box, tm: 0 }, b; if (!BIG[k]) return; offers.push(o); li.classList.add('p3-go');
+    b = document.createElement('button'); b.type = 'button'; b.className = 'p3-xp'; b.setAttribute('aria-label', li.querySelector('h3').textContent + ' · ' + L('see it big', 'voir en grand')); b.setAttribute('aria-haspopup', 'dialog'); li.insertBefore(b, box.nextSibling);
+    b.onclick = function () { open(o); }; box.addEventListener('click', function () { open(o); });
+    if (!fine || calm) return;
+    function stop() { clearTimeout(o.tm); o.tm = 0; li.classList.remove('arm'); }
+    box.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || mute || big || o.tm) return; li.classList.add('arm'); o.tm = setTimeout(function () { stop(); open(o); }, 380); });
+    box.addEventListener('pointerleave', stop); addEventListener('scroll', stop, { passive: true });
+  });
+  if (offers.length) { document.addEventListener('keydown', esc); document.documentElement.addEventListener('pointerleave', function () { if (big && fine) shut(); }); addEventListener('pointermove', function (e) { if (mute && !big && !(e.target.closest && e.target.closest('.ofr3>li>.p3'))) mute = false; }, { passive: true }); }
 
   /* every other screen shown flat in the page: leans to the pointer, or a little with the scroll on a phone */
   if (calm) return;

@@ -57,13 +57,14 @@ INC = (('重做你的谷歌商家资料', '类别、服务、精修照片、营�
        ('一个像你的展示型官网', '英文版和法文版，也可以加中文版。手机上打开快，Google 和 ChatGPT 都容易读懂。按你的品牌和照片设计。'),
        ('客人直接预约', '水疗、美容美发、诊所和学校：用我的标准预约系统，设置好你的服务和价格。所有商家：客人通过 WhatsApp 或 Telegram 直接约到你手机上。零佣金。'),
        ('生意装进口袋', '用预约系统，你还能看到团队这一周的排班和本月营业额。在手机上就能管好一天。'),
+       ('会员卡', '用预约系统：每次到店盖一个章，盖满送礼，就在客人手机里。不另收费。'),
        ('一整年有人照顾，效果看得见', '域名在你名下，含主机和 3 次修改。价格、营业时间和照片你自己就能改。第 30 天和第 90 天各一页报告：电话、导航、预约、好评和 AI 回答。'))
 STEPS = (('免费检测', '我在 Google、谷歌地图和 ChatGPT 上搜你的店，把截图发给你。免费，不用承诺。'),
          ('定金 $400（40%）', '用 ABA 或 KHQR 付款。照片和文字发给我，14 天开始计时。14 天后没上线？定金全额退还。'),
          ('14 天上线', '网站上线后付尾款 $590（60%）。'),
-         ('第 30 天', '第一份报告。第二年起：每年 $490，全部包含。'))
+         ('第 30 天', '第一份报告。第二年起：每月 $49，或每年 $490（送 2 个月），全部包含。'))
 FAQ = (('你能保证谷歌排名或者好评数量吗？', '不能。谁都没法老实地保证这个。我保证的是工作内容、交付日期和效果测量。Moana 和汉美学堂的结果是真实数据，但不是保证。'),
-       ('第一年之后怎么办？', '每年 $490，全部包含：主机、域名、安全和修复，谷歌好评回复、3 次修改和年度报告。或者带走网站不再续。无论哪种，域名都归你。'),
+       ('第一年之后怎么办？', '每月 $49，或每年 $490（送 2 个月），全部包含：主机、域名、安全和修复，谷歌好评回复、3 次修改和年度报告。或者带走网站不再续。无论哪种，域名都归你。'),
        ('我已经有网站了。', '没问题。Fully Booked 可以换一个更快的新网站，也可以保留你的域名，把后面的内容重做。'),
        ('网站可以做中文版吗？', '可以。汉美学堂的网站就有中文、英文和高棉文三个版本，每个语言都有自己的网址。中文内容由你这边懂中文的人做最后校对。'),
        ('用的是哪个预约系统？', '和 Moana Beauty Spa 同一个预约系统，设置好你的服务、价格和员工。超出的部分（特殊功能、会员区、对接你的软件）另外报价。'),
@@ -92,8 +93,8 @@ MAIN = ('<main id="main">\n'
   '<section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">值不值？</h2><div class="ofr-math">'
   '<div><b class="big">$990</b><p>一家水疗店，客人每次消费约 $32。<b>多来 32 位客人</b>，就有 $1,000 营业额，等于全年费用。一周还不到一位。</p></div>'
   '<div><b class="big">240</b><p>Moana Beauty Spa：8 周内 240 个网上预约，谷歌好评从 33 条到 97 条。<a href="/case-study-moana" hreflang="en">查看案例（英文）→</a></p></div></div></div></section>'
-  '<section id="after" style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">第一年之后：一个价格</h2><p class="lede" style="max-width:62ch">没有月费。一年付一次，想停随时停。</p><div class="ofr-math">'
-  '<div style="border-color:#C8601C;border-width:2px"><b class="big">$490</b><p style="color:var(--muted)">每年</p><h3 style="margin:14px 0 6px">一切照常运行</h3><p>网站和预约系统继续在线：主机、域名、安全和修复。另加谷歌好评回复、3 次修改和年度报告。我继续帮你照看。</p></div></div>'
+  '<section id="after" style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">第一年之后：按月或按年</h2><p class="lede" style="max-width:62ch">服务一样，想停随时停。按年付，送 2 个月。</p><div class="ofr-math">'
+  '<div style="border-color:#C8601C;border-width:2px"><b class="big">$49</b><p style="color:var(--muted)">每月，或每年 $490（送 2 个月）</p><h3 style="margin:14px 0 6px">一切照常运行</h3><p>网站和预约系统继续在线：主机、域名、安全和修复。另加谷歌好评回复、3 次修改和年度报告。我继续帮你照看。</p></div></div>'
   '<p style="margin-top:18px">想停？域名和网站文件都归你。</p></div></section>'
   '<section style="padding-top:0"><div class="wrap"><h2 style="margin-top:0">适合谁</h2><p class="lede" style="max-width:62ch">金边的水疗、美容美发、诊所、学校、咖啡馆、餐厅和精品店，一家门店。</p>'
   '<div class="cs-two" style="margin-top:22px"><div><h3 style="margin-top:0">套餐不包括什么</h3><p>Fully Booked 是展示型官网加我的标准预约系统，按你的生意调整。定制开发（特殊功能、网店、会员区、对接你的软件）、完整品牌设计、社交媒体、广告或多家门店：都按书面固定报价。</p>'
@@ -107,9 +108,9 @@ MAIN = ('<main id="main">\n'
   '<h3 style="margin:10px 0 2px;font-size:27px;line-height:1.05">Fully On</h3><p style="margin:0;font:600 16px/1.35 var(--f-display);color:inherit">广告开起来，回复跟上。</p>'
   '<p style="margin:16px 0 0;color:var(--muted)">适合你，如果：“我们想要更多客人。”</p><p style="margin:4px 0 0;color:var(--muted)">整理好你的社交媒体，投放 Meta 广告，再加一个在 Messenger 上自动回复的 AI 助手。</p>'
   '<p style="margin:16px 0 0"><a class="more" href="/fully-on" hreflang="en">查看 Fully On（英文）→</a></p></li>'
-  '<li style="flex:1 1 230px;list-style:none;border-radius:22px;padding:24px;background:var(--card);border:1px solid var(--line)"><span style="display:block;font:600 14px/1.4 var(--f-display);color:#9A4710">第 3 步 · $290 · Fully Booked 客户专享</span>'
+  '<li style="flex:1 1 230px;list-style:none;border-radius:22px;padding:24px;background:var(--card);border:1px solid var(--line)"><span style="display:block;font:600 14px/1.4 var(--f-display);color:#9A4710">第 3 步 · 已包含在 Fully Booked 里</span>'
   '<h3 style="margin:10px 0 2px;font-size:27px;line-height:1.05">Fully Back</h3><p style="margin:0;font:600 16px/1.35 var(--f-display);color:inherit">让客人再回来。</p>'
-  '<p style="margin:16px 0 0;color:var(--muted)">适合你，如果：“客人只来一次。”</p><p style="margin:4px 0 0;color:var(--muted)">放在客人手机里的会员卡。Fully Booked 客户：开通 $290，之后包含在每年 $490 的年费里。</p>'
+  '<p style="margin:16px 0 0;color:var(--muted)">适合你，如果：“客人只来一次。”</p><p style="margin:4px 0 0;color:var(--muted)">放在客人手机里的会员卡。已包含在 Fully Booked 里，不另收费。</p>'
   '<p style="margin:16px 0 0"><a class="more" href="/fully-back" hreflang="en">查看 Fully Back（英文）→</a></p></li></ol></div></section>'
   '<section class="faq" id="faq"><div class="wrap"><h2>常见问题</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % x for x in FAQ) + '</div></section>'
   '<div class="wrap" id="contact"><div class="band"><h2 style="margin-top:0">免费检测你的店</h2>'

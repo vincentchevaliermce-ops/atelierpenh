@@ -7,33 +7,38 @@ Run it after mk_home.py (build_all.sh does). To add an app: one more line in APP
 import sys, os, re
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 V = 1
-APPS = [  # file name, title, line under it (en, fr)
-    ('school', 'Fully Booked School', ('For schools and learning centres', 'Pour les écoles et centres de cours')),
-    ('spa', 'Fully Booked Spa', ('For spas, salons and clinics', 'Pour les spas, salons et cliniques')),
+APPS = [  # file name, title, line under it (en, fr), its page (en, fr) or None
+    ('barber', 'Fully Booked Barber', ('For barbershops', 'Pour les barbiers'), ('/barber-booking-app', '/appli-reservation-barbier')),
+    ('spa', 'Fully Booked Spa', ('For spas, salons and clinics', 'Pour les spas, salons et cliniques'), ('/spa-salon-booking-app', '/site-spa-salon-phnom-penh')),
+    ('school', 'Fully Booked School', ('For schools and learning centres', 'Pour les écoles et centres de cours'), None),
 ]
+NEW = 'barber'  # the app that wears the "New" label
+W = {'en': ('New', 'See the app'), 'fr': ('Nouveau', 'Voir l’appli')}
 T = {
     'en': ('The apps · 30 seconds each', 'See the apps <em>run a real day.</em>', 'Bookings, payments by QR, your net profit every day. Filmed on the real apps, with invented businesses.', 'demo, 30 seconds, no sound'),
     'fr': ('Les apps · 30 secondes chacune', 'Regardez les apps <em>tenir une vraie journée.</em>', 'Les réservations, le paiement par QR, votre bénéfice net chaque jour. Filmé sur les vraies apps, avec des commerces inventés. Vidéos en anglais.', 'démo, 30 secondes, sans son'),
-}
-NEW = {  # line under the text: the newest app, not filmed yet
-    'en': ('/barber-booking-app', 'New: Fully Booked Barber, try the live demo'),
-    'fr': ('/appli-reservation-barbier', 'Nouveau : Fully Booked Barber, la démo est en ligne'),
 }
 CSS = ('<style>.apd{margin:clamp(28px,4vw,48px) 0 0;border-radius:28px;background:#081312;color:#E4EBE7;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}'
        '.apd-l{margin:0 0 12px;font:500 12px/1 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#EE8A33}'
        '.apd h2{margin:0;color:#fff;font-size:clamp(30px,3.6vw,48px);line-height:1.06}.apd h2 em{color:#EE8A33;font-style:normal}'
        '.apd-h>p:last-child{margin:14px 0 0;color:#9DB4AE;max-width:44ch}'
-       '.apd-h>.apd-new{margin:20px 0 0}.apd-new a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:#EE8A33;text-underline-offset:5px}'
+       '.apd figure{position:relative}.apd-n{position:absolute;z-index:1;left:50%;top:-12px;transform:translateX(-50%);padding:6px 12px;border-radius:99px;background:#EE8A33;color:#081312;font:600 12px/1 var(--f-display,sans-serif)}.apd figcaption a{display:inline-block;padding:9px 0;color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:#EE8A33;text-underline-offset:5px}'
        '.apd-g{display:flex;gap:clamp(14px,2vw,26px);justify-content:center}'
        '.apd-g figure{margin:0;width:min(38vw,270px)}.apd-g video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#081312}'
        '.apd-g figcaption{margin:12px 0 0;text-align:center;font:500 13px/1.4 var(--f-display,sans-serif);color:#9DB4AE}.apd-g figcaption b{display:block;color:#fff;font-weight:600;font-size:15px}'
-       '@media(max-width:860px){.apd{grid-template-columns:minmax(0,1fr)}.apd-g figure{width:min(74vw,300px)}.apd-g.two figure{width:min(40vw,300px)}}</style>')
+       '@media(max-width:860px){.apd{grid-template-columns:minmax(0,1fr)}.apd-g figure{width:min(74vw,300px)}.apd-g.two figure{width:min(40vw,300px)}}'
+       '.apd.t3{grid-template-columns:minmax(0,1fr)}.apd-g.three{justify-content:space-between}.apd-g.three figure{width:min(30%,300px)}'
+       '@media(max-width:640px){.apd-g.three{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(clamp(24px,4vw,56px)*-1);padding:0 clamp(24px,4vw,56px) 10px;padding-top:14px}.apd-g.three figure{flex:0 0 64%;width:auto;scroll-snap-align:center}}</style>')
 def block(lang):
     lab, h2, p, aria = T[lang]; li = 0 if lang == 'en' else 1
     apps = [a for a in APPS if os.path.exists(os.path.join(SITE, f'img/app-{a[0]}-demo.mp4'))]
     if not apps: return '<!--appdemo--><!--/appdemo-->'
-    figs = ''.join(f'<figure><video data-inview muted loop playsinline preload="none" poster="/img/app-{n}-demo.webp?v={V}" width="720" height="1280" aria-label="{t}, {aria}"><source src="/img/app-{n}-demo.mp4?v={V}" type="video/mp4"></video><figcaption><b>{t}</b>{s[li]}</figcaption></figure>' for n, t, s in apps)
-    return f'<!--appdemo--><div class="apd">{CSS}<div class="apd-h"><p class="apd-l">{lab}</p><h2>{h2}</h2><p>{p}</p><p class="apd-new"><a href="{NEW[lang][0]}">{NEW[lang][1]}</a></p></div><div class="apd-g{" two" if len(apps) > 1 else ""}">{figs}</div></div><!--/appdemo-->'
+    new, see = W[lang]
+    figs = ''.join(
+        f'<figure>{f"""<span class="apd-n">{new}</span>""" if n == NEW else ""}<video data-inview muted loop playsinline preload="none" poster="/img/app-{n}-demo.webp?v={V}" width="720" height="1280" aria-label="{t}, {aria}"><source src="/img/app-{n}-demo.mp4?v={V}" type="video/mp4"></video>'
+        f'<figcaption><b>{t}</b>{s[li]}{f"""<br><a href="{u[li]}" aria-label="{see}, {t}">{see}</a>""" if u else ""}</figcaption></figure>' for n, t, s, u in apps)
+    size = {1: '', 2: ' two'}.get(len(apps), ' three')
+    return f'<!--appdemo--><div class="apd{" t3" if size == " three" else ""}">{CSS}<div class="apd-h"><p class="apd-l">{lab}</p><h2>{h2}</h2><p>{p}</p></div><div class="apd-g{size}">{figs}</div></div><!--/appdemo-->'
 MARK = re.compile(r'<!--appdemo-->.*?<!--/appdemo-->', re.S)
 # Fully Booked pages: a section of its own right after the film
 FILM = re.compile(r'(<section id="film".*?</section>)', re.S)

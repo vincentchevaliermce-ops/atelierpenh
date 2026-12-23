@@ -6,7 +6,7 @@ two files that bring it to life (css/ap-phone3d.css, js/ap-phone3d.js: the scene
 Left alone on purpose: start-a-project, legal pages, about (portrait of Vincent), 404, client space."""
 import os, re, sys
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
-V = 1
+V = 2
 SOLO = {'booking1', 'lock', 'bbook', 'bday', 'bnet', 'back', 'remind', 'on', 'onbook', 'mbook', 'mhome'}
 HERO = {  # page: scene at the right of the title
     'booking': 'fully-booked offre-fully-booked km/fully-booked zh/fully-booked spa-salon-booking-app',
@@ -27,7 +27,7 @@ CASES = '<!--p3h-->'
 
 
 def p3(scene, extra=''):
-    return '<!--p3--><div class="p3%s"%s data-p3="%s" aria-hidden="true"></div><!--/p3-->' % (' solo' if scene.split(':')[0] in SOLO else '', extra, scene)
+    return '<!--p3--><div class="p3%s"%s data-p3="%s" aria-hidden="true"></div><!--/p3-->' % (' solo' if scene.split(':')[0] in SOLO else ' trio' if scene == 'suite' else '', extra, scene)
 
 
 def close(s, i):

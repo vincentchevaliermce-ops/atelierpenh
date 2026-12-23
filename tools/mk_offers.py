@@ -40,20 +40,6 @@ CSS = '''<style>
 @media(max-width:860px){.ov{grid-template-columns:1fr}.ov-who{grid-template-columns:1fr}}
 </style>'''
 
-def chat(t):
-    m = t['mock']
-    return ('<div class="ov-ph" aria-hidden="true"><div class="ov-sc"><div class="ov-top"><i></i><span>Your Spa<small>' + m['top'] + '</small></span></div>'
-            '<div class="b ad"><div></div><p><b>' + m['ad1'] + '</b>' + m['ad2'] + '</p></div><p class="ov-tag">' + m['tag1'] + '</p>'
-            '<div class="b out">' + m['q'] + '</div><div class="b in">' + m['a'] + '</div><div class="b bt">' + m['btn'] + '</div>'
-            '<p class="ov-tag">' + m['tag2'] + '</p></div></div>')
-
-def card(t):
-    m = t['mock']
-    return ('<div class="ov-ph" aria-hidden="true"><div class="ov-sc"><div class="ov-top"><i></i><span>Your Spa<small>' + m['top'] + '</small></span></div>'
-            '<div class="cd"><div class="cd-h"><span>Your Spa</span><em>' + m['tag'] + '</em></div><p class="cd-n">Sophea</p>'
-            '<div class="cd-s"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><p class="cd-g">' + m['gift'] + '</p><div class="cd-q"></div></div>'
-            '<div class="ov-nx"><b>' + m['nx1'] + '</b>' + m['nx2'] + '</div><p class="ov-tag">' + m['tag2'] + '</p></div></div>')
-
 def ladder(lang, cur):
     S = LADDER[lang]
     out = []
@@ -91,8 +77,6 @@ P[('on', 'en')] = dict(
   btn2='Ask about Fully On',
   v_lab='How it works', v_h='From an ad <em>to a booked slot.</em>',
   v_p=['Someone in Phnom Penh scrolls Facebook and sees your ad. One tap opens your Messenger.', 'Your assistant answers in seconds, with your real prices and hours, day and night. Then it sends them to your booking page.', 'You see every message, every booking, and what each one cost. Every month, on one page.'],
-  mock=dict(top='Messenger · replies in seconds', ad1='Your Spa · Sponsored', ad2='60-minute massage, this week. Send us a message.', tag1='9:41 pm',
-            q='Hi! How much is a massage? Free tomorrow?', a='Hello! The 60-min massage is $25. Tomorrow we have 10:00, 14:30 and 17:00. Book here:', btn='Book my slot →', tag2='Answered in 4 seconds'),
   price='$990', per='for 3 months, paid upfront. Renewable at the same price.', budget='Plus your ad budget, paid straight to Meta. I advise at least $150 a month.',
   h_inc='What is included',
   inc=[('Your pages, put in order', 'Facebook and Instagram cleaned up and set up properly: photo, cover, description, hours, buttons and links to your website and your bookings.'),
@@ -128,8 +112,6 @@ P[('on', 'fr')] = dict(
   btn2='Me parler de Fully On',
   v_lab='Comment ça marche', v_h='D’une pub <em>à un créneau réservé.</em>',
   v_p=['Quelqu’un à Phnom Penh fait défiler Facebook et voit votre pub. Un geste ouvre votre Messenger.', 'Votre assistant répond en quelques secondes, avec vos vrais prix et vos horaires, jour et nuit. Puis il l’envoie vers votre page de réservation.', 'Vous voyez chaque message, chaque réservation, et ce que chacun a coûté. Chaque mois, sur une page.'],
-  mock=dict(top='Messenger · répond en quelques secondes', ad1='Your Spa · Sponsorisé', ad2='Massage de 60 minutes, cette semaine. Écrivez-nous.', tag1='21 h 41',
-            q='Bonjour ! C’est combien un massage ? Libre demain ?', a='Bonjour ! Le massage de 60 min est à 25 $. Demain : 10 h, 14 h 30 et 17 h. Réservez ici :', btn='Réserver mon créneau →', tag2='Réponse en 4 secondes'),
   price='990 $', per='pour 3 mois, payés d’avance. Renouvelable au même prix.', budget='Plus votre budget pub, payé directement à Meta. Je conseille au moins 150 $ par mois.',
   h_inc='Ce qui est compris',
   inc=[('Vos réseaux remis à plat', 'Facebook et Instagram nettoyés et bien réglés : photo, couverture, description, horaires, boutons et liens vers votre site et vos réservations.'),
@@ -165,7 +147,6 @@ P[('back', 'en')] = dict(
   btn2='Ask about Fully Back',
   v_lab='How it works', v_h='One scan at the counter. <em>Then it runs by itself.</em>',
   v_p=['Your customer scans the QR at the counter and types her first name and number. No app to download, no account.', 'Every visit recorded in your booking app adds a stamp. Your team sees “Stamp 3 of 5” right after Arrived.', 'When the card is full, the gift is ready. She comes back for it, and the card starts again.'],
-  mock=dict(top='Loyalty card', tag='3 of 5', gift='Card full: a free hair wash and blow dry.', nx1='Stamp 3 of 5 added', nx2='After your visit today. Two more to your gift.', tag2='No app. No paper. No account.'),
   price='$290', per='to set up, then included in the $490 yearly fee', budget='For Fully Booked clients: the card lives in your booking app, on the same customer file.',
   h_inc='What is included',
   inc=[('A card in your colours', 'Your logo, your colours, your gift. Customers scan a QR at the counter, type a first name and a number, and the card opens. No app, no account.'),
@@ -202,7 +183,6 @@ P[('back', 'fr')] = dict(
   btn2='Me parler de Fully Back',
   v_lab='Comment ça marche', v_h='Un scan au comptoir. <em>Ensuite, tout tourne seul.</em>',
   v_p=['Votre cliente scanne le QR au comptoir et tape son prénom et son numéro. Pas d’appli à télécharger, pas de compte.', 'Chaque visite enregistrée dans votre appli de réservation ajoute un tampon. Votre équipe voit « Tampon 3 sur 5 » juste après Arrived.', 'Quand la carte est pleine, le cadeau est prêt. Elle revient le chercher, et la carte recommence.'],
-  mock=dict(top='Carte de fidélité', tag='3 sur 5', gift='Carte pleine : un shampoing brushing offert.', nx1='Tampon 3 sur 5 ajouté', nx2='Après votre visite d’aujourd’hui. Encore deux avant le cadeau.', tag2='Pas d’appli. Pas de papier. Pas de compte.'),
   price='290 $', per='d’installation, puis compris dans le forfait annuel à 490 $', budget='Pour les clients Fully Booked : la carte vit dans votre appli de réservation, sur la même fiche client.',
   h_inc='Ce qui est compris',
   inc=[('Une carte à vos couleurs', 'Votre logo, vos couleurs, votre cadeau. Les clients scannent un QR au comptoir, tapent un prénom et un numéro, et la carte s’ouvre. Pas d’appli, pas de compte.'),
@@ -274,7 +254,7 @@ def build(key, lang):
     steps = ''.join('<li><b>' + x + '</b>' + y + '</li>' for x, y in t['steps'])
     math = ''.join('<div><b class="big">' + x + '</b><p>' + y + '</p></div>' for x, y in t['math'])
     faqh = ''.join('<details><summary>' + q + '</summary><p>' + r + '</p></details>' for q, r in t['faq'])
-    vis = chat(t) if key == 'on' else card(t)
+    vis = '<div class="p3 solo" data-p3="' + ('onbook' if key == 'on' else 'remind') + '" aria-hidden="true"></div>'   # a phone in 3D, scenes in js/ap-phone3d.js
     body = (
         '<section class="hero"><div class="wrap"><p class="crumbs"><a href="' + b['home'] + '">' + b['crumb'] + '</a> <span>/</span> <span>' + name + '</span></p>'
         '<p class="label" style="margin-top:18px">' + t['label'] + '</p><h1>' + t['h1'] + '</h1><p class="lede">' + t['lede'] + '</p>'

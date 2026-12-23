@@ -21,21 +21,12 @@ ARROW = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="cur
 
 CSS = '''<style>
 .bb-hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:center}
-.bb-lock{position:relative;justify-self:center;width:min(350px,100%);aspect-ratio:9/16.5;border-radius:44px;overflow:hidden;color:#fff;border:9px solid #05090a;box-shadow:0 40px 90px -40px #000;background:#14213B url(/img/barber-shop.webp?v=1) center/cover;font-family:var(--f-display)}
-.bb-lock::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,15,28,.72),rgba(9,15,28,.35) 45%,rgba(9,15,28,.8))}
-.bb-lock>*{position:relative}
-.bb-day{margin:34px 0 0;text-align:center;font-size:15px;font-weight:500}.bb-h{margin:0;text-align:center;font-size:76px;line-height:1;font-weight:600;letter-spacing:-.02em}
-.bb-n{display:grid;grid-template-columns:40px 1fr;gap:11px;align-items:center;margin:26px 12px 0;padding:12px 13px;border-radius:20px;background:rgba(238,242,248,.94);color:#14213B;font-size:14px;line-height:1.35}
-.bb-n img{width:40px;height:40px;border-radius:10px}.bb-n b{display:flex;justify-content:space-between;font-size:14px}.bb-n b small{font-weight:500;color:#5b6780}
-.bb-w{position:absolute!important;left:12px;right:12px;bottom:14px;border-radius:18px;overflow:hidden;background:#14213B;box-shadow:0 16px 40px -12px rgba(0,0,0,.7)}
-.bb-w p{margin:0;padding:12px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}.bb-w p span{color:#E0935F}.bb-w img{display:block;width:100%;height:auto}
 .bb-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}.bb-days div{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--card)}
 .bb-days b{display:block;font:700 clamp(40px,5vw,64px)/1 var(--f-display);letter-spacing:-.03em;color:#C8601C;margin-bottom:8px}.bb-days p{margin:0}
-.bb-sh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}.bb-sh figure{margin:0}
-.bb-sh img{display:block;width:100%;height:auto;border-radius:30px;border:7px solid #0B1A19;box-shadow:0 30px 60px -36px rgba(0,0,0,.55)}
+.bb-hero{overflow:hidden}.bb-hero .p3{max-width:420px;margin-block:-24px -34px}.bb-sh .p3{--w:400;max-width:440px}.bb-sh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,22px);margin-top:12px}.bb-sh figure{margin:0}
 .bb-sh figcaption{margin-top:16px;line-height:1.5;color:var(--muted);font-size:16px}.bb-sh figcaption b{display:block;color:var(--ink);font:600 19px/1.3 var(--f-display);margin-bottom:3px}
 .bb-duo{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;max-width:440px}.bb-duo li{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font:600 17px/1.35 var(--f-display)}.bb-duo small{display:block;color:#9DB4AE;font-weight:500;font-size:14px}
-@media(max-width:860px){.bb-hero .wrap,.bb-days{grid-template-columns:minmax(0,1fr)}.bb-sh{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 12px}.bb-sh figure{flex:0 0 74%;scroll-snap-align:center}}
+@media(max-width:860px){.bb-hero .wrap,.bb-days{grid-template-columns:minmax(0,1fr)}.bb-sh{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 12px}.bb-sh figure{flex:0 0 84%;scroll-snap-align:center}.bb-hero .p3{max-width:320px;margin-block:4px -20px}}
 </style>'''
 
 P = {
@@ -127,9 +118,7 @@ def build(lang):
 
     demo = '<a class="btn%s" href="' + DEMO + '" target="_blank" rel="noopener">' + b['demo'] + '%s</a>'
     check = '<a class="btn%s" href="' + b['contact'] + '">' + b['check'] + '</a>'
-    lock = ('<div class="bb-lock" role="img" aria-label="' + esc(t['mock']) + '"><div aria-hidden="true"><p class="bb-day">' + t['day'] + '</p><p class="bb-h">10:00</p>'
-            '<div class="bb-n"><img src="/img/barber-icon.webp?v=1" alt="" width="40" height="40"><span><b>' + t['name'] + '<small>' + t['now'] + '</small></b>' + t['msg'] + '</span></div></div>'
-            '<div class="bb-w" aria-hidden="true"><p>' + t['card'] + '<span>' + t['st'] + '</span></p><img src="/img/barber-stamps.webp?v=1" alt="" width="750" height="288"></div></div>')
+    lock = '<div class="p3 solo" data-p3="lock" role="img" aria-label="' + esc(t['mock']) + '"></div>'   # phones in 3D: scenes in js/ap-phone3d.js, files linked by tools/mk_phone3d.py
     sec = lambda body, more='': '<section style="padding-top:0"' + more + '><div class="wrap">' + body + '</div></section>'
     h2 = lambda s: '<h2 style="margin-top:0">' + s + '</h2>'
     body = (
@@ -138,7 +127,7 @@ def build(lang):
         '<div class="cta">' + demo % (' solid', ARROW) + check % '' + '</div><p class="micro">' + t['micro'] + '</p></div>' + lock + '</div></section>'
         '<section id="reminder"><div class="wrap">' + h2(t['h_rem']) + '<p class="lede" style="max-width:60ch">' + t['p_rem'] + '</p>'
         '<div class="bb-days">' + ''.join('<div><b>' + x + '</b><p>' + y + '</p></div>' for x, y in t['days']) + '</div><p style="max-width:70ch;margin-top:22px;color:var(--muted)">' + t['rem_note'] + '</p></div></section>'
-        + sec(h2(t['h_sh']) + '<div class="bb-sh">' + ''.join('<figure><img src="/img/barber-' + n + '.webp?v=1" alt="' + esc(alt) + '" loading="lazy" decoding="async" width="780" height="1688"><figcaption><b>' + x + '</b>' + y + '</figcaption></figure>' for n, x, y, alt in t['shots']) + '</div>'
+        + sec(h2(t['h_sh']) + '<div class="bb-sh">' + ''.join('<figure><div class="p3 solo" data-p3="' + {'book': 'bbook', 'day': 'bday', 'profit': 'bnet'}[n] + '" role="img" aria-label="' + esc(alt) + '"></div><figcaption><b>' + x + '</b>' + y + '</figcaption></figure>' for n, x, y, alt in t['shots']) + '</div>'
               '<div style="margin-top:26px">' + demo % (' solid', ARROW) + '</div>', ' id="demo"')
         + sec(h2(t['h_inc']) + '<div class="ofr"><div class="ofr-l"><p class="ofr-n">Fully Booked + Fully Back</p><p class="ofr-p" id="price"><b>' + ('$1,280' if lang == 'en' else '1 280 $') + '</b><span>' + t['per'] + '</span></p>'
               '<ul class="bb-duo">' + ''.join('<li><span>' + n + '<small>' + d + '</small></span>' + p + '</li>' for n, d, p in t['duo']) + '</ul>'

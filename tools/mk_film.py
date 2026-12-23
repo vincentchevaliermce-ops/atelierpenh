@@ -3,16 +3,18 @@
 
 The old film showed "x3 revenue", "10 -> 95 reviews" and $999 / $1,000. One film now serves every page: vertical, English voice,
 with subtitles in the language of the page (on by default everywhere but in English, where the visitor can turn them on).
-  img/fully-booked-film-v12.mp4 / .webp     the film without the Facebook "Comment YES" ending, and its cover
-  img/fully-booked-film-v12.<lang>.vtt      subtitles, written here from CUES
+  img/fully-booked-film-v12b.mp4 / .webp    the film without the Facebook "Comment YES" ending, and its cover
+  img/fully-booked-film-v12b.<lang>.vtt     subtitles, written here from CUES
 Rewrites the #film section, the "Watch the film" button and the VideoObject of the pages below. Can be run again and again.
 Run from the site root, after tools/mk_zh.py:  python3 tools/mk_film.py .
+v12b (23 Dec 2026, afternoon): loyalty card included, $49 a month after the first year, and the real Google listing of Moana
+(4.9 stars, 103 reviews on 23 Dec 2026) in the picture. Same voice, same timing. New file name, so that no browser keeps the old one.
 "3 places left" is burned into the picture and said by the voice: when tools/launch.json changes, the film has to be made again
 (sources: project folder prospection/video-v12/sources, parameter site=1)."""
 import json, os, re, sys, textwrap
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
-V, WEB, SEC = 'fully-booked-film-v12', 'https://atelierpenh.com/img/', 'PT1M16S'
+V, WEB, SEC = 'fully-booked-film-v12b', 'https://atelierpenh.com/img/', 'PT1M16S'
 
 T = {  # label, heading, text, note under the text, button, aria label, subtitles name, "Watch the film" button
     'en': ('The offer in 75 seconds', 'From a Google search to a booked slot.',
@@ -90,7 +92,8 @@ def film(lang):
 
 for i, lang in enumerate(('en', 'fr', 'km', 'zh')):
     # line:84% keeps the subtitles above the small print at the bottom of the picture
-    out = 'WEBVTT\n\n' + ''.join('%s --> %s line:84%%\n%s\n\n' % (ts(c[0]), ts(c[1]), lines(c[2 + i])) for c in CUES if c[2 + i])
+    # except over the Google listing of Moana, where they sit on the shop front so that the reviews stay visible
+    out = 'WEBVTT\n\n' + ''.join('%s --> %s line:%d%%\n%s\n\n' % (ts(c[0]), ts(c[1]), 47 if 44.9 < c[0] < 50.4 else 84, lines(c[2 + i])) for c in CUES if c[2 + i])
     open(os.path.join(ROOT, 'img/%s.%s.vtt' % (V, lang)), 'w', encoding='utf-8').write(out)
 
 for page, lang in PAGES:

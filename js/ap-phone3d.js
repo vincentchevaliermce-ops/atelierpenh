@@ -6,7 +6,7 @@
   'use strict';
   if (!window.IntersectionObserver) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var FR = /^fr/.test(document.documentElement.lang), DIR = '/img/p3/', V = '?v=1', K = 284 / 780, RAD = Math.PI / 180;
+  var FR = /^fr/.test(document.documentElement.lang), DIR = '/img/p3/', V = '?v=2', K = 284 / 780, K1 = 272 / 780, RAD = Math.PI / 180;
   /* screens: colour of the status bar, then flags: full = the capture has its own top margin, own = it has its own clock, dk = white clock, long = taller than the phone */
   var SH = { b1: '#eef1f6', b5: '#fffeff', b8: '#eef1f6', bcard: '#eef1f6', bday: '#f8fafb', bnet: '#a4a6a7', s1: '#f8f2e6', s2: '#fffcf5', s4: '#f8f2e6', s8: '#f8f2e6',
     stoday: '#fbf7ee full', smonth: '#fbf7ee full', scal: '#fffcf5 full', search: '#f3f4f6 full own', rev: '#f3f4f6 full own', site: '#faf5ef full own', fon0: '#f1f2f6 full own', fon1: '#f1f2f6 full own', fon2: '#f1f2f6 full own',
@@ -20,7 +20,7 @@
 
   /* ---------- a phone ---------- */
   function Phone(stage, o) {
-    this.o = o; this.s = stage; this.cur = null; this.up = []; this.sides = []; this.lit = 1e9;
+    this.o = o; this.s = stage; this.cur = null; this.up = []; this.ho = []; this.sides = []; this.lit = 1e9;
     this.top = el('p3-ph', stage.front); /* what comes out of the screen lives in the front layer: never cut by the sides of a phone */
     var g = this.g = el('p3-ph', stage.rig), W = 300, H = 656, D = 15, R = 50, i, c, self = this;
     function side(x, y, a, w, d) { /* a = direction the side looks at, in degrees */
@@ -35,37 +35,41 @@
     el('p3-f', g).style.transform = 'translateZ(' + D / 2 + 'px)';
     this.z = D / 2;
     this.scr = el('p3-s', g); this.scr.style.transform = 'translateZ(' + (D / 2 + .4) + 'px)';
-    this.dim = el('p3-dim', this.scr); el('p3-is', this.scr); this.gl = el('p3-gl', this.scr);
+    this.dim = el('p3-dim', this.scr); this.bar = el('p3-sb', this.scr, '<u>' + (o.time || '10:42') + '</u><u></u>'); el('p3-is', this.scr); this.gl = el('p3-gl', this.scr);
   }
   Phone.prototype = {
     make: function (n, html) {
       var d = (SH[n] || '#f7f4ee full noh').split(' '), e = el('p3-sh ' + d.slice(1).join(' ')); e.style.background = d[0];
       if (html != null) { e.innerHTML = html; e.style.background = d[0]; }
       else { var i = document.createElement('i'); i.style.backgroundImage = 'url(' + src(n) + ')'; if (n === 'shop') i.style.cssText += ';background-size:cover;background-position:58% 50%'; e.appendChild(i); }
-      e.insertAdjacentHTML('beforeend', '<u>' + (this.o.time || '10:42') + '</u><u></u>'); e._n = n; return e;
+      e._n = n; return e;
     },
-    /* show a screen: how = 'push' (slides in), 'back', 'fade', or nothing (at once) */
+    /* show a screen: how = 'push' (rises over the old one, whole: a sliding screen showed cut words, 23 Dec), 'fade', or nothing (at once) */
     show: function (n, how, html) {
       var old = this.cur, e = this.make(n, html); this.down();
-      if (how && !calm) e.className += how === 'push' ? ' r' : how === 'back' ? ' l' : ' z';
-      this.scr.insertBefore(e, this.dim); this.cur = e;
-      if (how && !calm) { e.offsetWidth; e.classList.remove('r', 'l', 'z'); if (old && how === 'push') old.classList.add('l'); }
+      if (how && !calm) e.className += how === 'push' ? ' r' : ' z';
+      this.scr.insertBefore(e, this.dim); this.cur = e; this.bar.className = 'p3-sb ' + (SH[n] || 'x full noh').split(' ').slice(1).join(' ');
+      if (how && !calm) { e.offsetWidth; e.classList.remove('r', 'z'); }
       if (old) { if (how && !calm) setTimeout(function () { old.remove(); }, 700); else old.remove(); }
       return e;
     },
     scroll: function (y) { var i = this.cur && this.cur.querySelector('i'); if (i) i.style.backgroundPosition = '0 ' + -y + 'px'; },
-    at: function (x, y) { return [-142 + x * K, -320 + (/full/.test(this.cur.className) ? 0 : 34) + y * K]; },
+    /* a capture without its own top margin is a little narrower than the screen, so that its last line stays clear of the round corners */
+    k: function () { return /full/.test(this.cur.className) ? K : K1; },
+    at: function (x, y) { var f = /full/.test(this.cur.className), k = this.k(); return [(f ? -142 : -136) + x * k, -320 + (f ? 0 : 34) + y * k]; },
     tap: function (x, y) { if (calm) return; var p = this.at(x, y), e = el('p3-tap', this.scr); px(e, { left: p[0] + 142, top: p[1] + 320 }); setTimeout(function () { e.remove(); }, 800); },
-    /* lift a rectangle of a screen out of the phone; o: z, dx, dy, ry, sc, r (radius), drop (lands on the screen instead), of (other screen) */
+    /* lift a rectangle of a screen out of the phone; o: z, dx, dy, ry, sc, r (radius), drop (lands on the screen instead), of (other screen), t: [name, service, edge, ground] = the block of a diary written in full */
     lift: function (x, y, w, h, o) {
-      o = o || {}; var p = this.at(x, y), e = el('p3-l' + (o.drop ? ' drop' : ''), this.top);
-      px(e, { left: p[0], top: p[1], width: w * K, height: h * K, backgroundPosition: (-x * K) + 'px ' + (-y * K) + 'px', backgroundImage: 'url(' + src(o.of || this.cur._n) + ')' });
+      o = o || {}; var K = this.k(), p = this.at(x, y), e = el('p3-l' + (o.drop ? ' drop' : ''), this.top);
+      px(e, { left: p[0], top: p[1], width: w * K, height: o.t ? 'auto' : h * K, backgroundPosition: (-x * K) + 'px ' + (-y * K) + 'px', backgroundSize: 780 * K + 'px auto', backgroundImage: 'url(' + src(o.of || this.cur._n) + ')' });
+      if (o.t) { e.innerHTML = '<b>' + o.t[0] + '</b>' + o.t[1]; e.className += ' tx'; px(e, { background: o.t[3], borderLeftColor: o.t[2], width: 'auto', minWidth: w * K, minHeight: h * K }); }
+      if (!o.drop) { var hole = el('p3-ho', null); px(hole, { left: p[0] + 142, top: p[1] + 320, width: w * K, height: h * K, background: this.cur.style.backgroundColor, borderRadius: o.r || '14px' }); this.scr.insertBefore(hole, this.dim); this.ho.push(hole); }
       if (o.r) e.style.borderRadius = o.r;
       e.style.setProperty('--z', (o.z || 80) + 'px'); ['dx', 'dy'].forEach(function (k) { if (o[k] != null) e.style.setProperty('--' + k, o[k] + 'px'); });
       if (o.ry) e.style.setProperty('--ry', o.ry + 'deg'); if (o.sc) e.style.setProperty('--sc', o.sc);
       e.offsetWidth; e.classList.add('on'); this.up.push(e); if (!o.drop) this.dim.style.opacity = .26; return e;
     },
-    down: function () { this.dim.style.opacity = 0; this.up.forEach(function (e) { e.classList.remove('drop'); e.classList.remove('on'); setTimeout(function () { e.remove(); }, 800); }); this.up = []; },
+    down: function () { this.dim.style.opacity = 0; this.up.forEach(function (e) { e.classList.remove('drop'); e.classList.remove('on'); setTimeout(function () { e.remove(); }, 800); }); this.up = []; this.ho.forEach(function (e) { setTimeout(function () { e.remove(); }, 420); }); this.ho = []; },
     /* light: each side takes the colour of the angle it makes with the lamp (up, left, in front) */
     light: function (rx, ry) {
       if (Math.abs(rx - this.lx || 0) + Math.abs(ry - this.ly || 0) < .5 && this.lit !== 1e9) return; this.lx = rx; this.ly = ry; this.lit = 0;
@@ -142,10 +146,10 @@
   var SCENES = {
     /* a client books on one phone, the owner's phone hears about it */
     booking: function (s) {
-      var b = s.phone({ x: 128, y: -18, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -108, y: 14, z: 30, ry: 15, par: 26, time: '23:05' });
+      var b = s.phone({ x: 176, y: -18, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26, time: '23:05' });
       var n = s.card(note(JAS, L('New booking', 'Nouvelle réservation'), 'Sophea · Hot Stone Oil Massage<br>Tue 19 Jan, 14:00'), 112, -196, 130, -8), m = s.card(money(L('This month', 'Ce mois-ci'), 2430), 178, 172, 110, -10);
       return { dur: 17, still: 12, reset: function (again) { a.show('s1', again && 'fade'); b.show('stoday', again && 'fade'); }, ev: bookSpa(a, 0).concat([
-        [10.0, function () { n.on(); }], [11.2, function () { a.down(); b.show('scal', 'fade'); }], [12.2, function () { b.lift(538, 1046, 204, 118, { z: 80, sc: 1.55, dx: -20 }); }],
+        [10.0, function () { n.on(); }], [11.2, function () { a.down(); b.show('scal', 'fade'); }], [12.2, function () { b.lift(538, 1046, 204, 118, { t: ['Sophea', 'Hot Stone Oil', '#4c6b43', '#e2e8e0'], z: 80, sc: 1.55, dx: -20 }); }],
         [13.6, function () { b.show('smonth', 'fade'); m.on(); }]]) };
     },
     booking1: function (s) {
@@ -163,8 +167,8 @@
     bbook: function (s) { var p = s.phone({ ry: 16, par: 14 }); return { dur: 13, still: 9, reset: function (g) { p.show('b1', g && 'fade'); }, ev: bookBarber(p, 0) }; },
     bday: function (s) {
       var p = s.phone({ ry: 0, z: 20, par: -14 }), n = s.card(note(BAR, L('New booking', 'Nouvelle réservation'), 'Sokha · Skin Fade, 18:00'), 0, -214, 125, 0);
-      return { dur: 13, still: 6, reset: function (g) { p.show('bday', g && 'fade'); }, ev: [[.8, function () { n.on(); }], [2.2, function () { p.lift(276, 1218, 156, 122, { z: 100, sc: 1.7, dx: -34, dy: -20, ry: 8 }); }], [4.4, function () { p.down(); n.off(); }],
-        [5.0, function () { p.lift(276, 452, 156, 122, { z: 90, sc: 1.16 }); }], [5.25, function () { p.lift(434, 1120, 156, 98, { z: 110, sc: 1.16 }); }], [5.5, function () { p.lift(592, 452, 156, 96, { z: 70, sc: 1.16 }); }], [5.75, function () { p.lift(276, 836, 156, 92, { z: 60, sc: 1.16 }); }], [6.0, function () { p.lift(434, 738, 156, 72, { z: 95, sc: 1.16 }); }], [6.25, function () { p.lift(592, 1076, 156, 72, { z: 85, sc: 1.16 }); }], [10, function () { p.down(); }]] };
+      return { dur: 13, still: 6, reset: function (g) { p.show('bday', g && 'fade'); }, ev: [[.8, function () { n.on(); }], [2.2, function () { p.lift(276, 1218, 156, 122, { t: ['Sokha', 'Skin Fade', '#14213b', '#d8dde3'], z: 100, sc: 1.7, dx: -34, dy: -20, ry: 8 }); }], [4.4, function () { p.down(); n.off(); }],
+        [5.0, function () { p.lift(276, 452, 156, 122, { t: ['Vannak', 'Skin Fade', '#14213b', '#d8dde3'], z: 90, sc: 1.16 }); }], [5.5, function () { p.lift(592, 452, 156, 96, { t: ['Ratanak', 'Haircut', '#14213b', '#d8dde3'], z: 70, sc: 1.16 }); }], [5.75, function () { p.lift(276, 836, 156, 92, { t: ['Lucas', 'Haircut', '#14213b', '#d8dde3'], z: 60, sc: 1.16 }); }], [6.0, function () { p.lift(434, 738, 156, 72, { t: ['Bora', 'Skin Fade', '#c26a3a', '#f6e6df'], z: 95, sc: 1.16 }); }], [6.25, function () { p.lift(592, 1076, 156, 72, { t: ['Kimheng', 'Skin Fade', '#c26a3a', '#f6e6df'], z: 85, sc: 1.16 }); }], [10, function () { p.down(); }]] };
     },
     bnet: function (s) {
       var p = s.phone({ ry: -16, par: 14 });
@@ -172,7 +176,7 @@
     },
     /* ---- Fully Back ---- */
     back: function (s) {
-      var p = s.phone({ ry: -15, par: 20 }), m = s.card('<div class="p3-m sun"><span>' + L('One more visit', 'Encore une visite') + '</span><b style="font-size:27px">' + L('A free hair wash', 'Un soin offert') + '</b></div>', 36, 196, 120, 6);
+      var p = s.phone({ ry: -15, par: 20 }), m = s.card('<div class="p3-m sun"><span>' + L('One more visit', 'Encore une visite') + '</span><b style="font-size:27px">' + L('A free hair wash', 'Un soin offert') + '</b></div>', 24, 262, 120, 6);
       return { dur: 12, still: 6, reset: function (g) { p.show('wal3', g && 'fade'); }, ev: [[.8, function () { p.lift(24, 452, 732, 140, { z: 60 }); }], [2.6, function () { p.down(); }],
         [3.2, function () { p.lift(476, 464, 114, 114, { of: 'wal4', drop: 1, r: '50%' }); }], [4.6, function () { p.show('wal4'); }], [4.9, function () { p.lift(24, 236, 732, 356, { z: 85, ry: 7 }); }], [5.6, function () { m.on(); }], [9.6, function () { m.off(); p.down(); }]] };
     },
@@ -182,8 +186,8 @@
     },
     /* ---- Fully On ---- */
     on: function (s) {
-      var p = s.phone({ ry: -15, par: 20 }), m = s.card('<div class="p3-m"><span>' + L('Your assistant', 'Votre assistant') + '</span><b style="font-size:27px">' + L('Answered in seconds', 'Répond en secondes') + '</b></div>', -6, -226, 120, 6);
-      return { dur: 14, still: 9, reset: function (g) { p.show('fon0', g && 'fade'); }, ev: [[.8, function () { p.lift(28, 138, 722, 760, { z: 60, r: '16px' }); }], [3.2, function () { p.down(); p.tap(600, 844); }], [3.9, function () { p.show('fon1'); p.lift(28, 932, 604, 142, { z: 80, dx: -26, r: '18px', ry: 8 }); }], [6.0, function () { p.show('fon2'); p.lift(146, 1106, 606, 350, { z: 105, dx: 22, r: '20px', ry: 6 }); }], [7.0, function () { m.on(); }], [12.4, function () { m.off(); p.down(); }]] };
+      var p = s.phone({ ry: -15, par: 20 }), m = s.card('<div class="p3-m"><span>' + L('Your assistant', 'Votre assistant') + '</span><b style="font-size:27px">' + L('Answered in seconds', 'Répond en secondes') + '</b></div>', 0, 272, 120, 6);
+      return { dur: 14, still: 9, reset: function (g) { p.show('fon0', g && 'fade'); }, ev: [[.8, function () { p.lift(28, 138, 722, 760, { z: 60, r: '16px' }); }], [3.2, function () { p.down(); p.tap(600, 844); }], [3.9, function () { p.show('fon1'); p.lift(28, 932, 604, 142, { z: 80, r: '18px', ry: 8 }); }], [6.0, function () { p.show('fon2'); p.lift(146, 1106, 606, 350, { z: 95, r: '20px', ry: 6 }); }], [7.0, function () { m.on(); }], [12.4, function () { m.off(); p.down(); }]] };
     },
     onbook: function (s) {
       var p = s.phone({ ry: 15, par: 18 }), n = s.card(note(JAS, L('New booking', 'Nouvelle réservation'), 'Sophea, Tue 19 Jan, 14:00'), 14, -200, 130, -6);
@@ -191,18 +195,18 @@
     },
     /* ---- Google ---- */
     google: function (s) {
-      var b = s.phone({ x: 128, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -108, y: 14, z: 30, ry: 15, par: 26 }), c = s.card(stars(L('A new review', 'Un nouvel avis')), 168, -206, 120, -8);
+      var b = s.phone({ x: 176, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26 }), c = s.card(stars(L('A new review', 'Un nouvel avis')), 172, 290, 110, -8);
       return { dur: 15, still: 6, reset: function (g) { a.show('search', g && 'fade'); b.show('rev', g && 'fade'); }, ev: [[.8, function () { a.lift(38, 138, 706, 106, { z: 80, r: '30px' }); }], [2.4, function () { a.down(); a.lift(340, 398, 90, 110, { z: 120, sc: 1.9, dy: -20, r: '50%' }); }], [4.2, function () { a.down(); a.lift(50, 1020, 680, 360, { z: 80, ry: -6 }); }], [5.2, function () { c.on(); b.lift(36, 330, 708, 474, { z: 90, ry: 6 }); }], [8.2, function () { b.down(); b.lift(36, 830, 708, 474, { z: 90, ry: 6 }); }],
         [9.4, function () { a.down(); a.tap(168, 1328); }], [10, function () { a.show('site', 'push'); }], [11, function () { a.lift(44, 862, 482, 108, { z: 100, sc: 1.2, r: '30px' }); }]] };
     },
     owner: function (s) {
-      var b = s.phone({ x: 128, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -108, y: 14, z: 30, ry: 15, par: 26 }), m = s.card(money(L('Profit this month', 'Bénéfice du mois'), 1890, 'sun'), 172, -190, 120, -8);
-      return { dur: 14, still: 6, reset: function (g) { a.show('smonth', g && 'fade'); b.show('scal', g && 'fade'); }, ev: [[.8, function () { a.lift(200, 520, 380, 175, { z: 90, sc: 1.2 }); }], [2.8, function () { a.down(); a.lift(32, 1004, 716, 380, { z: 85, ry: -6 }); }], [4.2, function () { m.on(); }], [5.2, function () { b.lift(538, 1046, 204, 118, { z: 110, sc: 1.6, dx: -16, dy: 10 }); }], [8.4, function () { m.off(); b.down(); a.show('stoday', 'push'); }], [9.4, function () { a.lift(32, 560, 716, 396, { z: 85, ry: -6 }); }]] };
+      var b = s.phone({ x: 176, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26 }), m = s.card(money(L('Profit this month', 'Bénéfice du mois'), 1890, 'sun'), 172, -190, 120, -8);
+      return { dur: 14, still: 6, reset: function (g) { a.show('smonth', g && 'fade'); b.show('scal', g && 'fade'); }, ev: [[.8, function () { a.lift(140, 520, 500, 180, { z: 90, sc: 1.12 }); }], [2.8, function () { a.down(); a.lift(32, 1004, 716, 380, { z: 85, ry: -6 }); }], [4.2, function () { m.on(); }], [5.2, function () { b.lift(538, 1046, 204, 118, { t: ['Sophea', 'Hot Stone Oil', '#4c6b43', '#e2e8e0'], z: 110, sc: 1.6, dx: -16, dy: 10 }); }], [8.4, function () { m.off(); b.down(); a.show('stoday', 'push'); }], [9.4, function () { a.lift(32, 560, 716, 396, { z: 85, ry: -6 }); }]] };
     },
     /* the whole chain: found, booked, counted */
     suite: function (s) {
-      var c = s.phone({ x: 196, y: -22, z: -250, ry: -26, par: -70 }), b = s.phone({ x: -196, y: -22, z: -250, ry: 26, par: -70, time: '23:05' }), a = s.phone({ x: 0, y: 14, z: 30, ry: 0, par: 24, time: '23:06' });
-      var n = s.card(note(JAS, L('New booking', 'Nouvelle réservation'), 'Sophea, Tue 19 Jan, 14:00'), 64, -214, 130, -5), m = s.card(money(L('This month', 'Ce mois-ci'), 2430, 'sun'), 214, 186, 60, -10), r = s.card(stars(L('Found on Google', 'Trouvé sur Google')), -206, 150, 60, 10);
+      var c = s.phone({ x: 338, y: -22, z: -250, ry: -26, par: -70 }), b = s.phone({ x: -338, y: -22, z: -250, ry: 26, par: -70, time: '23:05' }), a = s.phone({ x: 0, y: 14, z: 30, ry: 0, par: 24, time: '23:06' });
+      var n = s.card(note(JAS, L('New booking', 'Nouvelle réservation'), 'Sophea, Tue 19 Jan, 14:00'), 0, -214, 130, 0), m = s.card(money(L('This month', 'Ce mois-ci'), 2430, 'sun'), 322, 196, 60, -10), r = s.card(stars(L('Found on Google', 'Trouvé sur Google')), -328, 262, 60, 10);
       return { dur: 15, still: 12, reset: function (g) { b.show('search', g && 'fade'); a.show('s1', g && 'fade'); c.show('smonth', g && 'fade'); }, ev: [[.4, function () { r.on(); }]].concat(bookSpa(a, .4), [[9.9, function () { n.on(); }], [11.0, function () { m.on(); }]]) };
     },
     /* ---- websites ---- */
@@ -212,21 +216,21 @@
       return { dur: 15, still: 1, reset: function (g) { p.show(h ? 'hhome' : 'mhome', g && 'fade'); }, ev: [[.6, function () { p.scroll(h ? 400 : 560); }], h ? [5.8, function () { p.scroll(0); }] : [6.0, function () { p.show('mbook', 'push'); }]].concat(h ? [] : [[7.0, function () { p.lift(74, 756, 632, 200, { z: 90, ry: -6 }); }]], [[8.0, function () { n.on(); }]]) };
     },
     works: function (s) {
-      var b = s.phone({ x: 128, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -108, y: 14, z: 30, ry: 15, par: 26 }), c = s.card(pic('/img/mo-giftcard.webp', 210), 176, 196, 130, -10), d = s.card(pic('/img/hm-post-hao.webp', 150), -196, -190, 120, 12);
-      return { dur: 15, still: 2, reset: function (g) { a.show('mhome', g && 'fade'); b.show('hhome', g && 'fade'); }, ev: [[.4, function () { c.on(); }], [.8, function () { d.on(); a.scroll(560); }], [2, function () { b.scroll(410); }], [7.4, function () { a.show('mbook', 'push'); }], [8.4, function () { a.lift(74, 756, 632, 200, { z: 90, ry: -6 }); }], [9, function () { b.scroll(0); }]] };
+      var b = s.phone({ x: 176, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26 }), c = s.card(pic('/img/mo-giftcard.webp', 210), -170, 262, 130, 10);
+      return { dur: 15, still: 2, reset: function (g) { a.show('mhome', g && 'fade'); b.show('hhome', g && 'fade'); }, ev: [[.4, function () { c.on(); }], [.8, function () { a.scroll(560); }], [2, function () { b.scroll(410); }], [7.4, function () { a.show('mbook', 'push'); }], [8.4, function () { a.lift(74, 756, 632, 200, { z: 90, ry: -6 }); }], [9, function () { b.scroll(0); }]] };
     },
     mbook: function (s) { var p = s.phone({ ry: 15, par: 16 }), n = s.card(note(MOA, L('New booking', 'Nouvelle réservation'), 'ASMR Hair Wash + Blow Dry, $15'), 6, -206, 130, -6); return { dur: 11, still: 5, reset: function (g) { p.show('mbook', g && 'fade'); }, ev: [[.9, function () { p.tap(130, 852); }], [1.2, function () { p.lift(74, 756, 632, 200, { z: 95 }); }], [3.2, function () { n.on(); }], [8, function () { n.off(); p.down(); }]] }; },
     mhome: function (s) { var p = s.phone({ ry: -15, par: 16 }), c = s.card(pic('/img/mo-giftcard.webp', 250), 10, 176, 130, 6); return { dur: 12, still: 2, reset: function (g) { p.show('mhome', g && 'fade'); }, ev: [[.7, function () { p.scroll(560); }], [1.4, function () { c.on(); }], [6.4, function () { p.scroll(0); }]] }; },
     social: function (s) {
-      var p = s.phone({ x: 0, y: 6, z: 0, ry: -12, par: 20 }), q = [['mo-post-trio', 230, -176, -196, 90, 14], ['hm-post-hao', 176, 184, -150, 130, -14], ['hm-post-bd', 170, -190, 130, 140, 14], ['mo-post-gift', 224, 172, 184, 90, -12]].map(function (i) { return s.card(pic('/img/' + i[0] + '.webp', i[1]), i[2], i[3], i[4], i[5]); });
+      var p = s.phone({ x: 0, y: 6, z: -90, ry: -12, par: 20 }), q = [['mo-post-trio', 210, -222, -206, 60, 14], ['hm-post-hao', 164, 232, -150, 60, -14], ['hm-post-bd', 160, -236, 130, 60, 14], ['mo-post-gift', 200, 224, 184, 60, -12]].map(function (i) { return s.card(pic('/img/' + i[0] + '.webp', i[1]), i[2], i[3], i[4], i[5]); });
       return { dur: 14, still: 9, reset: function (g) { p.show('fon0', g && 'fade'); }, ev: q.map(function (c, i) { return [.3 + i * .35, function () { c.on(); }]; }).concat([[4, function () { p.tap(600, 844); }], [4.6, function () { p.show('fon1'); p.lift(28, 932, 604, 142, { z: 70, r: '18px' }); }], [7, function () { p.show('fon2'); p.lift(146, 1106, 606, 350, { z: 80, r: '20px' }); }]]) };
     },
     brand: function (s) {
-      var p = s.phone({ x: 0, y: 6, z: -40, ry: 12, par: 20 }), q = [['mo-poster', 190, -186, -120, 90, 16], ['hm-kit-cover', 270, 140, -224, 110, -12], ['mo-giftcard', 250, 150, 206, 150, -12], ['hm-review-stand', 150, -170, 196, 150, 12]].map(function (i) { return s.card(pic('/img/' + i[0] + '.webp', i[1]), i[2], i[3], i[4], i[5]); });
+      var p = s.phone({ x: 0, y: 6, z: -110, ry: 12, par: 20 }), q = [['mo-poster', 170, -230, -130, 50, 16], ['hm-kit-cover', 196, 220, -200, 50, -12], ['mo-giftcard', 196, 220, 176, 60, -12], ['hm-review-stand', 140, -230, 170, 50, 12]].map(function (i) { return s.card(pic('/img/' + i[0] + '.webp', i[1]), i[2], i[3], i[4], i[5]); });
       return { dur: 16, still: 3, reset: function (g) { p.show('mhome', g && 'fade'); q.forEach(function (c) { c.on(); }); }, ev: [[1, function () { p.scroll(560); }], [7.6, function () { p.show('hhome', 'push'); }], [8.6, function () { p.scroll(410); }]] };
     },
     school: function (s) {
-      var b = s.phone({ x: 128, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -108, y: 14, z: 30, ry: 15, par: 26 }), n = s.card(note('/img/hm-gbp.webp', L('Free trial class', 'Cours d’essai gratuit'), L('A parent just asked for a place', 'Un parent vient de demander une place')), 112, -204, 130, -8);
+      var b = s.phone({ x: 176, y: -14, z: -170, ry: -20, par: -46 }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26 }), n = s.card(note('/img/hm-gbp.webp', L('Free trial class', 'Cours d’essai gratuit'), L('A parent just asked for a place', 'Un parent vient de demander une place')), 112, -204, 130, -8);
       return { dur: 13, still: 6, reset: function (g) { a.show('today', g && 'fade'); b.show('week', g && 'fade'); }, ev: [[.8, function () { a.lift(154, 850, 590, 520, { z: 80, ry: -6 }); }], [3.4, function () { n.on(); }], [4.2, function () { b.lift(32, 340, 712, 248, { z: 95, ry: 6 }); }], [8, function () { n.off(); a.down(); b.down(); }]] };
     },
     /* a trade without an app yet: the request form of its website, then the message that arrives (drawn, no real business) */
@@ -238,7 +242,7 @@
       var fr = { Fri: 'Ven', Sat: 'Sam', Sun: 'Dim', Mon: 'Lun' }, o = function (a) { return '<div class="o">' + a.map(function (x) { return '<span>' + (FR && fr[x] || x) + '</span>'; }).join('') + '</div>'; };
       var form = '<div class="p3-q"><div class="im"></div><h5>' + T[0] + '</h5><p>' + L('Your website, your name', 'Votre site, votre nom') + '</p>' + o(T[1]) + o(T[2]) + '<div class="w">' + T[3] + '</div><div class="go">' + L('Send', 'Envoyer') + '</div></div>';
       var chat = '<div class="p3-q ch"><header>' + L('Your messages', 'Vos messages') + '<small>WhatsApp · Telegram</small></header><div class="m">' + T[4] + '</div><div class="m me">' + T[5] + '</div></div>';
-      var b = s.phone({ x: 146, y: -14, z: -150, ry: -20, par: -46 }), a = s.phone({ x: -118, y: 14, z: 30, ry: 15, par: 26 }), f, c, n = s.card(note('/img/logo-atelier-penh-512.png', L('New request', 'Nouvelle demande'), T[4]), 116, -170, 130, -8);
+      var b = s.phone({ x: 176, y: -14, z: -150, ry: -20, par: -46 }), a = s.phone({ x: -160, y: 14, z: 30, ry: 15, par: 26 }), f, c, n = s.card(note('/img/logo-atelier-penh-512.png', L('New request', 'Nouvelle demande'), T[4]), 116, -170, 130, -8);
       function pick(g, i) { f.querySelectorAll('.o')[g].children[i].classList.add('k'); }
       return { dur: 12, still: 8, reset: function (g) { f = a.show('form', g && 'fade', form); c = b.show('chat', g && 'fade', chat); }, ev: [[.7, function () { pick(0, 0); }], [1.5, function () { pick(1, 1); }], [2.4, function () { a.tap(390, 1340); }], [3.2, function () { n.on(); }], [5.6, function () { n.off(); }], [5.9, function () { c.querySelectorAll('.m')[0].classList.add('on'); }], [7.4, function () { c.querySelectorAll('.m')[1].classList.add('on'); }]] };
     }

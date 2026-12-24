@@ -15,6 +15,7 @@ import json, os, re, sys, textwrap
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 V, WEB, SEC = 'fully-booked-film-v12b', 'https://atelierpenh.com/img/', 'PT1M16S'
+UPLOADED = '2026-12-23T16:34:12+07:00'  # when this file went online, Phnom Penh time; Google wants the time and the time zone. Change it with V
 
 T = {  # label, heading, text, note under the text, button, aria label, subtitles name, "Watch the film" button
     'en': ('The offer in 75 seconds', 'From a Google search to a booked slot.',
@@ -103,7 +104,7 @@ for page, lang in PAGES:
     else:
         s, n = re.subn(r'(<section id="film"[^>]*><div class="wrap">).*?(</div></section>)', lambda m: m.group(1) + film(lang) + m.group(2), s, flags=re.S)
         ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': t[5], 'description': t[2], 'thumbnailUrl': WEB + V + '.webp',
-              'uploadDate': '2026-12-23', 'duration': SEC, 'contentUrl': WEB + V + '.mp4', 'inLanguage': 'en'}
+              'uploadDate': UPLOADED, 'duration': SEC, 'contentUrl': WEB + V + '.mp4', 'inLanguage': 'en'}
         s, k = re.subn(r'\{"@context": "https://schema.org", "@type": "VideoObject".*?\}(?=</script>)', lambda m: json.dumps(ld, ensure_ascii=False), s)
         assert k == 1, (page, 'VideoObject', k)
         if t[7]:

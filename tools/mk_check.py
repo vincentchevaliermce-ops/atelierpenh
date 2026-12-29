@@ -9,7 +9,7 @@ The scale is the one of the live check (ap-audit, function points): profile 10, 
 If the check is redone: change the facts HERE, in both languages, and the pictures. Never a promise of rank or of a number of reviews."""
 import sys, os, re, html
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
-WA, TG, MAIL = 'https://wa.me/33687723145', 'https://t.me/+33687723145', 'mailto:vincent@atelierpenh.com'
+WA, TG, MAIL = 'https://wa.me/855968085673', 'https://t.me/+855968085673', 'mailto:vincent@atelierpenh.com'
 PTS = [(10, 10), (22, 25), (15, 15), (9, 15), (20, 20), (10, 10), (5, 5)]; TOTAL = sum(a for a, b in PTS); assert TOTAL == 91 and sum(b for a, b in PTS) == 100
 Q = ['best spa in Phnom Penh', 'best beauty spa in Tonle Bassac Phnom Penh', 'spa near Bassac Lane Phnom Penh', 'where to get a hair wash and blow dry in Phnom Penh']
 
@@ -209,7 +209,7 @@ def page(lang):
             + '<section style="padding-top:0"><div class="wrap"><h2>%s</h2><ul class="xb-how">%s</ul><p class="xb-sm">%s</p></div></section>\n' % (t['h2c'], ''.join('<li><b>%s</b>%s</li>' % h for h in t['how']), t['disc'])
             + '<section id="yours" style="padding-top:0"><div class="wrap"><div class="xb-end"><h2>%s</h2><p>%s</p><div class="xb-cta"><a class="btn solid" href="%s" target="_blank" rel="noopener">Telegram</a><a class="btn" href="%s" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="%s">%s</a></div></div></div></section>\n</main>' % (t['h2d'], t['end'], TG, html.escape(wa), t['start'], t['start_l']))
     i = s.index('<main'); j = s.index('</main>', i) + 7; s = s[:i] + main + s[j:]
-    assert '33 6 87' not in re.sub(r'<[^>]+>', ' ', s) and '×3 ' not in s and 'before and after' not in s.lower()
+    assert '855 96' not in re.sub(r'<[^>]+>', ' ', s) and '×3 ' not in s and 'before and after' not in s.lower()
     open(os.path.join(SITE, t['out']), 'w', encoding='utf-8').write(s); print('written', t['out'], len(s) // 1024, 'KB')
 for lang in ('en', 'fr'): page(lang)
 # the sitemap

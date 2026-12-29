@@ -13,7 +13,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 D = json.load(open(os.path.join(SITE, 'tools/km_strings.json'), encoding='utf-8'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ai_vis; D.update(ai_vis.km_pairs(D))   # the sentences that carry the AI-visibility figures of the week (tools/ai_visibility.json)
 KEEP = re.compile(r'^(Atelier Penh|Han Mei|Moana|Fully On|Fully Back|.*bot ឆ្លើយតបស្វ័យប្រវត្តិ។|Fully Booked\.?|Han Mei Centre\.?|Moana Beauty Spa\.?|Phnom Penh|WhatsApp|Telegram|E-mail|Google AI Mode|ChatGPT|Vincent Chevalier|Get found\.?|Get booked\.?|Instagram|Facebook|V and B Brétigny|Reel: ASMR Stop Scroll|moanabeautyspa-phnompenh\.com|[a-z ]+ in Phnom Penh|[A-Za-z ]+ Phnom Penh( City Center)?|where to [a-z ]+|Skip|EN|FR|KM)$')
-WA, TG, MAIL = 'https://wa.me/33687723145', 'https://t.me/+33687723145', 'mailto:vincent@atelierpenh.com'
+WA, TG, MAIL = 'https://wa.me/855968085673', 'https://t.me/+855968085673', 'mailto:vincent@atelierpenh.com'
 URL = {'/': '/km/', '/fully-booked': '/km/fully-booked', '/start-a-project': '/km/contact', '/case-study-moana': '/km/case-study-moana', '/case-study-han-mei': '/km/case-study-han-mei'}
 CSS = '''<link rel="preload" href="/fonts/noto-sans-khmer-khmer-400-normal.woff2" as="font" type="font/woff2" crossorigin><style id="km-css">@font-face{font-family:"Noto Sans Khmer";src:url(/fonts/noto-sans-khmer-khmer-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Sans Khmer";src:url(/fonts/noto-sans-khmer-khmer-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -78,7 +78,7 @@ def links(m):
     return re.sub(r'href="(/(?:fully-booked|start-a-project|case-study-moana|case-study-han-mei)?)"', lambda x: 'href="%s"' % URL[x.group(1)], m)
 def main_of(s): i = s.index('<main'); j = s.index('</main>', i) + 7; return i, j
 def write(path, s):
-    assert '33 6 87' not in re.sub(r'<[^>]+>', ' ', s) and '+33687723145' not in re.sub(r'<[^>]+>', ' ', s)   # the phone number never shows as text
+    assert '855 96' not in re.sub(r'<[^>]+>', ' ', s) and '+855968085673' not in re.sub(r'<[^>]+>', ' ', s)   # the phone number never shows as text
     open(os.path.join(SITE, path), 'w', encoding='utf-8').write(s); print('written', path, len(s) // 1024, 'KB')
 
 # ---------- the home with the map ----------

@@ -229,7 +229,7 @@
     if (YOU.pinned) { lines.push(L.addr + L.sep + YOU.label + (YOU.sub ? ', ' + YOU.sub : '')); lines.push(L.map + L.sep + 'https://maps.google.com/?q=' + YOU.lat.toFixed(5) + ',' + YOU.lng.toFixed(5)); }
     if (p) lines.push(L.proj + L.sep + p); if (bu) lines.push(L.budg + L.sep + bu); if (t) lines.push(L.time + L.sep + t);
     return s + (lines.length ? '\n' + lines.join('\n') : '') + (CHK.summary ? '\n\n' + CHK.summary : '') + (m ? '\n\n' + m : ''); }
-  function upd() { var m = msg(); if (wa) wa.href = 'https://wa.me/33687723145?text=' + encodeURIComponent(m); if (mail) mail.href = 'mailto:vincent@atelierpenh.com?subject=' + encodeURIComponent(L.subj + (v('f-biz') ? ' · ' + v('f-biz') : '')) + '&body=' + encodeURIComponent(m); if (pv) pv.textContent = m;
+  function upd() { var m = msg(); if (wa) wa.href = 'https://wa.me/855968085673?text=' + encodeURIComponent(m); if (mail) mail.href = 'mailto:vincent@atelierpenh.com?subject=' + encodeURIComponent(L.subj + (v('f-biz') ? ' · ' + v('f-biz') : '')) + '&body=' + encodeURIComponent(m); if (pv) pv.textContent = m;
     var b = youChip.querySelector('b'); if (b) b.textContent = bizName() || L.you; }
   if (form) { [].slice.call(form.querySelectorAll('input,select,textarea')).forEach(function (e) { e.addEventListener('input', function () { touched = true; upd(); }); e.addEventListener('change', function () { touched = true; upd(); }); });
     form.addEventListener('submit', function (e) { e.preventDefault(); upd(); if (wa) wa.click(); }); }

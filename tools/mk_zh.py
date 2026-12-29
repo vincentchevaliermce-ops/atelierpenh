@@ -12,8 +12,8 @@ import sys, os, re, json, html
 from urllib.parse import quote
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 U = 'https://atelierpenh.com'
-WA = 'https://wa.me/33687723145?text=' + quote('你好 Vincent，我想了解一下 Fully Booked。我的店名是：')
-TG, MAIL = 'https://t.me/+33687723145', 'mailto:vincent@atelierpenh.com'
+WA = 'https://wa.me/855968085673?text=' + quote('你好 Vincent，我想了解一下 Fully Booked。我的店名是：')
+TG, MAIL = 'https://t.me/+855968085673', 'mailto:vincent@atelierpenh.com'
 ALT = (('en', '/fully-booked'), ('fr', '/offre-fully-booked'), ('km', '/km/fully-booked'), ('zh-Hans', '/zh/fully-booked'), ('x-default', '/fully-booked'))
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -143,7 +143,7 @@ i = s.index('<header class="top">'); j = s.index('</header>', i)
 s = s[:i] + re.sub(r'<nav\b.*?</nav>', lambda m: nav(), s[i:j], count=1, flags=re.S) + s[j:]
 i = s.index('<main'); j = s.index('</main>', i) + 7; s = s[:i] + MAIN + s[j:]
 i = s.index('<div class="cols">', s.index('<footer')); j = s.index('</p>', s.index('<p class="legal">', i)) + 4; s = s[:i] + FOOT + s[j:]
-assert '+33687723145' not in re.sub(r'<[^>]+>', ' ', s)   # the phone number never shows as text
+assert '+855968085673' not in re.sub(r'<[^>]+>', ' ', s)   # the phone number never shows as text
 os.makedirs(os.path.join(SITE, 'zh'), exist_ok=True)
 open(os.path.join(SITE, 'zh/fully-booked.html'), 'w', encoding='utf-8').write(s); print('written zh/fully-booked.html', len(s) // 1024, 'KB')
 

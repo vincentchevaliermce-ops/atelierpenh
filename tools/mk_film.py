@@ -28,7 +28,7 @@ T = {  # label, heading, text, note under the text, button, aria label, subtitle
            'Fully Booked, l’offre en 75 secondes', 'Français', 'Voir le film · 75 s'),
     'km': ('ការផ្ដល់ជូនក្នុង ៧៥ វិនាទី', 'ពីការស្វែងរកលើ Google ដល់ការកក់។',
            'ភ្ញៀវស្វែងរក រកឃើញអ្នក ហើយកក់ដោយខ្លួនឯង។ ទូរស័ព្ទរបស់អ្នកទទួលដំណឹង ហើយកាលវិភាគកាន់តែពេញ។',
-           '៧៥ វិនាទី មានសំឡេង។ សំឡេងជាភាសាអង់គ្លេស អក្សររត់ជាភាសាខ្មែរ។', '<a class="btn solid" href="https://t.me/+33687723145">ខ្ញុំចង់បាន Fully Booked →</a>',
+           '៧៥ វិនាទី មានសំឡេង។ សំឡេងជាភាសាអង់គ្លេស អក្សររត់ជាភាសាខ្មែរ។', '<a class="btn solid" href="https://t.me/+855968085673">ខ្ញុំចង់បាន Fully Booked →</a>',
            'Fully Booked · ការផ្ដល់ជូនក្នុង ៧៥ វិនាទី', 'ខ្មែរ', None),
     'zh': ('75 秒看懂', '从谷歌搜索到预约成功。', '晚上 11 点，一位客人想预约。看她怎样找到你、自己预约，第二天早上你的手机上又会看到什么。',
            '75 秒，请打开声音。英文配音，中文字幕。', '<a class="btn solid" href="#contact">免费检测我的店</a>', 'Fully Booked，75 秒影片', '中文', None),

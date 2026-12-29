@@ -18,7 +18,7 @@
   }
   function upd() {
     var m = msg();
-    if (wa) wa.href = 'https://wa.me/33687723145?text=' + encodeURIComponent(m);
+    if (wa) wa.href = 'https://wa.me/855968085673?text=' + encodeURIComponent(m);
     if (mail) mail.href = 'mailto:vincent@atelierpenh.com?subject=' + encodeURIComponent(L.subj + (v('f-biz') ? ' · ' + v('f-biz') : '')) + '&body=' + encodeURIComponent(m);
     if (prev) prev.textContent = m;
   }

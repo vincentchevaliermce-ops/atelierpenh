@@ -12,3 +12,4 @@ python3 tools/mk_appdemo.py .  # app demo videos, last: the homes are rewritten 
 python3 tools/mk_features.py . # function cards of the Fully Booked pages, before "What is included"
 python3 tools/mk_barber.py .   # Fully Booked Barber: same head and footer, reads tools/launch.json
 python3 tools/mk_phone3d.py .  # the 3D phones, always last: adds its scenes to the pages written above
+python3 tools/mk_sound.py .    # the two sound buttons of the homes, written in the page so that nothing jumps

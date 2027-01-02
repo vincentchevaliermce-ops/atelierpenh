@@ -45,12 +45,12 @@ T = {
         ],
         end=('Essayez vous-même', 'Réservez dans un spa inventé, ou prenez une carte cadeau. C’est une démo : n’envoyez pas de vrai argent.', 'Ouvrir la démo')),
 }
-CSS = ('<style>.ft-l{margin:0 0 12px;font:500 12px/1.3 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#C8601C}'
+CSS = ('<style>.ft-l{margin:0 0 12px;font:500 12px/1.3 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#9A4710}'
        '.ft h2{margin:0}.ft-p{margin:14px 0 0;max-width:58ch;color:var(--muted)}'
        '.ft-g{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,26px)}'
        '.ft-g li{margin:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}'
        '.ft-t{padding:22px 22px 20px;flex:1}.ft-t h3{margin:0 0 6px;font:600 19px/1.25 var(--f-display);color:var(--ink)}.ft-t p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}'
-       '.ft-t p+p{margin-top:8px}.ft-t a{color:#C8601C;font-weight:600;text-underline-offset:4px}'
+       '.ft-t p+p{margin-top:8px}.ft-t a{color:#9A4710;font-weight:600;text-underline-offset:4px}'
        '.ft-s{margin:0 18px;border-radius:20px 20px 0 0;overflow:hidden;border:5px solid #0B1A19;border-bottom:0;background:#FBF6EE}.ft-s img{display:block;width:100%;height:auto}'
        '.ft-g .ft-e{background:#0B1A19;justify-content:flex-end}.ft-e .ft-t{flex:none}.ft-e .ft-t h3{color:#FFF8EC;font-size:26px}.ft-e .ft-t p{color:#D5DDD9}.ft-e .ft-t a{color:#FFB27A}'
        '.ft-m{margin:24px 0 0;max-width:80ch;color:var(--muted)}'

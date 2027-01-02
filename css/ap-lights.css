@@ -39,6 +39,9 @@ main section.pp-hero .hx-t h1 em{display:block;padding:.04em 0 .1em .1em;line-he
 /* the promise stays readable over the lit city: plain sans letters, and a shade of night that travels with the text */
 .pp-hero .lx-side{position:relative;isolation:isolate}
 .pp-hero .lx-side::before{content:"";position:absolute;z-index:-1;inset:-100px -60px -34px -130px;background:radial-gradient(closest-side,#050E0DF5 0,#050E0DEB 52%,#050E0D8C 78%,#050E0D00);pointer-events:none}
+/* until the web font arrives, Arial is drawn at its width: same line breaks, the hero does not jump */
+@font-face{font-family:"AP Arial";font-weight:400 500;src:local("Arial");size-adjust:104.4%}@font-face{font-family:"AP Arial";font-weight:600 800;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:100.4%}
+.pp-hero .lx-side{--f-display:"Bricolage Grotesque","AP Arial","Noto Sans Khmer",system-ui,sans-serif}
 .pp-hero .lx-side .lede{margin:0 0 24px;font:500 20px/1.45 var(--f-display);letter-spacing:0;color:#fff;max-width:none;text-wrap:pretty}html[lang=km] .pp-hero .lx-side .lede{line-height:1.75}
 .pp-hero .cta{margin:0}
 
